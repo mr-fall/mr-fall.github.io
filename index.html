@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Mehdi Hamte (MrFall) — Esports Operations Lead · Game &amp; Full-Stack Developer</title>
+  <meta name="description" content="Official portfolio of El Mehdi Hamte (MrFall): 9+ years scaling competitive gaming ecosystems (556,887 Discord members, Morocco Gaming Expo, Al Barid Bank EZY Cups, FIFAe Observer), 300+ custom Discord bots, and Unity / Godot / Full-Stack engineering." />
+  <meta name="author" content="El Mehdi Hamte" />
+  <link rel="canonical" href="https://mr-fall.github.io/" />
+  <meta property="og:title" content="El Mehdi Hamte (MrFall) — Esports Ops Lead &amp; Game/Full-Stack Developer" />
+  <meta property="og:description" content="Esports Operations Lead, Tournament Organizer &amp; Unity/Godot/Full-Stack Engineer. Morocco (UTC+1) · Open to Relocation (GCC / Europe / Asia) &amp; Remote." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mr-fall.github.io/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "El Mehdi Hamte",
+    "alternateName": "MrFall",
+    "url": "https://mr-fall.github.io/",
+    "email": "mailto:agadirmahdi07@gmail.com",
+    "jobTitle": "Esports Operations Lead & Game / Full-Stack Developer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "BACK2REVENGE Studio / Ashira Studio"
+    },
+    "nationality": "Morocco",
+    "knowsAbout": [
+      "Esports Operations",
+      "Tournament Administration",
+      "Discord Community Architecture",
+      "Unity (C#)",
+      "Godot (GDScript)",
+      "TypeScript",
+      "Python",
+      "Full-Stack Web Development"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/mehdi-hamet",
+      "https://github.com/mr-fall",
+      "https://hitmarker.net/el-mehdi-hamte",
+      "https://www.credly.com/users/el-mehdi-hamte",
+      "https://stackoverflow.com/users/27289813/el-mehdi-hamte",
+      "https://mrfall1.itch.io/",
+      "https://www.start.gg/user/ae15e5a9",
+      "https://www.faceit.com/en/players/MrFall1",
+      "https://x.com/1Mrfall"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-2: #1a2030;
+      --border: #252c3f;
+      --text: #e8ecf5;
+      --muted: #98a2b8;
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.14);
+      --green: #22c55e;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, rgba(239,68,68,0.12), transparent 42%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      background: linear-gradient(135deg, rgba(239,68,68,0.12), rgba(56,189,248,0.06)), var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239,68,68,0.35);
+    }
+    .badge.green { background: rgba(34,197,94,0.12); color: #86efac; border-color: rgba(34,197,94,0.3); }
+    h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.18; margin-bottom: 8px; letter-spacing: -0.02em; }
+    .subtitle { font-size: 18px; color: var(--muted); margin-bottom: 16px; }
+    .lead { max-width: 780px; color: #cbd5e1; margin-bottom: 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 15px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); border-color: var(--blue); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px; margin-bottom: 28px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+    }
+    .stat .num { font-size: 26px; font-weight: 700; color: #fff; }
+    .stat .lbl { font-size: 13px; color: var(--muted); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      cursor: pointer; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 14px; font-weight: 600;
+    }
+    .tab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card h3 { font-size: 17px; margin-bottom: 6px; color: #fff; }
+    .card .meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .card p { font-size: 14px; color: #cbd5e1; margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 11px; padding: 3px 8px; border-radius: 6px;
+      background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border);
+    }
+    section { margin-bottom: 34px; }
+    section h2 { font-size: 20px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 20px; margin-top: 32px;
+      color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="tag-row">
+        <span class="badge">Morocco (UTC+1) · Open to Relocation (GCC / EU / Asia) &amp; Remote</span>
+        <span class="badge green">EN C1 (EF SET 85/100) · AR Native · FR Intermediate</span>
+      </div>
+      <h1>El Mehdi Hamte <span style="color:var(--accent)">(MrFall)</span></h1>
+      <p class="subtitle">Esports Operations Lead · Unity &amp; Godot Game Developer · Discord &amp; Full-Stack Engineer</p>
+      <p class="lead">
+        9+ years scaling competitive gaming ecosystems, producing national LAN &amp; online tournaments, and engineering custom gameplay systems, full-stack platforms, and 300+ commercial Discord bots.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="mailto:agadirmahdi07@gmail.com">Contact Email</a>
+        <a class="btn" href="https://hitmarker.net/el-mehdi-hamte" target="_blank" rel="noopener">Hitmarker Profile</a>
+        <a class="btn" href="https://www.linkedin.com/in/mehdi-hamet" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/mr-fall" target="_blank" rel="noopener">GitHub (mr-fall)</a>
+        <a class="btn" href="https://www.credly.com/users/el-mehdi-hamte" target="_blank" rel="noopener">Credly Badges</a>
+        <a class="btn" href="https://mrfall1.itch.io/" target="_blank" rel="noopener">Play Games (itch.io)</a>
+        <a class="btn" href="https://stackoverflow.com/users/27289813/el-mehdi-hamte" target="_blank" rel="noopener">Stack Overflow</a>
+        <a class="btn" href="https://www.start.gg/user/ae15e5a9" target="_blank" rel="noopener">Start.gg</a>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><div class="num">556,887</div><div class="lbl">Community Members Scaled (159,450 concurrent)</div></div>
+      <div class="stat"><div class="num">300+</div><div class="lbl">Custom Discord Bots Delivered</div></div>
+      <div class="stat"><div class="num">9+ Years</div><div class="lbl">Esports Ops, Tournament Admin &amp; Dev</div></div>
+      <div class="stat"><div class="num">50,000 MAD</div><div class="lbl">Flagship National Cup Prize Pools Delivered</div></div>
+    </div>
+
+    <section>
+      <h2>Selected Work &amp; Experience</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-filter="all">All Pillars</button>
+        <button class="tab-btn" data-filter="esports">Esports Ops &amp; Tournaments</button>
+        <button class="tab-btn" data-filter="gamedev">Unity &amp; Godot Games</button>
+        <button class="tab-btn" data-filter="engineering">Software, AI &amp; Discord Bots</button>
+      </div>
+
+      <div class="grid" id="projectGrid">
+        <article class="card" data-cat="esports">
+          <div>
+            <h3>Al Barid Bank · EZY National Cups &amp; Morocco Gaming Expo</h3>
+            <div class="meta">Tournament Organizer &amp; Online/Offline Coordinator · 2025 – 2026</div>
+            <p>End-to-end delivery for EZY eFootball Cup (30,000 MAD) and EZY National Cup 2026 (50,000 MAD) plus Morocco Gaming Expo online qualifiers and LAN execution.</p>
+          </div>
+          <div class="chips"><span class="chip">Tournament Ops</span><span class="chip">LAN &amp; Online</span><span class="chip">Rulebooks</span></div>
+        </article>
+
+        <article class="card" data-cat="esports">
+          <div>
+            <h3>FIFAe / eBOTOLA, BOM &amp; GEEK Maroc Operations</h3>
+            <div class="meta">Head Admin, Referee &amp; Observer/Production Staff · 2025 – Present</div>
+            <p>Broadcast observer/production workflows for FIFAe / eBOTOLA, official Referee at BOM 2025–2026, and Head Admin across GEEK Maroc, Rass Derb Cup (30,000 DH), and Orange LAN.</p>
+          </div>
+          <div class="chips"><span class="chip">Observer &amp; Broadcast</span><span class="chip">Refereeing</span><span class="chip">PUBG Mobile</span></div>
+        </article>
+
+        <article class="card" data-cat="engineering">
+          <div>
+            <h3>KOD THE BEST &amp; 300+ Commercial Discord Bot Systems</h3>
+            <div class="meta">Founder &amp; Automation Architect · 556,887 Members · 159,450 Concurrent</div>
+            <p>Built 50+ flagship automation systems (verification, tickets, economies, auctions) and 300+ commercial tournament/community bots including Rass-Derb-Cup-Discord-Bot.</p>
+          </div>
+          <div>
+            <div class="chips" style="margin-bottom:10px;"><span class="chip">TypeScript</span><span class="chip">discord.js</span><span class="chip">Node.js</span><span class="chip">Python</span></div>
+            <a href="https://github.com/mr-fall/Rass-Derb-Cup-Discord-Bot" target="_blank" rel="noopener">View Bot Repository →</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="gamedev">
+          <div>
+            <h3>Shipped Game Jam Builds (Rembo V, New Vision, Vegas, Bubble Rush)</h3>
+            <div class="meta">Co-Founder &amp; Lead Game Developer · Ashira Studio &amp; Game Jams (2024 – 2026)</div>
+            <p>Designed and built 2D/3D playable prototypes in Unity (C#), Godot (GDScript), and Unreal (Blueprints) across Global Game Jam &amp; Moroccan Game Jam sprints.</p>
+          </div>
+          <div>
+            <div class="chips" style="margin-bottom:10px;"><span class="chip">Unity C#</span><span class="chip">Godot GDScript</span><span class="chip">Mobile AR</span></div>
+            <a href="https://mrfall1.itch.io/" target="_blank" rel="noopener">Play on itch.io →</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="engineering">
+          <div>
+            <h3>Systems, Algorithms &amp; Applied AI Engineering</h3>
+            <div class="meta">42 Network / 1337 Piscine (C) · Zone01 (Go) · Google Gemini AI Chatbot (Python)</div>
+            <p>461 annual GitHub contributions spanning C systems programming, Go concurrency, Java/C Huffman compression, and tooba-bot.v0.1 Gemini AI workflows.</p>
+          </div>
+          <div>
+            <div class="chips" style="margin-bottom:10px;"><span class="chip">C / Go</span><span class="chip">Python / FastAPI</span><span class="chip">React / Next.js</span></div>
+            <a href="https://github.com/mr-fall" target="_blank" rel="noopener">Explore GitHub (mr-fall) →</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="esports">
+          <div>
+            <h3>BACK2REVENGE Studio &amp; PUBG Mobile Morocco Community</h3>
+            <div class="meta">Founder &amp; CEO · Community Contributor &amp; Esports Designer (2019 – Present)</div>
+            <p>Directed competitive rosters, custom tournament visuals, UI/UX systems, and community activations across regional MENA events.</p>
+          </div>
+          <div class="chips"><span class="chip">Community Growth</span><span class="chip">Esports Design</span><span class="chip">Leadership</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Verified Credentials &amp; Certifications</h2>
+      <div class="certs-grid">
+        <div class="card">
+          <div><h3>PMI Foundations: Project Management for Entrepreneurs</h3><div class="meta">Project Management Institute · Oct 2026</div></div>
+          <a href="https://www.credly.com/badges/ecfcf3c4-3528-471c-b978-cd0f202f24e8" target="_blank" rel="noopener">Verify on Credly →</a>
+        </div>
+        <div class="card">
+          <div><h3>Microsoft Certified: Azure AI Fundamentals</h3><div class="meta">Microsoft · Dec 2025</div></div>
+          <a href="https://www.credly.com/badges/4d69ecf8-d5c9-4b80-afe9-59a247c7383b" target="_blank" rel="noopener">Verify on Credly →</a>
+        </div>
+        <div class="card">
+          <div><h3>Unity Junior Programmer &amp; Mobile AR Development</h3><div class="meta">Unity Technologies · Dec 2025</div></div>
+          <a href="https://www.credly.com/badges/7cfa2fac-09ac-4adb-b153-5767371eef40" target="_blank" rel="noopener">Verify on Credly →</a>
+        </div>
+        <div class="card">
+          <div><h3>HP/edX Esports Management · TryHackMe Advent #1</h3><div class="meta">HP/edX (2026) · Foundational C# · Python 3 (UMich)</div></div>
+          <a href="https://www.credly.com/users/el-mehdi-hamte" target="_blank" rel="noopener">All Credly Badges →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 El Mehdi Hamte (MrFall) · Marrakech, Morocco</span>
+      <span>Email: <a href="mailto:agadirmahdi07@gmail.com">agadirmahdi07@gmail.com</a> · Phone: +212 621-627147</span>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('#projectGrid .card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.classList.toggle('hidden', filter !== 'all' && card.dataset.cat !== filter);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

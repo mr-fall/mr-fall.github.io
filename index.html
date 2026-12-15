@@ -602,7 +602,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(14,13,12,.45) 0%, rgba(14,13,12,.15) 38%, rgba(14,13,12,.92) 100%);
+      background: linear-gradient(180deg, rgba(14,13,12,.38) 0%, rgba(14,13,12,.20) 32%, rgba(14,13,12,.88) 62%, rgba(14,13,12,.98) 100%);
       z-index: 1;
     }
     .cp-screen > *:not(.cp-bg-img) { position: relative; z-index: 2; }
@@ -818,7 +818,8 @@
       .showcase-phone { width: 118px; right: 12px; bottom: -16px; }
     }
     @media (max-width: 600px) {
-      .nav-links { gap: 12px; }
+      .nav-brand { font-size: 14px; white-space: nowrap; gap: 7px; }
+      .nav-links { gap: 10px; font-size: 11px; }
       .nav-links .num { display: none; }
       .facts-grid, .brands-strip { grid-template-columns: 1fr; }
       .fact-cell { border-right: none; border-bottom: 1px solid var(--line); }
@@ -1063,7 +1064,7 @@
                   <span class="tabular">02</span>
                 </div>
                 <div class="cp-screen">
-                  <img class="cp-bg-img" src="assets/the-hive-discord.png" alt="The Hive Verified Discord App" style="object-position: center 20%;" />
+                  <img class="cp-bg-img" src="assets/the-hive-discord.png" alt="The Hive Verified Discord App" style="object-position: center 8%; transform: scale(1.06);" />
                   <div class="cp-screen-top">
                     <span class="cp-badge">The Hive ✓ APP · Verified</span>
                     <img class="cp-logo-chip" src="assets/the-hive-logo.webp" alt="The Hive Logo" />

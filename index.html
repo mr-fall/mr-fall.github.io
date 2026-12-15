@@ -728,7 +728,7 @@
     .dash-list li { position: relative; padding-left: 18px; }
     .dash-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 10px; height: 1px; background: var(--line-strong); }
 
-    /* Certificate showcase thumb inside 06 / CERTIFICATIONS */
+    /* Certificate & Badge showcase thumbs inside 06 / CERTIFICATIONS */
     .cert-thumb {
       margin-top: 14px;
       max-width: 340px;
@@ -738,6 +738,38 @@
     }
     .cert-thumb img { width: 100%; height: auto; transition: transform .4s var(--ease-out-expo); }
     .cert-thumb:hover img { transform: scale(1.02); }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin: 12px 0 14px;
+      max-width: 680px;
+    }
+    .score-cell {
+      border: 1px solid var(--line);
+      background: var(--surface-200);
+      padding: 8px 10px;
+      font-size: 11px;
+    }
+    .score-cell span { display: block; color: var(--text-muted); font-size: 10px; letter-spacing: .04em; margin-bottom: 2px; }
+    .score-cell strong { color: var(--text); font-weight: 600; }
+    .unity-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 12px 0 14px;
+    }
+    .unity-badge-card {
+      width: 118px;
+      border: 1px solid var(--line);
+      background: #0e0d0c;
+      padding: 10px 8px;
+      text-align: center;
+      transition: border-color .2s ease, transform .25s var(--ease-out-expo);
+    }
+    .unity-badge-card:hover { border-color: var(--signal); transform: translateY(-2px); }
+    .unity-badge-card img { width: 82px; height: 82px; margin: 0 auto 6px; object-fit: contain; }
+    .unity-badge-card span { display: block; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: #c7bfb3; line-height: 1.25; }
 
     /* 04 / STACK */
     .stack-layout { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; align-items: start; }
@@ -765,7 +797,7 @@
     /* 07 / CONTACT & STUDIO ECOSYSTEM LOGOS */
     .brands-strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       margin-bottom: 48px;
     }
@@ -818,8 +850,8 @@
       .showcase-phone { width: 118px; right: 12px; bottom: -16px; }
     }
     @media (max-width: 600px) {
-      .nav-brand { font-size: 14px; white-space: nowrap; gap: 7px; }
-      .nav-links { gap: 10px; font-size: 11px; }
+      .nav-brand { font-size: 13.5px; white-space: nowrap; gap: 6px; }
+      .nav-links { gap: 8px; font-size: 10.5px; }
       .nav-links .num { display: none; }
       .facts-grid, .brands-strip { grid-template-columns: 1fr; }
       .fact-cell { border-right: none; border-bottom: 1px solid var(--line); }
@@ -912,12 +944,20 @@
                   <div class="reel-bottom"><span>UNITY · GODOT · ASHIRA</span><span>REVENGE STUDIO</span></div>
                 </div>
               </div>
+              <div class="reel-item" data-title="MGE LIVE ARENA 5V5" data-sub="COMPETITIVE STAGE MATCH">
+                <img class="reel-bg" src="assets/mge-stage-match-action.jpg" alt="Morocco Gaming Expo 5v5 Live Stage Match" />
+                <div class="reel-top"><span>LIVE TOURNAMENT STAGE // MGE</span><span>[06]</span></div>
+                <div>
+                  <div class="reel-title">5v5 Main-Stage LAN Match Operations</div>
+                  <div class="reel-bottom"><span>STAGE REFEREE · OPS</span><span>ON-STAGE PRODUCTION</span></div>
+                </div>
+              </div>
             </div>
             <div class="reel-caption">
               <span id="reelLabel">MGE MAIN STAGE · ESPORTS PRODUCTION · 50K MAD</span>
               <div class="reel-nav">
                 <button class="reel-btn" id="reelPrev" aria-label="Previous highlight">←</button>
-                <span class="tabular" id="reelCount">01 / 05</span>
+                <span class="tabular" id="reelCount">01 / 06</span>
                 <button class="reel-btn" id="reelNext" aria-label="Next highlight">→</button>
               </div>
             </div>
@@ -1095,7 +1135,7 @@
                   <img class="cp-bg-img" src="assets/e-dawry-b2r-victory.jpg" alt="El Mehdi Hamte with B2R Flag and E-Dawry Prize Checks" />
                   <div class="cp-screen-top">
                     <span class="cp-badge">Founder &amp; CEO · Championships</span>
-                    <img class="cp-logo-chip" src="assets/back2revenge-logo.png" alt="BACK2REVENGE Logo" />
+                    <img class="cp-logo-chip" src="assets/b2r-bull-shield-emblem.png" alt="B2R Bull Shield Emblem" />
                   </div>
                   <div>
                     <h3>BACK2REVENGE &amp; E-Dawry Finals Podiums</h3>
@@ -1120,7 +1160,7 @@
                   <span class="tabular">04</span>
                 </div>
                 <div class="cp-screen">
-                  <img class="cp-bg-img" src="assets/arena-esports-stage.jpg" alt="Large Esports Arena Stage Lighting" />
+                  <img class="cp-bg-img" src="assets/arena-packed-crowd-lights.jpg" alt="Packed Esports Arena Crowd with Blue Lights" />
                   <div class="cp-screen-top">
                     <span class="cp-badge">Stage Ops &amp; Broadcast</span>
                     <span class="t-label" style="color:#f4f0e8">NBS · MGE · RADIO MARS</span>
@@ -1148,10 +1188,10 @@
                   <span class="tabular">05</span>
                 </div>
                 <div class="cp-screen">
-                  <img class="cp-bg-img" src="assets/mgi-documentary-interview.jpg" alt="El Mehdi Hamte MGI Game Development Feature" style="object-position: center top;" />
+                  <img class="cp-bg-img" src="assets/b2r-studio-3d-pedestal.jpg" alt="BACK 2 REVENGE STUDIO Holographic Emblem" />
                   <div class="cp-screen-top">
-                    <span class="cp-badge">MGI Feature · Unity &amp; Godot</span>
-                    <img class="cp-logo-chip" src="assets/revenge-studio-logo.png" alt="REVENGE STUDIO Logo" />
+                    <span class="cp-badge">BACK 2 REVENGE STUDIO · Unity &amp; Godot</span>
+                    <img class="cp-logo-chip" src="assets/b2r-shield-white-emblem.png" alt="B2R Studio Shield Emblem" />
                   </div>
                   <div>
                     <h3>REVENGE / Ashira Studio &amp; MGI Game Dev</h3>
@@ -1176,10 +1216,10 @@
                   <span class="tabular">06</span>
                 </div>
                 <div class="cp-screen">
-                  <img class="cp-bg-img" src="assets/mrfall-wordmark.png" alt="MR.FALL Brand Wordmark" style="object-fit: cover; filter: brightness(0.92);" />
+                  <img class="cp-bg-img" src="assets/mrfall-wordmark-cyan-wide.jpg" alt="MR.FALL Cyan Wordmark" style="object-fit: cover; filter: brightness(0.92);" />
                   <div class="cp-screen-top">
                     <span class="cp-badge">Systems · C / Go / Gemini AI</span>
-                    <span class="t-label" style="color:#f4f0e8">461+ CONTRIBUTIONS</span>
+                    <img class="cp-logo-chip" src="assets/mrfall-f-cyan-icon.jpg" alt="MR.FALL Cyan F Emblem" style="padding: 2px;" />
                   </div>
                   <div>
                     <h3>Huffman Compression, 1337 Piscine &amp; tooba-bot AI</h3>
@@ -1610,7 +1650,7 @@
         <div class="lead-desc">
           <ul class="dash-list" style="margin-bottom:0">
             <li>Scaled PUBG Mobile Morocco, GEEK Maroc, BACK2REVENGE, and KOD THE BEST while appearing on Radio Mars &amp; Morocco Gaming Industry.</li>
-            <li>Provided dedicated service and support during the Campfire Rabat Game Jam (Feb 28 – Mar 1, 2026) at Algorithmics Rabat Souissi &amp; Hack Club.</li>
+            <li>Provided dedicated service and support during the Campfire Rabat Game Jam (Feb 28 – Mar 1, 2026) and contributed to Google Developer Group El Jadida DevFest 2025.</li>
           </ul>
         </div>
       </div>
@@ -1658,12 +1698,35 @@
         </li>
 
         <li class="rail-row">
-          <div class="rail-date t-label">DEC 2025</div>
+          <div class="rail-date t-label">DEC 29, 2025</div>
           <div class="rail-node" aria-hidden="true"></div>
           <div class="rail-content" style="padding-bottom:10px;">
-            <h3 class="t-h3">Microsoft Certified: Azure AI Fundamentals</h3>
-            <div class="rail-org">Microsoft</div>
-            <a href="https://www.credly.com/badges/4d69ecf8-d5c9-4b80-afe9-59a247c7833b" target="_blank" rel="noopener" class="u-line t-small">Verify credential on Credly ↗</a>
+            <h3 class="t-h3">Microsoft Certified: Azure AI Fundamentals (AI-900 — Score 933 / 1000)</h3>
+            <div class="rail-org">Microsoft · Certiport Exam Ref #51119886 (Pass · Req 700)</div>
+            <div class="score-grid">
+              <div class="score-cell"><span>AI WORKLOADS</span><strong>92%</strong></div>
+              <div class="score-cell"><span>MACHINE LEARNING</span><strong>100%</strong></div>
+              <div class="score-cell"><span>COMPUTER VISION</span><strong>100%</strong></div>
+              <div class="score-cell"><span>NLP WORKLOADS</span><strong>92%</strong></div>
+              <div class="score-cell"><span>GENERATIVE AI</span><strong>88%</strong></div>
+            </div>
+            <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+              <a href="assets/microsoft-ai900-score-report.pdf" target="_blank" rel="noopener" class="il-btn" data-cursor="PDF">Official Score Report (PDF) ↗</a>
+              <a href="https://www.credly.com/badges/4d69ecf8-d5c9-4b80-afe9-59a247c7833b" target="_blank" rel="noopener" class="u-line t-small">Verify on Credly ↗</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="rail-row">
+          <div class="rail-date t-label">2025</div>
+          <div class="rail-node" aria-hidden="true"></div>
+          <div class="rail-content" style="padding-bottom:10px;">
+            <h3 class="t-h3">DevFest El Jadida 2025 — Certificate of Appreciation</h3>
+            <div class="rail-org">Google Developer Group (GDG) El Jadida</div>
+            <div class="cert-thumb il-frame" style="--il-arm:10px; --il-stroke:1px; padding:6px;" data-cursor="Verified">
+              <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+              <img src="assets/devfest-eljadida-2025-cert.png" alt="GDG DevFest El Jadida 2025 Certificate of Appreciation presented to El Mehdi Hamte" />
+            </div>
           </div>
         </li>
 
@@ -1671,9 +1734,23 @@
           <div class="rail-date t-label">2024 – DEC 2025</div>
           <div class="rail-node" aria-hidden="true"></div>
           <div class="rail-content" style="padding-bottom:10px;">
-            <h3 class="t-h3">Unity Mobile AR Development &amp; Junior Programmer</h3>
+            <h3 class="t-h3">Unity Certified Pathways (Essentials · Junior Programmer · Mobile AR)</h3>
             <div class="rail-org">Unity Technologies</div>
-            <a href="https://www.credly.com/badges/7cfa2fac-09ac-4adb-b153-5767371eef40" target="_blank" rel="noopener" class="u-line t-small">Verify credential on Credly ↗</a>
+            <div class="unity-badges-row">
+              <div class="unity-badge-card">
+                <img src="assets/unity-essentials-badge.png" alt="Unity Essentials Badge" />
+                <span>Unity Essentials</span>
+              </div>
+              <div class="unity-badge-card">
+                <img src="assets/unity-junior-programmer-badge.png" alt="Unity Junior Programmer Badge" />
+                <span>Junior Programmer</span>
+              </div>
+              <div class="unity-badge-card">
+                <img src="assets/unity-mobile-ar-badge.png" alt="Unity Mobile AR Development Badge" />
+                <span>Mobile AR Dev</span>
+              </div>
+            </div>
+            <a href="https://www.credly.com/badges/7cfa2fac-09ac-4adb-b153-5767371eef40" target="_blank" rel="noopener" class="u-line t-small">Verify Unity badges on Credly ↗</a>
           </div>
         </li>
 
@@ -1701,8 +1778,16 @@
       <!-- Ecosystem Brand Logos Strip (Dark Ink Surface) -->
       <div class="brands-strip">
         <div class="brand-tile">
+          <img src="assets/b2r-bull-shield-emblem.png" alt="B2R Bull Shield Emblem" />
+          <span>B2R COMPETITIVE EMBLEM</span>
+        </div>
+        <div class="brand-tile">
           <img src="assets/back2revenge-logo.png" alt="BACK2REVENGE" />
           <span>BACK2REVENGE ESPORTS</span>
+        </div>
+        <div class="brand-tile">
+          <img src="assets/b2r-studio-wide-white.png" alt="BACK 2 REVENGE STUDIO" />
+          <span>BACK 2 REVENGE STUDIO</span>
         </div>
         <div class="brand-tile">
           <img src="assets/revenge-studio-logo.png" alt="REVENGE STUDIO" />
@@ -1713,7 +1798,7 @@
           <span>THE HIVE ✓ BOT ENGINE</span>
         </div>
         <div class="brand-tile">
-          <img src="assets/mrfall-wordmark.png" alt="MR.FALL" />
+          <img src="assets/mrfall-wordmark-cyan.png" alt="MR.FALL Cyan Wordmark" />
           <span>MR.FALL PERSONAL BRAND</span>
         </div>
       </div>

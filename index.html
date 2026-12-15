@@ -4,13 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>el mehdi hamte (mrfall) — esports ops lead &amp; game / full-stack engineer</title>
-  <meta name="description" content="El Mehdi Hamte (MrFall): Esports Operations Lead, Unity &amp; Godot Game Developer, and Discord/Full-Stack Engineer based in Morocco. 9+ years, 556,887 community scale, 300+ custom bots, Morocco Gaming Expo &amp; Al Barid Bank EZY Cups." />
+  <meta name="description" content="El Mehdi Hamte (MrFall): Esports Operations Lead, Unity &amp; Godot Game Developer, and Discord/Full-Stack Engineer (The Hive, BACK2REVENGE, REVENGE STUDIO, Ashira Studio). 9+ years, 556,887 community scale, 300+ custom bots." />
   <meta name="author" content="El Mehdi Hamte" />
   <link rel="canonical" href="https://mr-fall.github.io/" />
+  <link rel="icon" type="image/png" href="assets/mrfall-f-icon.png" />
   <meta property="og:title" content="El Mehdi Hamte (MrFall) — Esports Ops Lead &amp; Game / Full-Stack Engineer" />
   <meta property="og:description" content="Esports Operations Lead, Tournament Organizer &amp; Unity/Godot/Full-Stack Engineer. Morocco (UTC+1) · Relocation &amp; Remote." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mr-fall.github.io/" />
+  <meta property="og:image" content="https://mr-fall.github.io/assets/mge-main-stage.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Tektur:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -21,11 +23,12 @@
     "name": "El Mehdi Hamte",
     "alternateName": "MrFall",
     "url": "https://mr-fall.github.io/",
+    "image": "https://mr-fall.github.io/assets/radiomars-portrait.jpg",
     "email": "mailto:agadirmahdi07@gmail.com",
     "jobTitle": "Esports Operations Lead & Game / Full-Stack Engineer",
-    "worksFor": { "@type": "Organization", "name": "BACK2REVENGE Studio / Ashira Studio" },
+    "worksFor": { "@type": "Organization", "name": "BACK2REVENGE / REVENGE STUDIO / Ashira Studio" },
     "nationality": "Morocco",
-    "knowsAbout": ["Esports Operations", "Tournament Administration", "Discord Architecture", "Unity (C#)", "Godot (GDScript)", "Unreal Engine", "TypeScript", "Python", "Go", "C"],
+    "knowsAbout": ["Esports Operations", "Tournament Administration", "Discord Bot Architecture", "The Hive", "Unity (C#)", "Godot (GDScript)", "Unreal Engine", "TypeScript", "Python", "Go", "C"],
     "sameAs": [
       "https://www.linkedin.com/in/mehdi-hamet",
       "https://github.com/mr-fall",
@@ -48,7 +51,6 @@
       --dur-micro: .16s;
       --dur-ui: .42s;
       --dur-reveal: .9s;
-      --dur-hero: 1.4s;
       --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
       --ease-in-out-quart: cubic-bezier(.76, 0, .24, 1);
       --color-brand-red: #c1272d;
@@ -98,6 +100,7 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+    img { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
 
@@ -110,7 +113,6 @@
         z-index: 9999;
         pointer-events: none;
         transform: translate3d(-100px, -100px, 0);
-        transition: opacity .2s ease;
         mix-blend-mode: difference;
       }
       .il-cursor__pill {
@@ -129,25 +131,21 @@
         white-space: nowrap;
         padding: 0;
         transform: translate(-50%, -50%);
-        transition: width .28s var(--ease-out-expo), height .28s var(--ease-out-expo), padding .28s var(--ease-out-expo), background-color .2s ease;
+        transition: width .28s var(--ease-out-expo), height .28s var(--ease-out-expo), padding .28s var(--ease-out-expo);
       }
       .il-cursor.is-label .il-cursor__pill {
         width: auto;
         min-width: 58px;
         height: 28px;
         padding: 0 12px;
-        mix-blend-mode: normal;
       }
-      .il-cursor.is-active:not(.is-label) .il-cursor__pill {
-        width: 28px;
-        height: 28px;
-      }
+      .il-cursor.is-active:not(.is-label) .il-cursor__pill { width: 28px; height: 28px; }
     }
     @media (hover: none), (pointer: coarse) {
       .il-cursor { display: none !important; }
     }
 
-    /* Typography classes matching issam-laafar.me */
+    /* Typography */
     .t-display-xl { font-family: var(--font-display); font-size: clamp(46px, 9.4vw, 138px); font-weight: 700; line-height: .88; letter-spacing: -.015em; }
     .t-display { font-family: var(--font-display); font-size: clamp(44px, 8vw, 108px); font-weight: 700; line-height: .9; letter-spacing: -.015em; }
     .t-h1 { font-family: var(--font-display); font-size: clamp(36px, 5.4vw, 68px); font-weight: 700; line-height: .96; }
@@ -182,7 +180,8 @@
       width: var(--il-arm);
       height: var(--il-arm);
       pointer-events: none;
-      transition: width .35s var(--ease-out-expo), height .35s var(--ease-out-expo), border-color .25s ease;
+      z-index: 6;
+      transition: border-color .25s ease;
     }
     .il-frame .c.tl { top: 0; left: 0; border-top: var(--il-stroke) solid var(--il-color); border-left: var(--il-stroke) solid var(--il-color); }
     .il-frame .c.tr { top: 0; right: 0; border-top: var(--il-stroke) solid var(--il-color); border-right: var(--il-stroke) solid var(--il-color); }
@@ -190,7 +189,7 @@
     .il-frame .c.br { bottom: 0; right: 0; border-bottom: var(--il-stroke) solid var(--il-color); border-right: var(--il-stroke) solid var(--il-color); }
     .il-frame:hover .c { border-color: var(--signal); }
 
-    /* Buttons (.il-btn--ghost & .il-btn--red) */
+    /* Buttons */
     .il-btn {
       display: inline-flex;
       align-items: center;
@@ -203,7 +202,7 @@
       border: 1px solid var(--line);
       background: var(--surface-200);
       color: var(--text);
-      transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease, color var(--dur-micro) ease;
+      transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease;
     }
     .il-btn::after {
       content: "";
@@ -211,7 +210,7 @@
       height: 8px;
       background: var(--color-brand-red);
       display: inline-block;
-      transition: transform var(--dur-ui) var(--ease-out-expo), background-color var(--dur-micro) ease;
+      transition: transform var(--dur-ui) var(--ease-out-expo);
     }
     .il-btn:hover { border-color: var(--line-strong); background: var(--surface-300); }
     .il-btn:hover::after { transform: translateX(4px) scale(1.25); }
@@ -223,7 +222,6 @@
     .il-btn--red::after { background: var(--color-on-signal); }
     .il-btn--red:hover { background: var(--color-red-hover); border-color: var(--color-red-hover); }
 
-    /* Underlined link (.u-line) */
     .u-line {
       background-image: linear-gradient(currentColor, currentColor);
       background-repeat: no-repeat;
@@ -234,7 +232,6 @@
     }
     .u-line:hover { background-size: 100% 1px; color: var(--signal); }
 
-    /* Tags (.il-tag) */
     .il-tag {
       display: inline-block;
       font-size: 11px;
@@ -246,7 +243,7 @@
       color: var(--text-muted);
     }
 
-    /* Rolling nav chars (.roll__char) */
+    /* Rolling nav chars */
     .roll-link {
       display: inline-flex;
       align-items: center;
@@ -264,12 +261,7 @@
       transition: transform var(--dur-ui) var(--ease-in-out-quart);
       transition-delay: calc(var(--i) * 16ms);
     }
-    .roll__char::after {
-      content: attr(data-ch);
-      position: absolute;
-      left: 0;
-      top: 100%;
-    }
+    .roll__char::after { content: attr(data-ch); position: absolute; left: 0; top: 100%; }
     .roll-link:hover .roll__char { transform: translateY(-100%); }
     .roll-link:hover, .roll-link.active { color: var(--text); }
     .roll-link.active .num, .roll-link:hover .num, .roll-link.active .roll-word { color: var(--signal); }
@@ -294,11 +286,28 @@
     .nav-brand {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 20px;
       letter-spacing: -.01em;
+    }
+    .brand-icon-wrap {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-icon-wrap::after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      right: -3px;
+      width: 5px;
+      height: 5px;
+      background: var(--signal);
     }
     .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 34px); }
 
@@ -332,13 +341,13 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 40px 0 clamp(28px, 4.5vh, 48px);
-      gap: 28px;
+      padding: 36px 0 clamp(28px, 4.5vh, 48px);
+      gap: 24px;
       position: relative;
       z-index: 2;
     }
 
-    /* Hero floating clip-path reel (bottom-right above CTAs matching issam-laafar.me) */
+    /* Hero floating clip-path reel with real photography */
     .hero-reel-row {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
@@ -346,9 +355,7 @@
       align-items: end;
       margin-top: auto;
     }
-    .hero-reel-wrap {
-      grid-column: 8 / span 5;
-    }
+    .hero-reel-wrap { grid-column: 8 / span 5; }
     .reel-stage {
       position: relative;
       aspect-ratio: 16 / 10;
@@ -359,40 +366,43 @@
     .reel-item {
       position: absolute;
       inset: 0;
-      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: linear-gradient(135deg, #161412 0%, #0e0d0c 100%);
+      padding: 14px 16px;
       clip-path: inset(0 0 100% 0);
       transition: clip-path .75s var(--ease-in-out-quart);
       z-index: 1;
+    }
+    .reel-item img.reel-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      filter: contrast(1.06) brightness(0.76);
     }
     .reel-item::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 85% 18%, rgba(239, 75, 79, .18), transparent 55%);
-      pointer-events: none;
+      background: linear-gradient(180deg, rgba(14,13,12,.35) 0%, rgba(14,13,12,.22) 45%, rgba(14,13,12,.92) 100%);
+      z-index: 1;
     }
-    .reel-item.is-active {
-      clip-path: inset(0 0 0 0);
-      z-index: 3;
-    }
-    .reel-item.is-prev {
-      clip-path: inset(0 0 0 0);
-      z-index: 2;
-    }
-    .reel-top { display: flex; justify-content: space-between; font-size: 10px; color: var(--signal); letter-spacing: .1em; text-transform: uppercase; }
-    .reel-title { font-family: var(--font-display); font-size: clamp(18px, 1.8vw, 24px); font-weight: 700; line-height: 1.15; color: var(--text); max-width: 92%; }
+    .reel-item > *:not(.reel-bg) { position: relative; z-index: 2; }
+    .reel-item.is-active { clip-path: inset(0 0 0 0); z-index: 3; }
+    .reel-item.is-prev { clip-path: inset(0 0 0 0); z-index: 2; }
+    .reel-top { display: flex; justify-content: space-between; font-size: 10px; color: var(--signal); letter-spacing: .1em; text-transform: uppercase; background: rgba(14,13,12,.72); padding: 4px 8px; border: 1px solid rgba(255,255,255,.08); }
+    .reel-title { font-family: var(--font-display); font-size: clamp(17px, 1.6vw, 22px); font-weight: 700; line-height: 1.12; color: #f4f0e8; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
     .reel-bottom {
       display: flex;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--line);
-      font-size: 11px;
-      color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px dashed rgba(244,240,232,.25);
+      font-size: 10.5px;
+      color: #d6cfc2;
     }
     .reel-caption {
       display: flex;
@@ -414,7 +424,6 @@
     }
     .reel-btn:hover { border-color: var(--signal); color: var(--text); }
 
-    /* Hero bottom H1 & CTAs */
     .hero-name-col { grid-column: 1 / span 12; }
     .code-badge {
       display: inline-block;
@@ -426,22 +435,14 @@
       margin-bottom: 10px;
     }
     .name-mask { overflow: hidden; display: inline-block; vertical-align: bottom; }
-    @keyframes name-rise {
-      from { transform: translateY(108%); }
-      to { transform: translateY(0%); }
-    }
+    @keyframes name-rise { from { transform: translateY(108%); } to { transform: translateY(0%); } }
     .name-char {
       display: inline-block;
       transform: translateY(108%);
       animation: name-rise 1.05s var(--ease-out-expo) forwards;
       animation-delay: calc(var(--i) * 28ms + 80ms);
     }
-    .hero-bottom-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 24px;
-      align-items: end;
-    }
+    .hero-bottom-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: end; }
     .hero-sub-col { grid-column: 1 / span 7; }
     .hero-cta-col { grid-column: 8 / span 5; display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
 
@@ -456,33 +457,44 @@
       color: var(--text-muted);
     }
 
-    /* 01 / ABOUT - Scroll-scrubbed .fill-word outline -> solid fill */
-    .fill-statement { margin-bottom: 44px; }
-    .fill-word {
-      position: relative;
-      display: inline-block;
-      white-space: nowrap;
-      margin-right: .22em;
-    }
-    .fill-word__ghost {
-      color: transparent;
-      -webkit-text-stroke: 1px var(--line-strong);
-      user-select: none;
-    }
-    .fill-word__fill {
-      position: absolute;
-      inset: 0;
-      color: var(--text);
-      clip-path: inset(0 calc(100% - var(--fill, 100%)) 0 0);
-      will-change: clip-path;
-    }
+    /* 01 / ABOUT (Paper) */
+    .fill-statement { margin-bottom: 48px; }
+    .fill-word { position: relative; display: inline-block; white-space: nowrap; margin-right: .22em; }
+    .fill-word__ghost { color: transparent; -webkit-text-stroke: 1px var(--line-strong); user-select: none; }
+    .fill-word__fill { position: absolute; inset: 0; color: var(--text); clip-path: inset(0 calc(100% - var(--fill, 100%)) 0 0); will-change: clip-path; }
     .fill-word__fill.is-accent { color: var(--signal); }
 
     .about-bio-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 24px;
+      gap: 32px 24px;
+      align-items: center;
       margin-bottom: 56px;
+    }
+    .about-portrait-col { grid-column: 1 / span 4; }
+    .about-portrait-box {
+      background: var(--paper-2, #ebe6dc);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .about-portrait-box img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      filter: contrast(1.04);
+      transition: transform .6s var(--ease-out-expo);
+    }
+    .about-portrait-col:hover img { transform: scale(1.03); }
+    .about-portrait-cap {
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
     .about-bio { grid-column: 6 / span 7; color: var(--text-muted); display: flex; flex-direction: column; gap: 18px; }
     .about-bio strong { color: var(--text); font-weight: 600; }
@@ -493,30 +505,15 @@
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
-    .fact-cell {
-      padding: 28px 20px;
-      border-right: 1px solid var(--line);
-      transition: background-color .25s ease;
-    }
+    .fact-cell { padding: 28px 20px; border-right: 1px solid var(--line); transition: background-color .25s ease; }
     .fact-cell:last-child { border-right: none; }
     .fact-cell:hover { background: var(--surface-200); }
-    .fact-val {
-      font-family: var(--font-mono);
-      font-size: clamp(32px, 4.2vw, 62px);
-      font-weight: 600;
-      letter-spacing: -.06em;
-      line-height: 1;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
+    .fact-val { font-family: var(--font-mono); font-size: clamp(32px, 4.2vw, 62px); font-weight: 600; letter-spacing: -.06em; line-height: 1; margin-bottom: 10px; color: var(--text); }
     .fact-val span { color: var(--signal); }
     .fact-lbl { font-size: 12px; color: var(--text-muted); }
 
-    /* 02 / WORK - PINNED CAMERA.Z 3D Z-TUNNEL */
-    .cp-wrap {
-      position: relative;
-      height: 540vh;
-    }
+    /* 02 / WORK - PINNED CAMERA.Z 3D Z-TUNNEL WITH REAL PHOTOS */
+    .cp-wrap { position: relative; height: 540vh; }
     .cp-stage {
       height: 100svh;
       width: 100%;
@@ -557,58 +554,16 @@
       z-index: 1;
       opacity: .55;
     }
-
-    .cp-top-hud {
-      position: relative;
-      z-index: 150;
-      padding-top: calc(var(--nav-h) + 18px);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-    }
-    .cp-big-index {
-      font-family: var(--font-display);
-      font-size: clamp(46px, 6.2vw, 96px);
-      line-height: .88;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .cp-top-hud { position: relative; z-index: 150; padding-top: calc(var(--nav-h) + 18px); display: flex; justify-content: space-between; align-items: flex-start; }
+    .cp-big-index { font-family: var(--font-display); font-size: clamp(46px, 6.2vw, 96px); line-height: .88; font-weight: 700; color: var(--text); }
     .cp-big-index small { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--text-muted); margin-top: 8px; }
-    .cp-cam-readout {
-      text-align: right;
-      font-size: 12px;
-      letter-spacing: .08em;
-      color: var(--text-muted);
-    }
+    .cp-cam-readout { text-align: right; font-size: 12px; letter-spacing: .08em; color: var(--text-muted); }
     .cp-cam-readout strong { display: block; color: var(--signal); font-size: 15px; min-width: 11ch; }
 
-    /* 3D Perspective Card Stack */
-    .cp-layers {
-      position: absolute;
-      inset: 0;
-      perspective: 1000px;
-      perspective-origin: 64% 52%;
-      pointer-events: none;
-    }
-    .cp-layer {
-      position: absolute;
-      inset: 0;
-      transform-style: preserve-3d;
-      pointer-events: none;
-    }
-    .cp-frame {
-      position: absolute;
-      top: 50%;
-      left: 64%;
-      width: min(50vw, 760px, 78svh);
-      transform-style: preserve-3d;
-      will-change: transform, opacity;
-      pointer-events: auto;
-    }
-    .cp-card-chrome {
-      background: var(--surface-200);
-      border: 1px solid var(--line);
-    }
+    .cp-layers { position: absolute; inset: 0; perspective: 1000px; perspective-origin: 64% 52%; pointer-events: none; }
+    .cp-layer { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+    .cp-frame { position: absolute; top: 50%; left: 64%; width: min(50vw, 780px, 78svh); transform-style: preserve-3d; will-change: transform, opacity; pointer-events: auto; }
+    .cp-card-chrome { background: var(--surface-200); border: 1px solid var(--line); }
     .cp-browser-bar {
       display: flex;
       justify-content: space-between;
@@ -622,236 +577,149 @@
     .cp-dots { display: inline-flex; gap: 6px; }
     .cp-dots i { width: 8px; height: 8px; background: var(--line-strong); display: block; font-style: normal; }
     .cp-dots i:first-child { background: var(--signal); }
+
     .cp-screen {
       aspect-ratio: 16 / 10;
-      padding: clamp(18px, 2.5vw, 30px);
+      padding: clamp(16px, 2.2vw, 26px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: linear-gradient(145deg, #161412 0%, #0e0d0c 100%);
+      background: #0e0d0c;
       position: relative;
+      overflow: hidden;
     }
-    .cp-screen-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
-    .cp-badge { font-size: 10px; padding: 3px 8px; border: 1px solid var(--signal); color: var(--signal); text-transform: uppercase; letter-spacing: .08em; }
-    .cp-screen h3 { font-family: var(--font-display); font-size: clamp(22px, 2.5vw, 34px); line-height: 1.08; color: var(--text); margin: 10px 0 8px; }
-    .cp-tele-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .cp-tele {
-      padding: 9px 11px;
-      border: 1px solid var(--line);
-      background: rgba(14, 13, 12, .75);
-      font-size: 11.5px;
-    }
-    .cp-tele span { display: block; color: var(--text-muted); font-size: 10px; text-transform: uppercase; }
-    .cp-tele strong { color: var(--text); font-weight: 500; }
-
-    /* Bottom-left active project details & bottom HUD track */
-    .cp-bottom-hud {
-      position: relative;
-      z-index: 150;
-      padding-bottom: 24px;
-    }
-    .cp-details-wrap {
-      position: relative;
-      min-height: 150px;
-      max-width: 440px;
-      margin-bottom: 18px;
-    }
-    .cp-details {
-      position: absolute;
-      inset: 0 auto auto 0;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity .35s ease, transform .35s var(--ease-out-expo);
-    }
-    .cp-details[data-active="true"] {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    .cp-details h4 { font-family: var(--font-display); font-size: 22px; margin-bottom: 6px; color: var(--text); }
-    .cp-details p { font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px; }
-
-    .cp-hud-track {
-      height: 1px;
-      background: var(--line);
-      position: relative;
-      margin-bottom: 8px;
-    }
-    .cp-hud-bar {
+    .cp-bg-img {
       position: absolute;
       inset: 0;
-      background: var(--signal);
-      transform-origin: left center;
-      transform: scaleX(0);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      filter: brightness(0.68) contrast(1.06);
     }
-    .cp-ticks {
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
+    .cp-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14,13,12,.45) 0%, rgba(14,13,12,.15) 38%, rgba(14,13,12,.92) 100%);
+      z-index: 1;
     }
-    .cp-tick {
-      min-width: 40px;
-      min-height: 40px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      color: var(--text-muted);
-      border-bottom: 2px solid transparent;
-      transition: color .2s ease, border-color .2s ease;
+    .cp-screen > *:not(.cp-bg-img) { position: relative; z-index: 2; }
+    .cp-screen-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .cp-badge { font-size: 10px; padding: 3px 8px; border: 1px solid var(--signal); background: rgba(14,13,12,.75); color: var(--signal); text-transform: uppercase; letter-spacing: .08em; }
+    .cp-logo-chip {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      background: rgba(14,13,12,.75);
+      padding: 3px 8px;
+      border: 1px solid rgba(255,255,255,.12);
     }
-    .cp-tick:hover { color: var(--text); }
-    .cp-tick[aria-current="true"] {
-      color: var(--signal);
-      border-bottom-color: var(--signal);
-      font-weight: 600;
-    }
+    .cp-screen h3 { font-family: var(--font-display); font-size: clamp(20px, 2.3vw, 32px); line-height: 1.08; color: #f4f0e8; text-shadow: 0 2px 14px rgba(0,0,0,.85); margin-bottom: 10px; }
+    .cp-tele-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .cp-tele { padding: 8px 10px; border: 1px solid rgba(244,240,232,.14); background: rgba(14, 13, 12, .84); backdrop-filter: blur(4px); font-size: 11px; }
+    .cp-tele span { display: block; color: var(--text-muted); font-size: 9.5px; text-transform: uppercase; }
+    .cp-tele strong { color: #f4f0e8; font-weight: 500; }
 
-    /* LOWER #work - Featured Showcases w/ Overlapping Phone + Desktop Parallax */
-    .redesigns-wrap {
-      border-top: 1px solid var(--line);
-      padding-top: clamp(72px, 6vw, 112px);
-      padding-bottom: var(--section-y);
-    }
-    .redesigns-head {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 24px;
-      align-items: end;
-      margin-bottom: 56px;
-    }
+    .cp-bottom-hud { position: relative; z-index: 150; padding-bottom: 24px; }
+    .cp-details-wrap { position: relative; min-height: 148px; max-width: 440px; margin-bottom: 18px; }
+    .cp-details { position: absolute; inset: 0 auto auto 0; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .35s ease, transform .35s var(--ease-out-expo); }
+    .cp-details[data-active="true"] { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .cp-details h4 { font-family: var(--font-display); font-size: 22px; margin-bottom: 6px; color: var(--text); }
+    .cp-details p { font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px; }
+    .cp-hud-track { height: 1px; background: var(--line); position: relative; margin-bottom: 8px; }
+    .cp-hud-bar { position: absolute; inset: 0; background: var(--signal); transform-origin: left center; transform: scaleX(0); }
+    .cp-ticks { display: flex; justify-content: space-between; gap: 6px; }
+    .cp-tick { min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; color: var(--text-muted); border-bottom: 2px solid transparent; transition: color .2s ease, border-color .2s ease; }
+    .cp-tick:hover { color: var(--text); }
+    .cp-tick[aria-current="true"] { color: var(--signal); border-bottom-color: var(--signal); font-weight: 600; }
+
+    /* LOWER #work - Flagship Case Builds w/ Desktop + Overlapping Phone */
+    .redesigns-wrap { border-top: 1px solid var(--line); padding-top: clamp(72px, 6vw, 112px); padding-bottom: var(--section-y); }
+    .redesigns-head { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: end; margin-bottom: 56px; }
     .redesigns-head-left { grid-column: 1 / span 7; }
     .redesigns-head-right { grid-column: 8 / span 5; }
-    .disclaimer-box {
-      padding: 14px 16px;
-      border: 1px solid var(--line);
-      background: var(--surface-200);
-      font-size: 11px;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
+    .disclaimer-box { padding: 14px 16px; border: 1px solid var(--line); background: var(--surface-200); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
 
-    .showcase-list { display: flex; flex-direction: column; gap: 84px; }
-    .showcase-row {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 32px 24px;
-      align-items: start;
-    }
+    .showcase-list { display: flex; flex-direction: column; gap: 92px; }
+    .showcase-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px 24px; align-items: start; }
     .showcase-media { grid-column: 1 / span 8; position: relative; }
-    .showcase-aside {
-      grid-column: 9 / span 4;
-      position: sticky;
-      top: calc(var(--nav-h) + 28px);
-    }
+    .showcase-aside { grid-column: 9 / span 4; position: sticky; top: calc(var(--nav-h) + 28px); }
     .showcase-desktop {
       aspect-ratio: 16 / 10;
-      background: var(--surface-200);
+      background: #141311;
       border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transition: transform .5s var(--ease-out-expo);
+    }
+    .showcase-media:hover .showcase-desktop { transform: scale(1.015); }
+    .showcase-desktop-body {
+      flex: 1;
+      position: relative;
       padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-      transition: transform .5s var(--ease-out-expo);
     }
-    .showcase-media:hover .showcase-desktop { transform: scale(1.015); }
+    .showcase-desktop-body img.desk-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.62) contrast(1.06);
+      z-index: 0;
+    }
+    .showcase-desktop-body::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14,13,12,.35) 0%, rgba(14,13,12,.88) 100%);
+      z-index: 1;
+    }
+    .showcase-desktop-body > *:not(.desk-bg) { position: relative; z-index: 2; }
     .showcase-phone {
       position: absolute;
-      bottom: -24px;
+      bottom: -26px;
       right: 28px;
-      width: 22%;
-      min-width: 126px;
+      width: 24%;
+      min-width: 132px;
       aspect-ratio: 390 / 844;
       border: 1px solid var(--line-strong);
       background: #141210;
-      padding: 10px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, .55);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, .65);
       will-change: transform;
-      z-index: 4;
+      z-index: 5;
     }
     .phone-notch { width: 34%; height: 4px; background: var(--line-strong); margin: 0 auto 6px; }
     .phone-screen {
       flex: 1;
       border: 1px solid var(--line);
       background: #0e0d0c;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      font-size: 10px;
-    }
-    .outline-idx {
-      font-family: var(--font-display);
-      font-size: clamp(44px, 5vw, 72px);
-      line-height: .9;
-      color: transparent;
-      -webkit-text-stroke: 1px var(--line-strong);
-      margin-bottom: 12px;
-      user-select: none;
-    }
-
-    .cta-strip {
-      margin-top: 72px;
-      padding-top: 36px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    /* 03 / EXPERIENCE & 06 / CERTIFICATIONS - Scroll-Scrubbed Vertical Rail */
-    .rail-list {
-      position: relative;
-      list-style: none;
-    }
-    .rail-track {
-      position: absolute;
-      left: calc(25% + 5px);
-      top: 8px;
-      bottom: 8px;
-      width: 1px;
-      background: var(--line);
-    }
-    .rail-fill {
-      width: 100%;
-      height: 100%;
-      background: var(--text);
-      transform-origin: top center;
-      transform: scaleY(0);
-      will-change: transform;
-    }
-    .rail-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding-bottom: 48px;
+      overflow: hidden;
       position: relative;
     }
+    .phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .outline-idx { font-family: var(--font-display); font-size: clamp(44px, 5vw, 72px); line-height: .9; color: transparent; -webkit-text-stroke: 1px var(--line-strong); margin-bottom: 12px; user-select: none; }
+
+    .cta-strip { margin-top: 72px; padding-top: 36px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+
+    /* 03 / EXPERIENCE & 06 / CERTIFICATIONS RAIL */
+    .rail-list { position: relative; list-style: none; }
+    .rail-track { position: absolute; left: calc(25% + 5px); top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+    .rail-fill { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--text); transform-origin: top center; transform: scaleY(0); will-change: transform; }
+    .rail-row { display: grid; grid-template-columns: repeat(4, 1fr); padding-bottom: 48px; position: relative; }
     .rail-row:last-child { padding-bottom: 0; }
     .rail-date { padding-right: 28px; color: var(--text-muted); }
-    .rail-node {
-      position: absolute;
-      left: 25%;
-      top: 6px;
-      width: 11px;
-      height: 11px;
-      background: var(--surface-100);
-      border: 2px solid var(--line-strong);
-      z-index: 3;
-      transition: background-color .25s ease, border-color .25s ease;
-    }
+    .rail-node { position: absolute; left: 25%; top: 6px; width: 11px; height: 11px; background: var(--surface-100); border: 2px solid var(--line-strong); z-index: 3; transition: background-color .25s ease, border-color .25s ease; }
     .rail-row.is-lit .rail-node { background: var(--text); border-color: var(--text); }
     .rail-row:first-child.is-lit .rail-node { background: var(--signal); border-color: var(--signal); }
     .rail-content { grid-column: 2 / span 3; padding-left: 44px; }
@@ -860,140 +728,85 @@
     .dash-list li { position: relative; padding-left: 18px; }
     .dash-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 10px; height: 1px; background: var(--line-strong); }
 
-    /* 04 / STACK - content/skills.ts with --brand:#HEX hover */
-    .stack-layout {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 32px;
-      align-items: start;
-    }
-    .stack-sticky { grid-column: 1 / span 4; position: sticky; top: calc(var(--nav-h) + 32px); }
-    .stack-editor-col { grid-column: 5 / span 8; }
-    .editor {
+    /* Certificate showcase thumb inside 06 / CERTIFICATIONS */
+    .cert-thumb {
+      margin-top: 14px;
+      max-width: 340px;
       border: 1px solid var(--line);
       background: var(--surface-200);
+      overflow: hidden;
     }
-    .editor-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 11px 16px;
-      border-bottom: 1px solid var(--line);
-      background: var(--surface-300);
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .ed-row {
-      display: grid;
-      grid-template-columns: 3rem 1fr;
-      padding: 4px 14px;
-      transition: background-color .15s ease;
-    }
+    .cert-thumb img { width: 100%; height: auto; transition: transform .4s var(--ease-out-expo); }
+    .cert-thumb:hover img { transform: scale(1.02); }
+
+    /* 04 / STACK */
+    .stack-layout { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; align-items: start; }
+    .stack-sticky { grid-column: 1 / span 4; position: sticky; top: calc(var(--nav-h) + 32px); }
+    .stack-editor-col { grid-column: 5 / span 8; }
+    .editor { border: 1px solid var(--line); background: var(--surface-200); }
+    .editor-topbar { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-bottom: 1px solid var(--line); background: var(--surface-300); font-size: 12px; color: var(--text-muted); }
+    .ed-row { display: grid; grid-template-columns: 3rem 1fr; padding: 4px 14px; transition: background-color .15s ease; }
     .ed-row:hover { background: var(--surface-300); }
     .ed-ln { color: var(--line-strong); font-size: 12px; user-select: none; padding-top: 2px; }
     .ed-pills { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 0 6px 20px; }
-    .s-pill {
-      --brand: #ef4b4f;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 10px;
-      border: 1px solid var(--line);
-      background: var(--surface-100);
-      font-size: 12px;
-      color: var(--text);
-      transition: border-color .2s ease, color .2s ease, transform .2s var(--ease-out-expo);
-    }
+    .s-pill { --brand: #ef4b4f; display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border: 1px solid var(--line); background: var(--surface-100); font-size: 12px; color: var(--text); transition: border-color .2s ease, transform .2s var(--ease-out-expo); }
     .s-pill svg { width: 14px; height: 14px; fill: var(--text-muted); transition: fill .2s ease; flex-shrink: 0; }
     .s-pill:hover { border-color: var(--brand); transform: translateY(-1px); }
     .s-pill:hover svg { fill: var(--brand); }
 
     /* 05 / LEADERSHIP rows */
-    .lead-row {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 20px;
-      padding: 40px 0;
-      border-top: 1px solid var(--line);
-      align-items: start;
-    }
+    .lead-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; padding: 40px 0; border-top: 1px solid var(--line); align-items: start; }
     .lead-row:last-of-type { border-bottom: 1px solid var(--line); margin-bottom: 64px; }
     .lead-num { grid-column: 1 / span 2; color: var(--signal); font-weight: 600; }
     .lead-title { grid-column: 3 / span 5; transition: transform .35s var(--ease-out-expo); }
     .lead-row:hover .lead-title { transform: translateX(12px); }
     .lead-desc { grid-column: 8 / span 5; }
 
-    /* 07 / CONTACT & FOOTER */
-    .talk-word {
-      font-family: var(--font-display);
-      font-size: clamp(54px, 14.5vw, 224px);
-      line-height: .86;
-      font-weight: 700;
-      letter-spacing: -.02em;
-      margin-bottom: 36px;
-      overflow: hidden;
+    /* 07 / CONTACT & STUDIO ECOSYSTEM LOGOS */
+    .brands-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 48px;
     }
-    .talk-char {
-      display: inline-block;
-      clip-path: inset(0 0 100% 0);
-      transform: translateY(20%);
-      transition: clip-path .7s var(--ease-out-expo), transform .7s var(--ease-out-expo);
-      transition-delay: calc(var(--i) * 35ms);
+    .brand-tile {
+      border: 1px solid var(--line);
+      background: var(--surface-200);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 106px;
+      transition: border-color .2s ease, background-color .2s ease;
     }
+    .brand-tile:hover { border-color: var(--signal); background: var(--surface-300); }
+    .brand-tile img { max-height: 44px; width: auto; object-fit: contain; }
+    .brand-tile span { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+
+    .talk-word { font-family: var(--font-display); font-size: clamp(54px, 14.5vw, 224px); line-height: .86; font-weight: 700; letter-spacing: -.02em; margin-bottom: 36px; overflow: hidden; }
+    .talk-char { display: inline-block; clip-path: inset(0 0 100% 0); transform: translateY(20%); transition: clip-path .7s var(--ease-out-expo), transform .7s var(--ease-out-expo); transition-delay: calc(var(--i) * 35ms); }
     .talk-word.is-in .talk-char { clip-path: inset(0 0 0% 0); transform: translateY(0); }
 
-    .contact-split {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 32px;
-      padding: 40px 0 56px;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
+    .contact-split { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; padding: 40px 0 56px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .contact-left { grid-column: 1 / span 6; }
     .contact-right { grid-column: 7 / span 6; }
     .else-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
-    .else-btn {
-      padding: 12px 14px;
-      border: 1px solid var(--line);
-      background: var(--surface-200);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12.5px;
-      transition: border-color .2s ease, background-color .2s ease;
-    }
+    .else-btn { padding: 12px 14px; border: 1px solid var(--line); background: var(--surface-200); display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; transition: border-color .2s ease, background-color .2s ease; }
     .else-btn:hover { border-color: var(--signal); background: var(--surface-300); }
     .else-btn span { color: var(--signal); }
 
-    .footer-grid {
-      padding: 32px 0;
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 20px;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-    }
-    .colophon {
-      padding: 18px 0 36px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 11px;
-      letter-spacing: .06em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
+    .footer-grid { padding: 32px 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; align-items: center; border-bottom: 1px solid var(--line); }
+    .colophon { padding: 18px 0 36px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 11px; letter-spacing: .06em; color: var(--text-muted); text-transform: uppercase; }
 
-    /* Mobile & Tablet Responsive */
     @media (max-width: 1023px) {
       .hero-reel-wrap, .hero-sub-col, .hero-cta-col,
-      .about-bio, .redesigns-head-left, .redesigns-head-right,
+      .about-portrait-col, .about-bio, .redesigns-head-left, .redesigns-head-right,
       .showcase-media, .showcase-aside, .stack-sticky, .stack-editor-col,
       .contact-left, .contact-right { grid-column: 1 / -1; position: static; }
       .hero-cta-col { justify-content: flex-start; }
-      .facts-grid { grid-template-columns: repeat(2, 1fr); }
+      .facts-grid, .brands-strip { grid-template-columns: repeat(2, 1fr); }
       .cp-layers { perspective-origin: 50% 34%; }
       .cp-frame { left: 50%; top: 44%; width: min(88vw, 540px); }
       .rail-track { left: 5px; }
@@ -1002,12 +815,12 @@
       .rail-content { grid-column: 1; padding-left: 0; margin-top: 8px; }
       .lead-num, .lead-title, .lead-desc { grid-column: 1 / -1; }
       .footer-grid > div { grid-column: 1 / -1 !important; }
-      .showcase-phone { width: 115px; right: 12px; bottom: -16px; }
+      .showcase-phone { width: 118px; right: 12px; bottom: -16px; }
     }
     @media (max-width: 600px) {
       .nav-links { gap: 12px; }
       .nav-links .num { display: none; }
-      .facts-grid { grid-template-columns: 1fr; }
+      .facts-grid, .brands-strip { grid-template-columns: 1fr; }
       .fact-cell { border-right: none; border-bottom: 1px solid var(--line); }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -1019,7 +832,6 @@
 </head>
 <body>
 
-  <!-- Custom Inverted Cursor -->
   <div class="il-cursor" id="ilCursor" aria-hidden="true">
     <div class="il-cursor__pill" id="ilCursorPill"></div>
   </div>
@@ -1028,10 +840,9 @@
   <header class="site-header theme-ink" id="siteHeader">
     <div class="container-x nav-row">
       <a href="#top" class="nav-brand" data-cursor="Top">
-        <svg viewBox="0 0 84 40" width="42" height="20" aria-hidden="true">
-          <path d="M4 34V6h8l10 14L32 6h8v28h-7V18L22 32 11 18v16H4zm44 0V6h24v7H55v5h14v6H55v10h-7z" fill="#f4f0e8"/>
-          <rect x="74" y="2" width="8" height="8" fill="#ef4b4f"/>
-        </svg>
+        <span class="brand-icon-wrap">
+          <img src="assets/mrfall-f-transparent.png" alt="MrFall F Monogram" width="22" height="22" />
+        </span>
         <span>el mehdi hamte</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -1060,34 +871,49 @@
           <div class="il-frame" data-cursor="Cycle">
             <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
             <div class="reel-stage" id="heroReel">
-              <div class="reel-item is-active" data-title="AL BARID BANK · EZY CUPS" data-sub="ESPORTS PRODUCTION · 50K MAD">
+              <div class="reel-item is-active" data-title="MGE MAIN STAGE" data-sub="ESPORTS PRODUCTION · 50K MAD">
+                <img class="reel-bg" src="assets/mge-main-stage.jpg" alt="Morocco Gaming Expo Main Stage" />
                 <div class="reel-top"><span>NATIONAL CIRCUIT // 2025–2026</span><span>[01]</span></div>
-                <div class="reel-title">Al Barid Bank EZY Cups &amp; Morocco Gaming Expo</div>
-                <div class="reel-bottom"><span>QUALIFIERS + LAN STAGE</span><span>30K – 50K MAD</span></div>
+                <div>
+                  <div class="reel-title">Morocco Gaming Expo &amp; EZY National Cups</div>
+                  <div class="reel-bottom"><span>QUALIFIERS + LIVE STAGE</span><span>30K – 50K MAD</span></div>
+                </div>
               </div>
-              <div class="reel-item" data-title="RASS DERB CUP BOT" data-sub="DISCORD AUTOMATION · GITHUB">
-                <div class="reel-top"><span>PUBG MOBILE FLASH // 30K DH</span><span>[02]</span></div>
-                <div class="reel-title">Rass Derb Cup Tournament Bot Architecture</div>
-                <div class="reel-bottom"><span>DISCORD.JS + TYPESCRIPT</span><span>10,000+ USERS</span></div>
+              <div class="reel-item" data-title="E-DAWRY FINALS · B2R" data-sub="PRIZE CHECKS · TROPHIES">
+                <img class="reel-bg" src="assets/e-dawry-b2r-victory.jpg" alt="El Mehdi Hamte with E-Dawry Finals Checks and B2R Flag" />
+                <div class="reel-top"><span>BACK2REVENGE ESPORTS // MOROCCO</span><span>[02]</span></div>
+                <div>
+                  <div class="reel-title">Competitive Championships &amp; Roster Ops</div>
+                  <div class="reel-bottom"><span>10K / 5K / 3K / 2K MAD</span><span>MULTI-TITLE WINS</span></div>
+                </div>
               </div>
-              <div class="reel-item" data-title="KOD THE BEST" data-sub="556,887 MEMBERS · 300+ BOTS">
-                <div class="reel-top"><span>HIGH-SCALE INFRASTRUCTURE</span><span>[03]</span></div>
-                <div class="reel-title">50+ Core Systems &amp; 300+ Commercial Bots</div>
-                <div class="reel-bottom"><span>159,450 CONCURRENT PEAK</span><span>NODE / PYTHON</span></div>
+              <div class="reel-item" data-title="THE HIVE#2816 ✓ APP" data-sub="RASS DERB CUP &amp; B2R BOTS">
+                <img class="reel-bg" src="assets/the-hive-discord.png" alt="The Hive Verified Discord Bot Profile" />
+                <div class="reel-top"><span>VERIFIED DISCORD BOT // 300+ SYSTEMS</span><span>[03]</span></div>
+                <div>
+                  <div class="reel-title">The Hive — Tournament &amp; Automation Engine</div>
+                  <div class="reel-bottom"><span>RASS DERB CUP (30K DH)</span><span>PRIVILEGED INTENTS</span></div>
+                </div>
               </div>
-              <div class="reel-item" data-title="ASHIRA STUDIO BUILDS" data-sub="UNITY C# · GODOT · ITCH.IO">
-                <div class="reel-top"><span>GAME DEVELOPMENT // 2024–2026</span><span>[04]</span></div>
-                <div class="reel-title">Rembo V, New Vision, VEGAS &amp; Jam Prototypes</div>
-                <div class="reel-bottom"><span>GGJ &amp; MOROCCAN JAMS</span><span>PLAYABLE BUILDS</span></div>
+              <div class="reel-item" data-title="RADIO MARS · GAMING" data-sub="MEDIA &amp; BROADCAST FEATURE">
+                <img class="reel-bg" src="assets/radiomars-interview-1.jpg" alt="El Mehdi Hamte on Radio Mars Makayne Ghir Gaming" />
+                <div class="reel-top"><span>MEDIA APPEARANCE // MAKAYNE GHIR GAMING</span><span>[04]</span></div>
+                <div>
+                  <div class="reel-title">Radio Mars Esports &amp; Game Industry Guest</div>
+                  <div class="reel-bottom"><span>MOROCCO ESPORTS VOICE</span><span>LIVE RADIO</span></div>
+                </div>
               </div>
-              <div class="reel-item" data-title="FIFAE / EBOTOLA &amp; BOM" data-sub="BROADCAST · REFEREE · ADMIN">
-                <div class="reel-top"><span>FEDERATION &amp; STAGE OPS</span><span>[05]</span></div>
-                <div class="reel-title">FIFAe Observer, BOM Referee &amp; GEEK Head Admin</div>
-                <div class="reel-bottom"><span>9+ YEARS EXPERIENCE</span><span>MOROCCO → GLOBAL</span></div>
+              <div class="reel-item" data-title="MGI DOCUMENTARY" data-sub="MOROCCO GAMING INDUSTRY">
+                <img class="reel-bg" src="assets/mgi-documentary-interview.jpg" alt="Morocco Gaming Industry Video Interview" />
+                <div class="reel-top"><span>GAME DEVELOPMENT // MGI FEATURE</span><span>[05]</span></div>
+                <div>
+                  <div class="reel-title">Moroccan Cultural Elements &amp; Indie Games</div>
+                  <div class="reel-bottom"><span>UNITY · GODOT · ASHIRA</span><span>REVENGE STUDIO</span></div>
+                </div>
               </div>
             </div>
             <div class="reel-caption">
-              <span id="reelLabel">AL BARID BANK · EZY CUPS · LAN &amp; ONLINE</span>
+              <span id="reelLabel">MGE MAIN STAGE · ESPORTS PRODUCTION · 50K MAD</span>
               <div class="reel-nav">
                 <button class="reel-btn" id="reelPrev" aria-label="Previous highlight">←</button>
                 <span class="tabular" id="reelCount">01 / 05</span>
@@ -1128,45 +954,55 @@
         <span>// WHOAMI</span>
       </div>
 
-      <div class="fill-statement t-h1" id="fillStatement">
-        <!-- Populated as animated outline->fill words via JS -->
-      </div>
+      <div class="fill-statement t-h1" id="fillStatement"></div>
 
       <div class="about-bio-grid">
+        <div class="about-portrait-col">
+          <div class="il-frame" data-cursor="MrFall">
+            <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+            <div class="about-portrait-box">
+              <img src="assets/radiomars-portrait.jpg" alt="El Mehdi Hamte in B2R jersey at Radio Mars" />
+              <div class="about-portrait-cap">
+                <span>EL MEHDI HAMTE · B2R</span>
+                <span>RADIO MARS STUDIO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="about-bio t-body-lg">
           <p>
-            I'm <strong>El Mehdi Hamte (MrFall)</strong> — an Esports Operations Lead, Tournament Administrator, Unity &amp; Godot Game Developer, and Full-Stack Engineer from Morocco with <strong>9+ years of production experience</strong> across live LAN tournaments, high-concurrency Discord infrastructure, and playable game prototypes.
+            I'm <strong>El Mehdi Hamte (MrFall)</strong> — an Esports Operations Lead, Tournament Organizer, Unity &amp; Godot Game Developer, and Full-Stack Engineer from Morocco with <strong>9+ years of hands-on delivery</strong> across arena tournaments, commercial Discord automation, and playable game builds.
           </p>
           <p>
-            From executing flagship national circuits like <strong>Al Barid Bank EZY Cups (30,000–50,000 MAD)</strong> and <strong>Morocco Gaming Expo (2025 &amp; 2026)</strong> to engineering <strong>300+ custom Discord bots</strong> and scaling <strong>556,887 community members</strong>, I combine real-world event precision with hands-on C#, GDScript, TypeScript, Python, C, and Go engineering.
+            From leading national stage operations for <strong>Al Barid Bank EZY Cups (30,000–50,000 MAD)</strong> and <strong>Morocco Gaming Expo (2025 &amp; 2026)</strong>, officiating <strong>FIFAe / eBOTOLA</strong> &amp; <strong>BOM</strong>, and winning multi-title checks with <strong>BACK2REVENGE</strong>, to building <strong>The Hive</strong> and <strong>300+ custom Discord bots</strong> scaling <strong>556,887 community members</strong>, I bridge live esports precision with real software execution.
           </p>
         </div>
       </div>
 
       <dl class="facts-grid" data-facts>
         <div class="fact-cell">
-          <dt class="fact-val tabular" data-count="556887" data-suffix="+">556K<span>+</span></dt>
+          <dt class="fact-val tabular">556K<span>+</span></dt>
           <dd class="fact-lbl">Community members scaled (159,450 concurrent)</dd>
         </div>
         <div class="fact-cell">
-          <dt class="fact-val tabular" data-count="300" data-suffix="+">300<span>+</span></dt>
+          <dt class="fact-val tabular">300<span>+</span></dt>
           <dd class="fact-lbl">Commercial Discord &amp; tournament bots delivered</dd>
         </div>
         <div class="fact-cell">
-          <dt class="fact-val tabular" data-count="9" data-suffix="+">9<span>+</span></dt>
-          <dd class="fact-lbl">Years scaling esports ops &amp; game software</dd>
+          <dt class="fact-val tabular">9<span>+</span></dt>
+          <dd class="fact-lbl">Years scaling esports ops &amp; game engineering</dd>
         </div>
         <div class="fact-cell">
-          <dt class="fact-val tabular" data-count="50" data-suffix="K">50<span>K</span></dt>
-          <dd class="fact-lbl">MAD flagship national cup prize pools</dd>
+          <dt class="fact-val tabular">50<span>K</span></dt>
+          <dd class="fact-lbl">MAD flagship national cup prize pools delivered</dd>
         </div>
       </dl>
     </div>
   </section>
 
-  <!-- 02 / WORK (INK): PINNED CAMERA.Z Z-TUNNEL + FEATURED SHOWCASES -->
+  <!-- 02 / WORK (INK): PINNED CAMERA.Z 3D Z-TUNNEL WITH REAL PHOTOS -->
   <section class="theme-ink" id="work">
-    <!-- Pinned 3D Z-Axis Camera Tunnel -->
     <div class="cp-wrap" id="cpWrap">
       <div class="cp-stage" id="cpStage">
         <div class="cp-grid-cols" aria-hidden="true">
@@ -1174,7 +1010,7 @@
           <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
 
-        <div class="cp-ghost-title" id="cpGhostTitle">EZY CUPS</div>
+        <div class="cp-ghost-title" id="cpGhostTitle">MGE STAGE</div>
 
         <div class="container-x cp-top-hud">
           <div class="cp-big-index tabular">
@@ -1187,9 +1023,8 @@
           </div>
         </div>
 
-        <!-- 6 Layered 3D Cards spaced 1100px along Z -->
         <div class="cp-layers" id="cpLayers">
-          <!-- 01 -->
+          <!-- 01: MGE & EZY -->
           <div class="cp-layer" style="z-index:106">
             <div class="cp-frame il-frame" data-idx="0" data-cursor="View">
               <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
@@ -1200,131 +1035,136 @@
                   <span class="tabular">01</span>
                 </div>
                 <div class="cp-screen">
+                  <img class="cp-bg-img" src="assets/mge-main-stage.jpg" alt="Morocco Gaming Expo Main Arena Stage" />
                   <div class="cp-screen-top">
                     <span class="cp-badge">Esports Ops · National LAN</span>
-                    <span class="t-label" style="color:var(--text-muted)">2025 – 2026</span>
+                    <span class="t-label" style="color:#f4f0e8">2025 – 2026</span>
                   </div>
-                  <h3>Al Barid Bank EZY Cups &amp; Morocco Gaming Expo</h3>
-                  <div class="cp-tele-grid">
-                    <div class="cp-tele"><span>EZY National Cup</span><strong>50,000 MAD</strong></div>
-                    <div class="cp-tele"><span>EZY eFootball Cup</span><strong>30,000 MAD</strong></div>
-                    <div class="cp-tele"><span>MGE Scope</span><strong>2025 &amp; 2026 Editions</strong></div>
-                    <div class="cp-tele"><span>Role</span><strong>Organizer &amp; Coordinator</strong></div>
+                  <div>
+                    <h3>Al Barid Bank EZY Cups &amp; Morocco Gaming Expo</h3>
+                    <div class="cp-tele-grid">
+                      <div class="cp-tele"><span>EZY National Cup</span><strong>50,000 MAD</strong></div>
+                      <div class="cp-tele"><span>EZY eFootball Cup</span><strong>30,000 MAD</strong></div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 02 -->
+          <!-- 02: THE HIVE BOT & RASS DERB CUP -->
           <div class="cp-layer" style="z-index:105">
             <div class="cp-frame il-frame" data-idx="1" data-cursor="GitHub">
               <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
               <div class="cp-card-chrome">
                 <div class="cp-browser-bar">
                   <span class="cp-dots"><i></i><i></i><i></i></span>
-                  <span>github.com/mr-fall/Rass-Derb-Cup-Discord-Bot</span>
+                  <span>the-hive#2816 · rass-derb-cup-bot</span>
                   <span class="tabular">02</span>
                 </div>
                 <div class="cp-screen">
+                  <img class="cp-bg-img" src="assets/the-hive-discord.png" alt="The Hive Verified Discord App" style="object-position: center 20%;" />
                   <div class="cp-screen-top">
-                    <span class="cp-badge">Automation · Open Source</span>
-                    <span class="t-label" style="color:var(--text-muted)">DEC 2026</span>
+                    <span class="cp-badge">The Hive ✓ APP · Verified</span>
+                    <img class="cp-logo-chip" src="assets/the-hive-logo.webp" alt="The Hive Logo" />
                   </div>
-                  <h3>Rass Derb Cup Bot &amp; PUBG Mobile Circuit</h3>
-                  <div class="cp-tele-grid">
-                    <div class="cp-tele"><span>Prize Pool</span><strong>30,000 DH Flash Cup</strong></div>
-                    <div class="cp-tele"><span>Intents</span><strong>Verified (10K+ Users)</strong></div>
-                    <div class="cp-tele"><span>Stack</span><strong>TypeScript · discord.js</strong></div>
-                    <div class="cp-tele"><span>Features</span><strong>Lobbies · Rosters · Tickets</strong></div>
+                  <div>
+                    <h3>The Hive Bot · Rass Derb Cup (30,000 DH)</h3>
+                    <div class="cp-tele-grid">
+                      <div class="cp-tele"><span>Active Roles</span><strong>★ | B2R BOTS · RASS DERB</strong></div>
+                      <div class="cp-tele"><span>Architecture</span><strong>TypeScript · discord.js</strong></div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 03 -->
+          <!-- 03: BACK2REVENGE & E-DAWRY VICTORY -->
           <div class="cp-layer" style="z-index:104">
             <div class="cp-frame il-frame" data-idx="2" data-cursor="Open">
               <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
               <div class="cp-card-chrome">
                 <div class="cp-browser-bar">
                   <span class="cp-dots"><i></i><i></i><i></i></span>
-                  <span>fifae-ebotola · bom · geek-maroc</span>
+                  <span>back2revenge · e-dawry-finals</span>
                   <span class="tabular">03</span>
                 </div>
                 <div class="cp-screen">
+                  <img class="cp-bg-img" src="assets/e-dawry-b2r-victory.jpg" alt="El Mehdi Hamte with B2R Flag and E-Dawry Prize Checks" />
                   <div class="cp-screen-top">
-                    <span class="cp-badge">Broadcast · Referee · Admin</span>
-                    <span class="t-label" style="color:var(--text-muted)">2025 – NOW</span>
+                    <span class="cp-badge">Founder &amp; CEO · Championships</span>
+                    <img class="cp-logo-chip" src="assets/back2revenge-logo.png" alt="BACK2REVENGE Logo" />
                   </div>
-                  <h3>FIFAe / eBOTOLA, BOM &amp; GEEK Maroc Ops</h3>
-                  <div class="cp-tele-grid">
-                    <div class="cp-tele"><span>FIFAe / eBOTOLA</span><strong>Observer &amp; Production</strong></div>
-                    <div class="cp-tele"><span>BOM 2025–2026</span><strong>Official Referee</strong></div>
-                    <div class="cp-tele"><span>GEEK Maroc &amp; Orange</span><strong>Head Admin</strong></div>
-                    <div class="cp-tele"><span>BACK2REVENGE</span><strong>Founder (2019–Now)</strong></div>
+                  <div>
+                    <h3>BACK2REVENGE &amp; E-Dawry Finals Podiums</h3>
+                    <div class="cp-tele-grid">
+                      <div class="cp-tele"><span>E-Dawry Checks</span><strong>10K / 5K / 3K / 2K MAD</strong></div>
+                      <div class="cp-tele"><span>FIFAe / BOM / GEEK</span><strong>Observer · Referee · Admin</strong></div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 04 -->
+          <!-- 04: ARENA PRODUCTION & RADIO MARS -->
           <div class="cp-layer" style="z-index:103">
-            <div class="cp-frame il-frame" data-idx="3" data-cursor="Scale">
+            <div class="cp-frame il-frame" data-idx="3" data-cursor="Media">
               <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
               <div class="cp-card-chrome">
                 <div class="cp-browser-bar">
                   <span class="cp-dots"><i></i><i></i><i></i></span>
-                  <span>kod-the-best · 300-plus-bots</span>
+                  <span>arena-production · radio-mars</span>
                   <span class="tabular">04</span>
                 </div>
                 <div class="cp-screen">
+                  <img class="cp-bg-img" src="assets/arena-esports-stage.jpg" alt="Large Esports Arena Stage Lighting" />
                   <div class="cp-screen-top">
-                    <span class="cp-badge">Architecture · Scale</span>
-                    <span class="t-label" style="color:var(--text-muted)">2017 – NOW</span>
+                    <span class="cp-badge">Stage Ops &amp; Broadcast</span>
+                    <span class="t-label" style="color:#f4f0e8">NBS · MGE · RADIO MARS</span>
                   </div>
-                  <h3>KOD THE BEST &amp; 300+ Commercial Discord Systems</h3>
-                  <div class="cp-tele-grid">
-                    <div class="cp-tele"><span>Community Peak</span><strong>556,887 Members</strong></div>
-                    <div class="cp-tele"><span>Concurrent Peak</span><strong>159,450 Users</strong></div>
-                    <div class="cp-tele"><span>Flagship Systems</span><strong>50+ Core Bots</strong></div>
-                    <div class="cp-tele"><span>Commercial Delivery</span><strong>300+ Custom Bots</strong></div>
+                  <div>
+                    <h3>Live Arena Execution &amp; Radio Mars Feature</h3>
+                    <div class="cp-tele-grid">
+                      <div class="cp-tele"><span>KOD THE BEST Scale</span><strong>556,887 Members</strong></div>
+                      <div class="cp-tele"><span>Media Spot</span><strong>Makayne Ghir Gaming</strong></div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 05 -->
+          <!-- 05: REVENGE STUDIO / ASHIRA GAME DEV & MGI -->
           <div class="cp-layer" style="z-index:102">
             <div class="cp-frame il-frame" data-idx="4" data-cursor="Play">
               <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
               <div class="cp-card-chrome">
                 <div class="cp-browser-bar">
                   <span class="cp-dots"><i></i><i></i><i></i></span>
-                  <span>mrfall1.itch.io · ashira-studio</span>
+                  <span>revenge-studio · ashira · mrfall1.itch.io</span>
                   <span class="tabular">05</span>
                 </div>
                 <div class="cp-screen">
+                  <img class="cp-bg-img" src="assets/mgi-documentary-interview.jpg" alt="El Mehdi Hamte MGI Game Development Feature" style="object-position: center top;" />
                   <div class="cp-screen-top">
-                    <span class="cp-badge">Game Dev · Unity &amp; Godot</span>
-                    <span class="t-label" style="color:var(--text-muted)">2024 – 2026</span>
+                    <span class="cp-badge">MGI Feature · Unity &amp; Godot</span>
+                    <img class="cp-logo-chip" src="assets/revenge-studio-logo.png" alt="REVENGE STUDIO Logo" />
                   </div>
-                  <h3>Ashira Studio &amp; Shipped Game Jam Prototypes</h3>
-                  <div class="cp-tele-grid">
-                    <div class="cp-tele"><span>Rembo V (GGJ 26)</span><strong>2D Platformer</strong></div>
-                    <div class="cp-tele"><span>New Vision (MGJ 25)</span><strong>Playable Build</strong></div>
-                    <div class="cp-tele"><span>VEGAS &amp; What's Popping?</span><strong>2025–2026 Sprints</strong></div>
-                    <div class="cp-tele"><span>Engines</span><strong>Unity C# · Godot · UE</strong></div>
+                  <div>
+                    <h3>REVENGE / Ashira Studio &amp; MGI Game Dev</h3>
+                    <div class="cp-tele-grid">
+                      <div class="cp-tele"><span>Shipped Prototypes</span><strong>Rembo V · New Vision · VEGAS</strong></div>
+                      <div class="cp-tele"><span>Cultural Vision</span><strong>Moroccan Heritage Games</strong></div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 06 -->
+          <!-- 06: MR.FALL SYSTEMS & AI -->
           <div class="cp-layer" style="z-index:101">
             <div class="cp-frame il-frame" data-idx="5" data-cursor="GitHub">
               <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
@@ -1335,16 +1175,17 @@
                   <span class="tabular">06</span>
                 </div>
                 <div class="cp-screen">
+                  <img class="cp-bg-img" src="assets/mrfall-wordmark.png" alt="MR.FALL Brand Wordmark" style="object-fit: cover; filter: brightness(0.92);" />
                   <div class="cp-screen-top">
-                    <span class="cp-badge">Systems · C / Go / AI</span>
-                    <span class="t-label" style="color:var(--text-muted)">461+ COMMITS</span>
+                    <span class="cp-badge">Systems · C / Go / Gemini AI</span>
+                    <span class="t-label" style="color:#f4f0e8">461+ CONTRIBUTIONS</span>
                   </div>
-                  <h3>Huffman Compression, 1337 Piscine &amp; Gemini AI</h3>
-                  <div class="cp-tele-grid">
-                    <div class="cp-tele"><span>tooba-bot.v0.1</span><strong>Google Gemini AI</strong></div>
-                    <div class="cp-tele"><span>UIR Huffman Project</span><strong>Compression Engine</strong></div>
-                    <div class="cp-tele"><span>1337 &amp; Zone01</span><strong>C Systems &amp; Go</strong></div>
-                    <div class="cp-tele"><span>Web Stack</span><strong>TypeScript · FastAPI</strong></div>
+                  <div>
+                    <h3>Huffman Compression, 1337 Piscine &amp; tooba-bot AI</h3>
+                    <div class="cp-tele-grid">
+                      <div class="cp-tele"><span>tooba-bot.v0.1</span><strong>Google Gemini AI (Python)</strong></div>
+                      <div class="cp-tele"><span>UIR &amp; 42 Training</span><strong>Huffman · C · Go · FastAPI</strong></div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1352,37 +1193,36 @@
           </div>
         </div>
 
-        <!-- Bottom-left Active Card Copy + Progress Track -->
         <div class="container-x cp-bottom-hud">
           <div class="cp-details-wrap" id="cpDetailsWrap">
             <div class="cp-details" data-active="true">
-              <h4>Al Barid Bank EZY Cups &amp; MGE</h4>
-              <p>National LAN &amp; online tournament execution (30k–50k MAD), brackets, rulebooks, and live stage coordination.</p>
+              <h4>EZY Cups &amp; Morocco Gaming Expo</h4>
+              <p>National LAN &amp; online tournament delivery (30,000–50,000 MAD) plus main-stage MGE 2025–2026 coordination.</p>
               <a href="https://www.start.gg/user/ae15e5a9" target="_blank" rel="noopener" class="il-btn" data-cursor="Open">Start.gg Profile</a>
             </div>
             <div class="cp-details" data-active="false">
-              <h4>Rass Derb Cup Discord Bot</h4>
-              <p>Automated registration, lobby scheduling, and verified Privileged Intents bot powering a 30,000 DH PUBG Mobile cup.</p>
+              <h4>The Hive#2816 ✓ APP · Rass Derb Cup</h4>
+              <p>Verified Discord tournament &amp; community engine powering Rass Derb Cup (30,000 DH) &amp; ★ | B2R BOTS.</p>
               <a href="https://github.com/mr-fall/Rass-Derb-Cup-Discord-Bot" target="_blank" rel="noopener" class="il-btn" data-cursor="GitHub">View Repository</a>
             </div>
             <div class="cp-details" data-active="false">
-              <h4>FIFAe / eBOTOLA &amp; GEEK Maroc</h4>
-              <p>Broadcast observer workflows, BOM refereeing (2025–2026), and Head Admin competitive integrity management.</p>
+              <h4>BACK2REVENGE &amp; E-Dawry Finals</h4>
+              <p>Multi-title trophy &amp; prize-check runs alongside FIFAe observer workflows, BOM refereeing, and GEEK Maroc ops.</p>
               <a href="https://www.linkedin.com/in/mehdi-hamet" target="_blank" rel="noopener" class="il-btn" data-cursor="LinkedIn">LinkedIn Experience</a>
             </div>
             <div class="cp-details" data-active="false">
-              <h4>KOD THE BEST &amp; 300+ Bots</h4>
-              <p>50+ core automation platforms scaling to 556,887 members &amp; 159,450 concurrent users plus 300+ client bots.</p>
+              <h4>Arena Production &amp; Radio Mars</h4>
+              <p>Scaled KOD THE BEST to 556,887 members (159,450 concurrent) and featured live on Radio Mars Makayne Ghir Gaming.</p>
               <a href="https://stackoverflow.com/users/27289813/el-mehdi-hamte" target="_blank" rel="noopener" class="il-btn" data-cursor="Stack">Developer Profile</a>
             </div>
             <div class="cp-details" data-active="false">
-              <h4>Ashira Studio &amp; Game Jams</h4>
-              <p>Playable Unity C#, Godot, and Unreal builds including Rembo V, VEGAS, What's Popping?, New Vision &amp; Bubble Rush.</p>
+              <h4>REVENGE / Ashira Studio &amp; MGI</h4>
+              <p>Featured on Morocco Gaming Industry discussing cultural heritage integration alongside shipped Unity/Godot jam builds.</p>
               <a href="https://mrfall1.itch.io/" target="_blank" rel="noopener" class="il-btn" data-cursor="Play">Play on itch.io</a>
             </div>
             <div class="cp-details" data-active="false">
-              <h4>Systems, Huffman &amp; Gemini AI</h4>
-              <p>Low-level C (1337 Piscine), Go (Zone01), lossless compression algorithms, and Python Gemini AI integrations.</p>
+              <h4>MR.FALL · Systems &amp; Gemini AI</h4>
+              <p>C systems (1337 Piscine), Go (Zone01), UIR Huffman Compression, and Google Gemini AI workflows in Python.</p>
               <a href="https://github.com/mr-fall" target="_blank" rel="noopener" class="il-btn" data-cursor="GitHub">Explore GitHub</a>
             </div>
           </div>
@@ -1400,132 +1240,179 @@
       </div>
     </div>
 
-    <!-- Lower #work: Deep-Dive Showcases (matching Independent Redesigns architecture) -->
+    <!-- LOWER #work: 3 FLAGSHIP CASE BUILDS W/ REAL PHOTOS & [data-phone] PARALLAX -->
     <div class="container-x redesigns-wrap">
       <div class="redesigns-head">
         <div class="redesigns-head-left">
-          <div class="t-label" style="color:var(--text-muted); margin-bottom:12px;">// DEEP DIVES &amp; BUILDS</div>
-          <h2 class="t-display">Flagship <span class="t-key">case builds</span></h2>
+          <div class="t-label" style="color:var(--text-muted); margin-bottom:12px;">// REAL PRODUCTION PROOF</div>
+          <h2 class="t-display">Flagship <span class="t-key">showcases</span></h2>
         </div>
         <div class="redesigns-head-right">
           <div class="disclaimer-box">
-            PRODUCTION SYSTEMS &amp; SHIPPED PROTOTYPES ENGINEERED END-TO-END FOR TOURNAMENTS AND STUDIOS.
+            VERIFIED DISCORD BOT ARCHITECTURE, NATIONAL ARENA STAGES, RADIO MARS &amp; MGI GAME DEV APPEARANCES.
           </div>
         </div>
       </div>
 
       <div class="showcase-list">
-        <!-- Showcase 01 with overlapping Mobile Frame -->
+        <!-- Showcase 01: The Hive Bot -->
         <article class="showcase-row">
           <div class="showcase-media il-frame" data-cursor="GitHub">
             <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
             <div class="showcase-desktop">
-              <div class="cp-browser-bar" style="margin:-24px -24px 0;">
+              <div class="cp-browser-bar">
                 <span class="cp-dots"><i></i><i></i><i></i></span>
-                <span>github.com/mr-fall/Rass-Derb-Cup-Discord-Bot</span>
-                <span>NODE.JS / TS</span>
+                <span>The Hive#2816 {/} · Verified Discord App</span>
+                <span>B2R BOTS</span>
               </div>
-              <div style="margin:auto 0;">
-                <div class="t-label" style="color:var(--signal); margin-bottom:8px;">TOURNAMENT INFRASTRUCTURE · 30,000 DH</div>
-                <div class="t-h1" style="margin-bottom:12px;">Automated Qualifier &amp; Lobby Orchestration</div>
-                <p class="t-small" style="color:var(--text-muted); max-width:520px;">
-                  Real-time Discord slash commands, team verification rosters, automated room-credential dispatch, and support ticketing engineered for high-traffic PUBG Mobile brackets.
-                </p>
-              </div>
-              <div class="cp-tele-grid" style="max-width:540px;">
-                <div class="cp-tele"><span>Verification</span><strong>Privileged Intents Approved</strong></div>
-                <div class="cp-tele"><span>Runtime</span><strong>Discord.js v14 · TypeScript</strong></div>
+              <div class="showcase-desktop-body">
+                <img class="desk-bg" src="assets/mrfall-wordmark.png" alt="MR.FALL Banner" style="filter: brightness(0.45);" />
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
+                  <img src="assets/the-hive-logo.webp" alt="The Hive Logo" style="width:74px; height:74px; border:1px solid var(--line-strong);" />
+                  <span class="cp-badge">✓ APP · VERIFIED INTENTS</span>
+                </div>
+                <div style="margin:auto 0; padding:14px 0;">
+                  <div class="t-h1" style="margin-bottom:8px;">The Hive &amp; Rass Derb Cup Bot</div>
+                  <p class="t-small" style="color:#d6cfc2; max-width:500px;">
+                    Command center &amp; verified bot engine (`The Hive#2816 {/}`) powering ★ | B2R BOTS, 300+ custom client systems, and 30,000 DH Rass Derb Cup lobbies.
+                  </p>
+                </div>
+                <div class="cp-tele-grid" style="max-width:520px;">
+                  <div class="cp-tele"><span>Discord Badge</span><strong>✓ APP · {/} Commands</strong></div>
+                  <div class="cp-tele"><span>Peak Ecosystem</span><strong>556,887 Members</strong></div>
+                </div>
               </div>
             </div>
             <div class="showcase-phone" data-phone>
               <div class="phone-notch"></div>
               <div class="phone-screen">
-                <div>
-                  <div style="color:var(--signal); font-weight:600;">RASS DERB CUP</div>
-                  <div style="color:var(--text-muted); margin-top:4px;">LIVE QUALIFIERS</div>
-                </div>
-                <div style="border-top:1px dashed var(--line); padding-top:8px;">
-                  <div>✓ TEAM CHECK-IN</div>
-                  <div>✓ LOBBY DISPATCH</div>
-                  <div>✓ ADMIN TICKET</div>
-                </div>
-                <div style="color:var(--text-muted);">BOT ONLINE // UTC+1</div>
+                <img src="assets/the-hive-discord.png" alt="The Hive Verified Discord Bot Card" />
               </div>
             </div>
           </div>
           <div class="showcase-aside">
             <div class="outline-idx">01</div>
-            <div class="t-label" style="color:var(--signal); margin-bottom:8px;">BOT ENGINEERING · ESPORTS OPS</div>
-            <h3 class="t-h2" style="margin-bottom:14px;">Rass Derb Cup Engine</h3>
+            <div class="t-label" style="color:var(--signal); margin-bottom:8px;">BOT ENGINEERING · THE HIVE</div>
+            <h3 class="t-h2" style="margin-bottom:14px;">The Hive Tournament Engine</h3>
             <p class="t-small" style="color:var(--text-muted); margin-bottom:18px;">
-              Built to remove manual spreadsheet friction across multi-group online qualifiers and Rabat offline finals. Handles concurrent player queues, conflict tickets, and verified Discord intents cleanly.
+              Built under B2R Bots &amp; Rass Derb Cup to automate team check-ins, ticket workflows, custom economies, and multi-stage PUBG Mobile qualifiers with Discord Support Privileged Intents granted.
             </p>
             <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:22px;">
               <span class="il-tag">TypeScript</span>
               <span class="il-tag">discord.js</span>
-              <span class="il-tag">NYXOR Host</span>
+              <span class="il-tag">The Hive ✓ APP</span>
             </div>
             <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
               <a href="https://github.com/mr-fall/Rass-Derb-Cup-Discord-Bot" target="_blank" rel="noopener" class="il-btn il-btn--red" data-cursor="GitHub">View source</a>
-              <a href="https://hitmarker.net/el-mehdi-hamte" target="_blank" rel="noopener" class="u-line t-small">Esports profile ↗</a>
+              <a href="https://hitmarker.net/el-mehdi-hamte" target="_blank" rel="noopener" class="u-line t-small">Hitmarker CV ↗</a>
             </div>
           </div>
         </article>
 
-        <!-- Showcase 02 with overlapping Mobile Frame -->
+        <!-- Showcase 02: Arena Stages & Radio Mars -->
         <article class="showcase-row">
-          <div class="showcase-media il-frame" data-cursor="Play">
+          <div class="showcase-media il-frame" data-cursor="Media">
             <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
             <div class="showcase-desktop">
-              <div class="cp-browser-bar" style="margin:-24px -24px 0;">
+              <div class="cp-browser-bar">
                 <span class="cp-dots"><i></i><i></i><i></i></span>
-                <span>mrfall1.itch.io · ashira-studio</span>
-                <span>UNITY / GODOT</span>
+                <span>national-lan-stages · radio-mars-broadcast</span>
+                <span>MOROCCO ESPORTS</span>
               </div>
-              <div style="margin:auto 0;">
-                <div class="t-label" style="color:var(--signal); margin-bottom:8px;">RAPID GAME DEVELOPMENT · 2024 – 2026</div>
-                <div class="t-h1" style="margin-bottom:12px;">Rembo V, New Vision &amp; Jam Sprints</div>
-                <p class="t-small" style="color:var(--text-muted); max-width:520px;">
-                  Fast-paced 2D platformer combat inspired by Hollow Knight (Rembo V), Moroccan Game Jam action titles (New Vision, Rampopage), and Geeks Institute sprint VEGAS.
-                </p>
-              </div>
-              <div class="cp-tele-grid" style="max-width:540px;">
-                <div class="cp-tele"><span>Core Engines</span><strong>Unity C# · Godot GDScript</strong></div>
-                <div class="cp-tele"><span>Events</span><strong>GGJ 24–26 · Moroccan Game Jam</strong></div>
+              <div class="showcase-desktop-body">
+                <img class="desk-bg" src="assets/arena-esports-stage.jpg" alt="Esports Arena Stage" />
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                  <img src="assets/back2revenge-logo.png" alt="BACK2REVENGE Logo" style="height:42px; width:auto;" />
+                  <span class="cp-badge">STAGE + BROADCAST</span>
+                </div>
+                <div style="margin:auto 0;">
+                  <div class="t-h1" style="margin-bottom:8px;">Arenas, Stage Ops &amp; Radio Mars</div>
+                  <p class="t-small" style="color:#d6cfc2; max-width:500px;">
+                    From packed LAN finals at Morocco Gaming Expo and NBS arenas to live broadcast guest commentary on Radio Mars (Makayne Ghir Gaming).
+                  </p>
+                </div>
+                <div class="cp-tele-grid" style="max-width:520px;">
+                  <div class="cp-tele"><span>National Circuits</span><strong>EZY Cups · MGE · BOM</strong></div>
+                  <div class="cp-tele"><span>Broadcast Media</span><strong>Radio Mars 100% Gaming</strong></div>
+                </div>
               </div>
             </div>
             <div class="showcase-phone" data-phone>
               <div class="phone-notch"></div>
               <div class="phone-screen">
-                <div>
-                  <div style="color:var(--signal); font-weight:600;">ASHIRA STUDIO</div>
-                  <div style="color:var(--text-muted); margin-top:4px;">SHIPPED BUILDS</div>
-                </div>
-                <div style="border-top:1px dashed var(--line); padding-top:8px;">
-                  <div>• REMBO V (26)</div>
-                  <div>• VEGAS (26)</div>
-                  <div>• NEW VISION (25)</div>
-                  <div>• BUBBLE RUSH (24)</div>
-                </div>
-                <div style="color:var(--text-muted);">UNITY · GODOT · AR</div>
+                <img src="assets/radiomars-interview-2.jpg" alt="El Mehdi Hamte live on Radio Mars studio" />
               </div>
             </div>
           </div>
           <div class="showcase-aside">
             <div class="outline-idx">02</div>
-            <div class="t-label" style="color:var(--signal); margin-bottom:8px;">GAMEPLAY ENGINEERING · ASHIRA STUDIO</div>
-            <h3 class="t-h2" style="margin-bottom:14px;">Shipped Playable Worlds</h3>
+            <div class="t-label" style="color:var(--signal); margin-bottom:8px;">ESPORTS STAGE &amp; MEDIA</div>
+            <h3 class="t-h2" style="margin-bottom:14px;">Live LANs &amp; Radio Mars</h3>
             <p class="t-small" style="color:var(--text-muted); margin-bottom:18px;">
-              Co-Founder &amp; Lead Developer across 6+ shipped game jam builds spanning tight 2D combat feel, progressive arcade pacing, UI/UX flows, and Unity Mobile AR development.
+              Bridging competitive tournament operations (FIFAe / eBOTOLA, Al Barid Bank EZY, GEEK Maroc) with player leadership at BACK2REVENGE and national gaming radio interviews.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:22px;">
+              <span class="il-tag">LAN Production</span>
+              <span class="il-tag">FIFAe Observer</span>
+              <span class="il-tag">Radio Mars</span>
+            </div>
+            <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+              <a href="https://www.start.gg/user/ae15e5a9" target="_blank" rel="noopener" class="il-btn il-btn--red" data-cursor="Open">Start.gg Profile</a>
+              <a href="https://www.faceit.com/en/players/MrFall1" target="_blank" rel="noopener" class="u-line t-small">FACEIT ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Showcase 03: REVENGE STUDIO / Ashira & MGI -->
+        <article class="showcase-row">
+          <div class="showcase-media il-frame" data-cursor="Play">
+            <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+            <div class="showcase-desktop">
+              <div class="cp-browser-bar">
+                <span class="cp-dots"><i></i><i></i><i></i></span>
+                <span>revenge-studio · ashira · moroccogamingindustry.ma</span>
+                <span>GAME DEV</span>
+              </div>
+              <div class="showcase-desktop-body">
+                <img class="desk-bg" src="assets/mgi-documentary-interview.jpg" alt="MGI Documentary Interview" style="object-position: center top;" />
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                  <img src="assets/revenge-studio-logo.png" alt="REVENGE STUDIO Logo" style="height:40px; width:auto;" />
+                  <span class="cp-badge">MGI FEATURE · JAM BUILDS</span>
+                </div>
+                <div style="margin:auto 0;">
+                  <div class="t-h1" style="margin-bottom:8px;">REVENGE &amp; Ashira Game Studio</div>
+                  <p class="t-small" style="color:#d6cfc2; max-width:500px;">
+                    Featured on Morocco Gaming Industry speaking on integrating Moroccan cultural elements into games, backed by 6+ shipped jam builds (Rembo V, New Vision, VEGAS).
+                  </p>
+                </div>
+                <div class="cp-tele-grid" style="max-width:520px;">
+                  <div class="cp-tele"><span>Engines</span><strong>Unity C# · Godot · Unreal</strong></div>
+                  <div class="cp-tele"><span>E-Dawry Trophies</span><strong>20,000+ MAD Combined</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase-phone" data-phone>
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <img src="assets/e-dawry-b2r-victory.jpg" alt="B2R Flag and E-Dawry Checks" style="object-position: center center;" />
+              </div>
+            </div>
+          </div>
+          <div class="showcase-aside">
+            <div class="outline-idx">03</div>
+            <div class="t-label" style="color:var(--signal); margin-bottom:8px;">GAME DEV · MGI · B2R</div>
+            <h3 class="t-h2" style="margin-bottom:14px;">Studios, Jams &amp; Podiums</h3>
+            <p class="t-small" style="color:var(--text-muted); margin-bottom:18px;">
+              Co-Founder at Ashira Studio &amp; Founder at BACK2REVENGE / REVENGE STUDIO — uniting Moroccan competitive rosters, E-Dawry podiums, and playable indie builds on itch.io.
             </p>
             <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:22px;">
               <span class="il-tag">Unity C#</span>
               <span class="il-tag">Godot</span>
-              <span class="il-tag">Mobile AR</span>
+              <span class="il-tag">itch.io</span>
             </div>
             <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
               <a href="https://mrfall1.itch.io/" target="_blank" rel="noopener" class="il-btn il-btn--red" data-cursor="Play">Play on itch.io</a>
-              <a href="https://github.com/mr-fall/New-Vision-Game" target="_blank" rel="noopener" class="u-line t-small">GitHub repo ↗</a>
+              <a href="https://github.com/mr-fall/New-Vision-Game" target="_blank" rel="noopener" class="u-line t-small">New Vision Repo ↗</a>
             </div>
           </div>
         </article>
@@ -1563,7 +1450,7 @@
             <ul class="dash-list">
               <li>Executed online qualifiers and LAN stage finals for EZY eFootball Cup (30,000 MAD) and EZY National Cup 2026 (50,000 MAD).</li>
               <li>Operated tournament brackets, fair-play enforcement, refereeing at BOM 2025–2026, and Morocco Gaming Expo operations.</li>
-              <li>Delivered FIFAe / eBOTOLA observer/production workflows and Rass Derb Cup (30,000 DH) PUBG Mobile Flash circuits.</li>
+              <li>Delivered FIFAe / eBOTOLA observer/production workflows and Rass Derb Cup (30,000 DH) with The Hive bot automation.</li>
             </ul>
             <div style="display:flex; flex-wrap:wrap; gap:6px;"><span class="il-tag">Tournament Ops</span><span class="il-tag">Observer</span><span class="il-tag">Rulebooks</span></div>
           </div>
@@ -1574,10 +1461,10 @@
           <div class="rail-node" aria-hidden="true"></div>
           <div class="rail-content">
             <h3 class="t-h3">Co-Founder &amp; Lead Game Developer · Full-Stack Engineer</h3>
-            <div class="rail-org">Ashira Studio</div>
+            <div class="rail-org">Ashira Studio · REVENGE STUDIO</div>
             <ul class="dash-list">
               <li>Engineered core 2D/3D gameplay systems, player controllers, and sprint architectures in Unity (C#), Godot (GDScript), and Unreal.</li>
-              <li>Shipped playable jam titles across Global Game Jam &amp; Moroccan Game Jam alongside full-stack web tooling.</li>
+              <li>Shipped playable jam titles across Global Game Jam &amp; Moroccan Game Jam (Rembo V, New Vision, VEGAS, Bubble Rush).</li>
             </ul>
             <div style="display:flex; flex-wrap:wrap; gap:6px;"><span class="il-tag">Unity C#</span><span class="il-tag">Godot</span><span class="il-tag">Full-Stack</span></div>
           </div>
@@ -1587,11 +1474,11 @@
           <div class="rail-date t-label">2019 – PRESENT<br /><span style="color:var(--line-strong)">MOROCCO</span></div>
           <div class="rail-node" aria-hidden="true"></div>
           <div class="rail-content">
-            <h3 class="t-h3">Founder &amp; CEO — Esports &amp; Commercial Bot Systems</h3>
-            <div class="rail-org">BACK2REVENGE Studio</div>
+            <h3 class="t-h3">Founder &amp; CEO — Esports &amp; The Hive Bot Engineering</h3>
+            <div class="rail-org">BACK2REVENGE (B2R Esports &amp; B2R Bots)</div>
             <ul class="dash-list">
-              <li>Directed competitive rosters, custom tournament UI/UX &amp; graphics, and MENA gaming community activations.</li>
-              <li>Built and delivered 300+ custom Discord bots and automated backend commands for organizations and events.</li>
+              <li>Directed competitive rosters capturing multiple E-Dawry Finals prize checks, trophies, and regional medals.</li>
+              <li>Built and delivered The Hive#2816 &amp; 300+ custom Discord bots for commercial organizations and national events.</li>
             </ul>
             <div style="display:flex; flex-wrap:wrap; gap:6px;"><span class="il-tag">300+ Bots</span><span class="il-tag">Leadership</span><span class="il-tag">UI/UX</span></div>
           </div>
@@ -1626,7 +1513,7 @@
     </div>
   </section>
 
-  <!-- 04 / STACK (INK): STICKY + CONTENT/SKILLS.TS W/ --brand:#HEX HOVER -->
+  <!-- 04 / STACK (INK): CONTENT/SKILLS.TS -->
   <section class="theme-ink py-section" id="stack">
     <div class="container-x">
       <div class="sec-head t-label">
@@ -1656,7 +1543,7 @@
               <div class="ed-pills">
                 <span class="s-pill" style="--brand:#ffffff"><svg viewBox="0 0 24 24"><path d="M12 2L2 7.5v9L12 22l10-5.5v-9L12 2zm0 2.3l7.3 4L12 12.4 4.7 8.3 12 4.3z"/></svg>"Unity (C#)"</span>
                 <span class="s-pill" style="--brand:#478CBF"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>"Godot (GDScript)"</span>
-                <span class="s-pill" style="--brand:#0E1128"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5v10l-5-3v-4l5-3z"/></svg>"Unreal (Blueprints)"</span>
+                <span class="s-pill" style="--brand:#a39d93"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5v10l-5-3v-4l5-3z"/></svg>"Unreal (Blueprints)"</span>
                 <span class="s-pill" style="--brand:#ef4b4f"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/></svg>"Mobile AR"</span>
               </div>
             </div>
@@ -1680,7 +1567,7 @@
             <div class="ed-row"><span class="ed-ln">08</span><span>&nbsp;&nbsp;esportsAndAutomation: [</span></div>
             <div class="ed-row"><span class="ed-ln">09</span>
               <div class="ed-pills">
-                <span class="s-pill" style="--brand:#5865F2"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/></svg>"discord.js (300+)"</span>
+                <span class="s-pill" style="--brand:#5865F2"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/></svg>"discord.js (The Hive)"</span>
                 <span class="s-pill" style="--brand:#ef4b4f"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>"Rulebooks &amp; Ops"</span>
                 <span class="s-pill" style="--brand:#22c55e"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg>"Broadcast Observer"</span>
                 <span class="s-pill" style="--brand:#f59e0b"><svg viewBox="0 0 24 24"><polygon points="12,3 21,20 3,20"/></svg>"LAN &amp; Online Admin"</span>
@@ -1718,11 +1605,11 @@
 
       <div class="lead-row">
         <div class="lead-num t-label">01 // ESPORTS &amp; JAMS</div>
-        <h3 class="lead-title t-h2">Community &amp; Hackathon Lead</h3>
+        <h3 class="lead-title t-h2">Community, Media &amp; Game Jams</h3>
         <div class="lead-desc">
           <ul class="dash-list" style="margin-bottom:0">
-            <li>Scaled competitive ecosystems across PUBG Mobile Morocco, GEEK Maroc, BACK2REVENGE, and KOD THE BEST.</li>
-            <li>Organized and judged game development workshops, rapid-prototyping jams, and esports events.</li>
+            <li>Scaled PUBG Mobile Morocco, GEEK Maroc, BACK2REVENGE, and KOD THE BEST while appearing on Radio Mars &amp; Morocco Gaming Industry.</li>
+            <li>Provided dedicated service and support during the Campfire Rabat Game Jam (Feb 28 – Mar 1, 2026) at Algorithmics Rabat Souissi &amp; Hack Club.</li>
           </ul>
         </div>
       </div>
@@ -1733,14 +1620,14 @@
         <div class="lead-desc">
           <ul class="dash-list" style="margin-bottom:0">
             <li>Trained in peer-to-peer C systems at 1337 Coding School (42 Network Piscine) and Go engineering at Zone01.</li>
-            <li>TryHackMe Advent of Cyber 2025 — Silver League Rank #1 (906 pts) &amp; AUB SAIL Gaming Academy (2025).</li>
+            <li>TryHackMe Advent of Cyber 2025 — Silver League Rank #1 (906 pts) &amp; AUB SAIL Gaming Academy Summer Program (2025).</li>
           </ul>
         </div>
       </div>
 
       <div class="sec-head t-label" style="margin-top:24px;">
         <span><strong style="color:var(--signal)">06 /</strong> CERTIFICATIONS</span>
-        <span>// VERIFIED CREDLY BADGES</span>
+        <span>// VERIFIED CREDLY &amp; EVENT CREDENTIALS</span>
       </div>
 
       <ol class="rail-list" data-rail>
@@ -1753,6 +1640,19 @@
             <h3 class="t-h3">PMI Foundations: Project Management for Entrepreneurs</h3>
             <div class="rail-org">Project Management Institute</div>
             <a href="https://www.credly.com/badges/ecfcf3c4-3528-471c-b978-cd0f202f24e8" target="_blank" rel="noopener" class="u-line t-small">Verify credential on Credly ↗</a>
+          </div>
+        </li>
+
+        <li class="rail-row">
+          <div class="rail-date t-label">FEB – MAR 2026</div>
+          <div class="rail-node" aria-hidden="true"></div>
+          <div class="rail-content" style="padding-bottom:10px;">
+            <h3 class="t-h3">Campfire Rabat Game Jam — Certificate of Achievement</h3>
+            <div class="rail-org">Algorithmics Rabat Souissi · Hack Club (Approved)</div>
+            <div class="cert-thumb il-frame" style="--il-arm:10px; --il-stroke:1px; padding:6px;" data-cursor="Verified">
+              <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+              <img src="assets/campfire-rabat-cert.jpg" alt="Campfire Rabat Certificate of Achievement presented to El Mehdi Hamte" />
+            </div>
           </div>
         </li>
 
@@ -1794,7 +1694,27 @@
     <div class="container-x">
       <div class="sec-head t-label">
         <span><strong style="color:var(--signal)">07 /</strong> CONTACT</span>
-        <span>// LET'S BUILD OR OPERATE TOGETHER</span>
+        <span>// ECOSYSTEM &amp; DIRECT CHANNELS</span>
+      </div>
+
+      <!-- Ecosystem Brand Logos Strip (Dark Ink Surface) -->
+      <div class="brands-strip">
+        <div class="brand-tile">
+          <img src="assets/back2revenge-logo.png" alt="BACK2REVENGE" />
+          <span>BACK2REVENGE ESPORTS</span>
+        </div>
+        <div class="brand-tile">
+          <img src="assets/revenge-studio-logo.png" alt="REVENGE STUDIO" />
+          <span>REVENGE GAME STUDIO</span>
+        </div>
+        <div class="brand-tile">
+          <img src="assets/the-hive-logo.webp" alt="The Hive App" />
+          <span>THE HIVE ✓ BOT ENGINE</span>
+        </div>
+        <div class="brand-tile">
+          <img src="assets/mrfall-wordmark.png" alt="MR.FALL" />
+          <span>MR.FALL PERSONAL BRAND</span>
+        </div>
       </div>
 
       <div class="talk-word" id="talkWord" aria-label="Let's talk."></div>
@@ -1829,11 +1749,8 @@
       <div class="footer-grid">
         <div style="grid-column: span 4;">
           <div style="display:inline-flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:18px; font-weight:700;">
-            <svg viewBox="0 0 84 40" width="34" height="16" aria-hidden="true">
-              <path d="M4 34V6h8l10 14L32 6h8v28h-7V18L22 32 11 18v16H4zm44 0V6h24v7H55v5h14v6H55v10h-7z" fill="#f4f0e8"/>
-              <rect x="74" y="2" width="8" height="8" fill="#ef4b4f"/>
-            </svg>
-            mrfall
+            <img src="assets/mrfall-f-transparent.png" alt="MrFall F Logo" width="22" height="22" />
+            mr.fall
           </div>
         </div>
         <div style="grid-column: span 4;" class="t-label tabular" id="liveClock">LOCAL TIME · MOROCCO · --:--:-- UTC+1</div>
@@ -1849,7 +1766,6 @@
     </div>
   </footer>
 
-  <!-- Real GSAP + ScrollTrigger + Lenis -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -1858,7 +1774,7 @@
     (function () {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // 1. Roll-text splitter on navbar links (.roll__char)
+      // 1. Nav roll chars
       document.querySelectorAll('.roll-word').forEach(el => {
         const txt = el.textContent;
         el.textContent = '';
@@ -1872,7 +1788,7 @@
         });
       });
 
-      // 2. Hero per-character staggered rise (name-rise)
+      // 2. Hero H1 per-char rise
       const h1 = document.getElementById('heroH1');
       if (h1) {
         const words = ['el', 'mehdi', 'hamte'];
@@ -1911,7 +1827,7 @@
         }, 28);
       }
 
-      // 4. 01 / ABOUT outline -> fill words
+      // 4. About outline->fill words
       const fillWrap = document.getElementById('fillStatement');
       if (fillWrap) {
         const statement = [
@@ -1934,7 +1850,7 @@
         });
       }
 
-      // 5. Let's talk. per-char clip reveal builder
+      // 5. Let's talk. chars
       const talkWord = document.getElementById('talkWord');
       if (talkWord) {
         "Let's talk.".split('').forEach((ch, i) => {
@@ -1946,7 +1862,7 @@
         });
       }
 
-      // 6. Hero clip-path reel (01 / 05)
+      // 6. Hero Clip-Path Reel
       const reelItems = Array.from(document.querySelectorAll('#heroReel .reel-item'));
       const reelLabel = document.getElementById('reelLabel');
       const reelCount = document.getElementById('reelCount');
@@ -1967,33 +1883,26 @@
       document.getElementById('reelNext').addEventListener('click', () => setReel(reelIdx + 1));
       if (!reduced) setInterval(() => setReel(reelIdx + 1), 4600);
 
-      // 7. Custom inverted pointer cursor (desktop hover only)
+      // 7. Custom inverted pointer cursor
       const cursorEl = document.getElementById('ilCursor');
       const pillEl = document.getElementById('ilCursorPill');
       if (cursorEl && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
         document.documentElement.classList.add('has-cursor');
         let mx = -100, my = -100, cx = -100, cy = -100;
         window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
-        function tickCursor() {
+        (function tickCursor() {
           cx += (mx - cx) * 0.22;
           cy += (my - cy) * 0.22;
           cursorEl.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
           requestAnimationFrame(tickCursor);
-        }
-        requestAnimationFrame(tickCursor);
-
+        })();
         document.addEventListener('mouseover', e => {
           const hit = e.target.closest('[data-cursor], a, button');
           if (hit) {
             const label = hit.getAttribute('data-cursor');
             cursorEl.classList.add('is-active');
-            if (label) {
-              cursorEl.classList.add('is-label');
-              pillEl.textContent = label;
-            } else {
-              cursorEl.classList.remove('is-label');
-              pillEl.textContent = '';
-            }
+            if (label) { cursorEl.classList.add('is-label'); pillEl.textContent = label; }
+            else { cursorEl.classList.remove('is-label'); pillEl.textContent = ''; }
           } else {
             cursorEl.classList.remove('is-active', 'is-label');
             pillEl.textContent = '';
@@ -2001,30 +1910,24 @@
         });
       }
 
-      // 8. Lenis Smooth Scroll + GSAP ScrollTrigger Animations
+      // 8. Lenis + GSAP
       let lenis = null;
       if (typeof Lenis !== 'undefined' && !reduced) {
         lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
       }
-
       function scrollToTarget(y) {
         if (lenis) lenis.scrollTo(y, { duration: 1.1 });
         else window.scrollTo({ top: y, behavior: 'smooth' });
       }
-
       document.querySelectorAll('a[href^="#"]').forEach(a => {
         a.addEventListener('click', e => {
           const id = a.getAttribute('href').slice(1);
           const el = id ? document.getElementById(id) : null;
-          if (el) {
-            e.preventDefault();
-            scrollToTarget(el.offsetTop);
-          }
+          if (el) { e.preventDefault(); scrollToTarget(el.offsetTop); }
         });
       });
       document.getElementById('backToTop').addEventListener('click', () => scrollToTarget(0));
 
-      // Header scroll state + active link spy
       const header = document.getElementById('siteHeader');
       const navLinks = document.querySelectorAll('.roll-link');
       const spyTargets = ['work', 'about', 'stack', 'contact'].map(id => document.getElementById(id));
@@ -2038,7 +1941,6 @@
       window.addEventListener('scroll', updateHeader, { passive: true });
       updateHeader();
 
-      // 9. GSAP + ScrollTrigger Engine
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
         if (lenis) {
@@ -2047,30 +1949,22 @@
           gsap.ticker.lagSmoothing(0);
         }
 
-        // Hero name subtle scroll parallax
         if (!reduced) {
           gsap.to('#heroNameWrap', {
-            yPercent: -22,
-            ease: 'none',
+            yPercent: -22, ease: 'none',
             scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true }
           });
         }
 
-        // 01 / ABOUT scroll-scrubbed fill-word sweep
         const fills = gsap.utils.toArray('.fill-word__fill');
         if (fills.length && !reduced) {
           fills.forEach(el => el.style.setProperty('--fill', '0%'));
           gsap.to({}, {
-            duration: 1,
-            ease: 'none',
+            duration: 1, ease: 'none',
             scrollTrigger: {
-              trigger: '#fillStatement',
-              start: 'top 82%',
-              end: 'top 28%',
-              scrub: true,
+              trigger: '#fillStatement', start: 'top 82%', end: 'top 28%', scrub: true,
               onUpdate: self => {
-                const p = self.progress;
-                const n = fills.length;
+                const p = self.progress, n = fills.length;
                 fills.forEach((el, idx) => {
                   const local = Math.max(0, Math.min(1, (p * n) - idx * 0.72));
                   el.style.setProperty('--fill', `${(local * 100).toFixed(1)}%`);
@@ -2080,7 +1974,7 @@
           });
         }
 
-        // 02 / WORK: PINNED CAMERA.Z 3D Z-TUNNEL (1100px spacing per project)
+        // Pinned CAMERA.Z 3D Z-Tunnel
         const cpWrap = document.getElementById('cpWrap');
         const cpStage = document.getElementById('cpStage');
         const frames = Array.from(document.querySelectorAll('.cp-frame'));
@@ -2090,7 +1984,7 @@
         const hudIndexEl = document.getElementById('cpHudIndex');
         const hudBarEl = document.getElementById('cpHudBar');
         const ghostTitleEl = document.getElementById('cpGhostTitle');
-        const ghostTitles = ['EZY CUPS', 'RASS DERB', 'FIFAE · BOM', 'KOD 556K', 'ASHIRA DEV', '1337 · AI'];
+        const ghostTitles = ['MGE STAGE', 'THE HIVE', 'E-DAWRY', 'ARENA OPS', 'REVENGE DEV', 'MR.FALL AI'];
         const presets = [
           { x: 0, y: 0, rot: 0 },
           { x: -34, y: 6, rot: 1.8 },
@@ -2114,18 +2008,14 @@
           tickBtns.forEach((t, i) => t.setAttribute('aria-current', i === activeIdx ? 'true' : 'false'));
 
           frames.forEach((card, i) => {
-            const relZ = -(i * Z_STEP) + camZ; // 0 when centered
-            const factor = Math.max(-1, Math.min(1, relZ / Z_STEP)); // -1 deep in tunnel, 0 active, +1 past camera
+            const relZ = -(i * Z_STEP) + camZ;
+            const factor = Math.max(-1, Math.min(1, relZ / Z_STEP));
             const p = presets[i] || { x: 0, y: 0, rot: 0 };
-            const spread = -factor; // 0 when active, +1/-1 away
+            const spread = -factor;
             const tx = p.x * Math.abs(spread);
             const ty = p.y * Math.abs(spread);
             const rot = p.rot * spread;
-
-            let opacity = 1;
-            if (relZ > 0) opacity = Math.max(0, 1 - (relZ / 520));
-            else opacity = Math.max(0, 1 + (relZ / 4200));
-
+            let opacity = relZ > 0 ? Math.max(0, 1 - (relZ / 520)) : Math.max(0, 1 + (relZ / 4200));
             card.style.opacity = opacity.toFixed(3);
             card.style.pointerEvents = opacity > 0.45 && Math.abs(relZ) < 480 ? 'auto' : 'none';
             card.style.transform = `translate(-50%, -50%) translate3d(${tx.toFixed(2)}%, ${ty.toFixed(2)}%, ${relZ.toFixed(1)}px) rotateZ(${rot.toFixed(2)}deg)`;
@@ -2135,48 +2025,36 @@
         if (cpWrap && cpStage && frames.length) {
           renderTunnel(0);
           ScrollTrigger.create({
-            trigger: cpWrap,
-            start: 'top top',
-            end: 'bottom bottom',
-            pin: cpStage,
-            scrub: 0.65,
+            trigger: cpWrap, start: 'top top', end: 'bottom bottom', pin: cpStage, scrub: 0.65,
             onUpdate: self => renderTunnel(self.progress)
           });
-
           tickBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-              const targetIdx = Number(btn.dataset.target);
-              const targetProg = targetIdx / (frames.length - 1);
+              const targetProg = Number(btn.dataset.target) / (frames.length - 1);
               const totalScroll = cpWrap.offsetHeight - window.innerHeight;
-              const destY = cpWrap.offsetTop + targetProg * totalScroll;
-              scrollToTarget(destY);
+              scrollToTarget(cpWrap.offsetTop + targetProg * totalScroll);
             });
           });
         }
 
-        // Overlapping mobile frames parallax ([data-phone])
         if (!reduced) {
           gsap.utils.toArray('[data-phone]').forEach(phone => {
             gsap.to(phone, {
-              yPercent: -18,
-              ease: 'none',
+              yPercent: -18, ease: 'none',
               scrollTrigger: { trigger: phone.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
             });
           });
         }
 
-        // Scroll-scrubbed Timeline Rails (Experience & Certifications)
+        // Fixed Rail Fill Scrub (scaleY + .is-lit nodes)
         gsap.utils.toArray('[data-rail]').forEach(rail => {
           const fill = rail.querySelector('[data-rail-fill]');
           const rows = Array.from(rail.querySelectorAll('.rail-row'));
           if (!fill) return;
           ScrollTrigger.create({
-            trigger: rail,
-            start: 'top 65%',
-            end: 'bottom 65%',
-            scrub: true,
+            trigger: rail, start: 'top 65%', end: 'bottom 65%', scrub: true,
             onUpdate: self => {
-              fill.style.transform = `scaleY(${self.progress.toFixed(4)})`;
+              gsap.set(fill, { scaleY: self.progress });
               rows.forEach((row, i) => {
                 const threshold = rows.length <= 1 ? 0 : i / (rows.length - 0.5);
                 row.classList.toggle('is-lit', self.progress >= threshold);
@@ -2185,37 +2063,29 @@
           });
         });
 
-        // Contact "Let's talk." clip reveal
         ScrollTrigger.create({
-          trigger: '#talkWord',
-          start: 'top 85%',
-          once: true,
+          trigger: '#talkWord', start: 'top 85%', once: true,
           onEnter: () => talkWord && talkWord.classList.add('is-in')
         });
       } else {
-        // Fallback if offline/CDN blocked
         if (talkWord) talkWord.classList.add('is-in');
       }
 
-      // 10. Copy email feedback + live Casablanca clock
+      // 10. Copy email + Live clock
       const copyBtn = document.getElementById('copyEmailBtn');
       const copyStatus = document.getElementById('copyStatus');
       copyBtn.addEventListener('click', () => {
         navigator.clipboard.writeText('agadirmahdi07@gmail.com').then(() => {
           copyBtn.textContent = 'Copied ✓';
           copyStatus.textContent = 'Email address copied to your clipboard.';
-          setTimeout(() => {
-            copyBtn.textContent = 'Copy email';
-            copyStatus.textContent = '';
-          }, 2600);
+          setTimeout(() => { copyBtn.textContent = 'Copy email'; copyStatus.textContent = ''; }, 2600);
         });
       });
 
       function tickClock() {
         try {
           const t = new Intl.DateTimeFormat('en-GB', {
-            timeZone: 'Africa/Casablanca',
-            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+            timeZone: 'Africa/Casablanca', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
           }).format(new Date());
           document.getElementById('liveClock').textContent = `LOCAL TIME · MOROCCO · ${t} UTC+1`;
         } catch (e) {}
@@ -2225,4 +2095,4 @@
     })();
   </script>
 </body>
-                      </html>
+</html>

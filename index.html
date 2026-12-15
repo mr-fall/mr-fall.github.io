@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>El Mehdi Hamte (MrFall) — Esports Operations Lead · Game &amp; Full-Stack Developer</title>
-  <meta name="description" content="Official portfolio of El Mehdi Hamte (MrFall): 9+ years scaling competitive gaming ecosystems (556,887 Discord members, Morocco Gaming Expo, Al Barid Bank EZY Cups, FIFAe Observer), 300+ custom Discord bots, and Unity / Godot / Full-Stack engineering." />
+  <title>el mehdi hamte (mrfall) — esports ops lead &amp; game / full-stack engineer</title>
+  <meta name="description" content="Portfolio of El Mehdi Hamte (MrFall): Esports Operations Lead, Unity &amp; Godot Game Developer, and Discord/Full-Stack Engineer in Morocco. 9+ years, 556,887 community scale, 300+ custom bots, Morocco Gaming Expo &amp; Al Barid Bank EZY Cups." />
   <meta name="author" content="El Mehdi Hamte" />
   <link rel="canonical" href="https://mr-fall.github.io/" />
-  <meta property="og:title" content="El Mehdi Hamte (MrFall) — Esports Ops Lead &amp; Game/Full-Stack Developer" />
+  <meta property="og:title" content="El Mehdi Hamte (MrFall) — Esports Ops Lead &amp; Game / Full-Stack Engineer" />
   <meta property="og:description" content="Esports Operations Lead, Tournament Organizer &amp; Unity/Godot/Full-Stack Engineer. Morocco (UTC+1) · Open to Relocation (GCC / Europe / Asia) &amp; Remote." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mr-fall.github.io/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Tektur:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -19,7 +22,7 @@
     "alternateName": "MrFall",
     "url": "https://mr-fall.github.io/",
     "email": "mailto:agadirmahdi07@gmail.com",
-    "jobTitle": "Esports Operations Lead & Game / Full-Stack Developer",
+    "jobTitle": "Esports Operations Lead & Game / Full-Stack Engineer",
     "worksFor": {
       "@type": "Organization",
       "name": "BACK2REVENGE Studio / Ashira Studio"
@@ -31,9 +34,10 @@
       "Discord Community Architecture",
       "Unity (C#)",
       "Godot (GDScript)",
+      "Unreal Engine (Blueprints)",
       "TypeScript",
       "Python",
-      "Full-Stack Web Development"
+      "Full-Stack Engineering"
     ],
     "sameAs": [
       "https://www.linkedin.com/in/mehdi-hamet",
@@ -50,244 +54,1571 @@
   </script>
   <style>
     :root {
-      --bg: #0b0d12;
-      --surface: #131722;
-      --surface-2: #1a2030;
-      --border: #252c3f;
-      --text: #e8ecf5;
-      --muted: #98a2b8;
-      --accent: #ef4444;
-      --accent-soft: rgba(239, 68, 68, 0.14);
-      --green: #22c55e;
-      --blue: #38bdf8;
+      --ink: #0e0d0c;
+      --ink-2: #181715;
+      --ink-line: #221f1c;
+      --ink-line-strong: #2e2b27;
+      --ink-muted: #a39d93;
+      --ink-dim: #7a746a;
+
+      --paper: #f4f0e8;
+      --paper-2: #ebe6dc;
+      --paper-line: #e0d9cc;
+      --paper-line-strong: #d6cfc2;
+      --paper-muted: #5f594f;
+      --paper-dim: #78716a;
+
+      --red: #c1272d;
+      --red-hover: #a31f25;
+      --red-bright: #ef4b4f;
+
+      --font-display: "Tektur", "Arial Narrow", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+      --container: 1380px;
+      --gutter: clamp(16px, 0.8rem + 1.5vw, 32px);
+      --section-y: clamp(72px, 3rem + 5.5vw, 120px);
+      --nav-h: 72px;
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--ink); }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, rgba(239,68,68,0.12), transparent 42%), var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: var(--font-mono);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 14px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1060px; margin: 0 auto; padding: 32px 20px 64px; }
-    header {
-      background: linear-gradient(135deg, rgba(239,68,68,0.12), rgba(56,189,248,0.06)), var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      margin-bottom: 24px;
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
     }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .badge {
+
+    /* Architectural Corner Brackets */
+    .bracketed { position: relative; }
+    .bracketed::before,
+    .bracketed::after,
+    .bracket-bl,
+    .bracket-br {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+    }
+    .bracketed::before { top: -1px; left: -1px; border-top: 1px solid var(--ink-dim); border-left: 1px solid var(--ink-dim); }
+    .bracketed::after { top: -1px; right: -1px; border-top: 1px solid var(--ink-dim); border-right: 1px solid var(--ink-dim); }
+    .bracket-bl { bottom: -1px; left: -1px; border-bottom: 1px solid var(--ink-dim); border-left: 1px solid var(--ink-dim); }
+    .bracket-br { bottom: -1px; right: -1px; border-bottom: 1px solid var(--ink-dim); border-right: 1px solid var(--ink-dim); }
+
+    .paper-section .bracketed::before { border-color: var(--paper-dim); }
+    .paper-section .bracketed::after { border-color: var(--paper-dim); }
+    .paper-section .bracket-bl { border-color: var(--paper-dim); }
+    .paper-section .bracket-br { border-color: var(--paper-dim); }
+
+    /* Navbar */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled {
+      background: rgba(14, 13, 12, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom-color: var(--ink-line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: var(--paper);
+    }
+    .brand-mark {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      border: 1px solid var(--ink-line-strong);
+      background: var(--ink-2);
+      font-size: 15px;
+      letter-spacing: 0.04em;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 6px;
+      height: 6px;
+      background: var(--red-bright);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 32px);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+    .nav-links a {
+      color: var(--ink-muted);
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+    .nav-links a span { color: var(--ink-dim); margin-right: 4px; font-size: 11px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--paper); }
+    .nav-links a.active span, .nav-links a.active { color: var(--red-bright); }
+
+    /* Hero */
+    .ink-section {
+      background: var(--ink);
+      color: var(--paper);
+      position: relative;
+    }
+    .paper-section {
+      background: var(--paper);
+      color: var(--ink);
+      position: relative;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding-top: var(--nav-h);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-image:
+        linear-gradient(to right, rgba(46, 43, 39, 0.22) 1px, transparent 1px);
+      background-size: 25% 100%;
+      border-bottom: 1px solid var(--ink-line);
+    }
+    .meta-bar {
+      border-top: 1px solid var(--ink-line);
+      border-bottom: 1px solid var(--ink-line);
+      padding: 12px 0;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .meta-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+    .status-dot {
       display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--red-bright);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .hero-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(28px, 4vh, 52px) 0 clamp(32px, 5vh, 56px);
+      gap: 36px;
+    }
+    .hero-top-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero-quick-meta {
+      max-width: 420px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--ink-line-strong);
+      padding-left: 14px;
+    }
+    .hero-quick-meta strong { color: var(--paper); font-weight: 500; }
+
+    /* Top-right floating corner-bracket switcher */
+    .switcher-box {
+      width: min(100%, 400px);
+      margin-left: auto;
+      background: var(--ink-2);
+      border: 1px solid var(--ink-line);
+      padding: 12px;
+    }
+    .switcher-screen {
+      height: 185px;
+      background: #121110;
+      border: 1px solid var(--ink-line-strong);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: opacity 0.25s ease;
+    }
+    .switcher-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(193, 39, 45, 0.14), transparent 55%);
+      pointer-events: none;
+    }
+    .switcher-kicker {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--red-bright);
+      text-transform: uppercase;
+    }
+    .switcher-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--paper);
+      margin-top: 6px;
+    }
+    .switcher-metrics {
+      font-size: 11px;
+      color: var(--ink-muted);
+      border-top: 1px dashed var(--ink-line-strong);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .switcher-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+    .switcher-controls { display: inline-flex; align-items: center; gap: 8px; }
+    .switcher-btn {
+      width: 24px; height: 24px;
+      border: 1px solid var(--ink-line-strong);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .switcher-btn:hover { border-color: var(--red-bright); color: var(--paper); }
+
+    /* Bottom hero block */
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .hero-title-group { max-width: 820px; }
+    .code-tag {
+      display: inline-block;
+      background: var(--ink-2);
+      border: 1px solid var(--ink-line-strong);
+      color: var(--ink-muted);
+      font-size: 11px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+    }
+    .hero-h1-wrap {
+      padding: 14px 22px;
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 7.5vw, 96px);
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+      color: var(--paper);
+      text-transform: lowercase;
+    }
+    .hero-sub {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 36px);
+      line-height: 1.15;
+      font-weight: 600;
+      color: var(--paper);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub .accent { color: var(--red-bright); }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--ink-line-strong);
+      background: var(--ink-2);
+      color: var(--paper);
+      transition: border-color 0.2s var(--ease-expo), background-color 0.2s var(--ease-expo), transform 0.2s var(--ease-expo);
+    }
+    .btn:hover { border-color: var(--paper); transform: translateY(-2px); }
+    .btn .sq { width: 6px; height: 6px; background: var(--red-bright); display: inline-block; }
+    .btn.red {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--paper);
+    }
+    .btn.red:hover { background: var(--red-hover); border-color: var(--red-hover); }
+    .btn.paper-btn {
+      background: var(--paper-2);
+      border-color: var(--paper-line-strong);
+      color: var(--ink);
+    }
+    .btn.paper-btn:hover { border-color: var(--ink); }
+
+    /* Section Header Pattern */
+    .sec-pad { padding: var(--section-y) 0; }
+    .sec-kicker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid currentColor;
+      margin-bottom: 40px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .paper-section .sec-kicker-row { border-bottom-color: var(--paper-line-strong); color: var(--paper-muted); }
+    .ink-section .sec-kicker-row { border-bottom-color: var(--ink-line); color: var(--ink-muted); }
+    .sec-num { color: var(--red); font-weight: 600; }
+    .ink-section .sec-num { color: var(--red-bright); }
+
+    h2.display-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.8vw, 60px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+    .dot { color: var(--red-bright); }
+    .paper-section .dot { color: var(--red); }
+
+    /* 01 / ABOUT (Paper) */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(28px, 4vw, 72px);
+      align-items: start;
+      margin-bottom: 56px;
+    }
+    .about-copy {
+      font-size: 14px;
+      color: var(--paper-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .about-copy strong { color: var(--ink); font-weight: 600; }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--paper-line-strong);
+      border-left: 1px solid var(--paper-line-strong);
+    }
+    .stat-cell {
+      padding: 24px 20px;
+      border-right: 1px solid var(--paper-line-strong);
+      border-bottom: 1px solid var(--paper-line-strong);
+      background: var(--paper);
+      transition: background-color 0.2s ease;
+    }
+    .stat-cell:hover { background: var(--paper-2); }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .stat-num span { color: var(--red); }
+    .stat-lbl { font-size: 12px; color: var(--paper-muted); }
+
+    /* 02 / WORK (Ink) */
+    .work-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin: 28px 0 36px;
+      padding: 14px 18px;
+      background: var(--ink-2);
+      border: 1px solid var(--ink-line);
+    }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 7px 14px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--ink-line-strong);
+      color: var(--ink-muted);
+      transition: all 0.18s ease;
+    }
+    .filter-btn:hover { color: var(--paper); border-color: var(--ink-dim); }
+    .filter-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--paper);
+    }
+    .hud-counter {
+      font-size: 11px;
+      color: var(--ink-dim);
+      letter-spacing: 0.08em;
+    }
+    .hud-counter strong { color: var(--red-bright); }
+
+    .cases { display: flex; flex-direction: column; gap: 40px; }
+    .case-row {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      padding: 28px;
+      border: 1px solid var(--ink-line);
+      background: linear-gradient(180deg, rgba(24,23,21,0.9), rgba(14,13,12,0.96));
+      transition: border-color 0.25s ease;
+    }
+    .case-row:hover { border-color: var(--ink-line-strong); }
+    .case-row.hidden { display: none; }
+    .case-row.reverse .case-visual { order: -1; }
+
+    .case-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .case-num {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--ink-line-strong);
+      margin-bottom: 10px;
+      user-select: none;
+    }
+    .case-cat {
+      font-size: 11px;
+      color: var(--red-bright);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .case-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--paper);
+      margin-bottom: 12px;
+    }
+    .case-desc { font-size: 13px; color: var(--ink-muted); margin-bottom: 16px; }
+    .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .tag {
+      font-size: 11px;
+      padding: 4px 9px;
+      border: 1px solid var(--ink-line-strong);
+      background: var(--ink-2);
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+    .case-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    /* Visual architectural telemetry frame */
+    .case-visual {
+      background: #121110;
+      border: 1px solid var(--ink-line-strong);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 270px;
+    }
+    .win-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--ink-line);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+    .win-dots { display: inline-flex; gap: 5px; }
+    .win-dots i { width: 7px; height: 7px; background: var(--ink-line-strong); display: block; font-style: normal; }
+    .win-dots i:first-child { background: var(--red-bright); }
+    .telemetry-body {
+      padding: 16px 0;
+      display: grid;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .tele-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid var(--ink-line);
+      background: var(--ink-2);
+    }
+    .tele-row span { color: var(--ink-muted); }
+    .tele-row strong { color: var(--paper); font-weight: 500; }
+    .tele-row strong.red { color: var(--red-bright); }
+
+    /* 03 / EXPERIENCE (Paper) */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+    }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 220px 28px 1fr;
+      gap: 0 20px;
+      padding-bottom: 40px;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-date {
       font-size: 12px;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: #fca5a5;
-      border: 1px solid rgba(239,68,68,0.35);
+      color: var(--paper-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding-top: 3px;
     }
-    .badge.green { background: rgba(34,197,94,0.12); color: #86efac; border-color: rgba(34,197,94,0.3); }
-    h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.18; margin-bottom: 8px; letter-spacing: -0.02em; }
-    .subtitle { font-size: 18px; color: var(--muted); margin-bottom: 16px; }
-    .lead { max-width: 780px; color: #cbd5e1; margin-bottom: 22px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 9px 15px; border-radius: 8px; font-size: 14px; font-weight: 600;
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      transition: transform 0.12s ease, border-color 0.12s ease;
+    .tl-date small { display: block; color: var(--paper-dim); font-weight: 400; margin-top: 2px; }
+    .tl-rail {
+      position: relative;
+      display: flex;
+      justify-content: center;
     }
-    .btn:hover { text-decoration: none; transform: translateY(-1px); border-color: var(--blue); }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px; margin-bottom: 28px;
+    .tl-rail::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: -40px;
+      width: 1px;
+      background: var(--paper-line-strong);
     }
-    .stat {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+    .tl-item:last-child .tl-rail::before { display: none; }
+    .tl-node {
+      width: 9px;
+      height: 9px;
+      background: var(--ink);
+      margin-top: 6px;
+      position: relative;
+      z-index: 2;
     }
-    .stat .num { font-size: 26px; font-weight: 700; color: #fff; }
-    .stat .lbl { font-size: 13px; color: var(--muted); }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .tab-btn {
-      cursor: pointer; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted); font-size: 14px; font-weight: 600;
+    .tl-item:first-child .tl-node { background: var(--red); }
+    .tl-body h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
     }
-    .tab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
-      display: flex; flex-direction: column; justify-content: space-between;
+    .tl-org {
+      font-size: 12px;
+      color: var(--red);
+      font-weight: 600;
+      margin: 4px 0 12px;
+      letter-spacing: 0.04em;
     }
-    .card h3 { font-size: 17px; margin-bottom: 6px; color: #fff; }
-    .card .meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-    .card p { font-size: 14px; color: #cbd5e1; margin-bottom: 14px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      font-size: 11px; padding: 3px 8px; border-radius: 6px;
-      background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border);
+    .tl-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--paper-muted);
+      font-size: 13px;
+      margin-bottom: 14px;
     }
-    section { margin-bottom: 34px; }
-    section h2 { font-size: 20px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-    .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    footer {
-      border-top: 1px solid var(--border); padding-top: 20px; margin-top: 32px;
-      color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    .tl-list li::before { content: "— "; color: var(--paper-dim); }
+    .paper-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .paper-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border: 1px solid var(--paper-line-strong);
+      background: var(--paper-2);
+      color: var(--paper-muted);
     }
-    .hidden { display: none; }
+
+    /* 04 / STACK (Ink) - Code Editor Window */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .stack-lead p { color: var(--ink-muted); margin-top: 16px; max-width: 380px; }
+    .editor-win {
+      background: #141311;
+      border: 1px solid var(--ink-line-strong);
+    }
+    .editor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 16px;
+      background: var(--ink-2);
+      border-bottom: 1px solid var(--ink-line);
+      font-size: 11px;
+      color: var(--ink-dim);
+    }
+    .editor-body {
+      padding: 18px 16px;
+      font-size: 12.5px;
+      line-height: 1.9;
+      overflow-x: auto;
+    }
+    .code-line { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+    .ln {
+      color: var(--ink-dim);
+      min-width: 24px;
+      user-select: none;
+      font-size: 11px;
+      padding-top: 2px;
+    }
+    .kw { color: var(--red-bright); }
+    .prop { color: var(--paper); font-weight: 500; }
+    .cm { color: var(--ink-dim); font-style: italic; }
+    .pill-array {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px 0 8px 40px;
+    }
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      background: var(--ink-2);
+      border: 1px solid var(--ink-line-strong);
+      color: var(--paper);
+      font-size: 11.5px;
+      transition: border-color 0.15s ease;
+    }
+    .skill-pill:hover { border-color: var(--red-bright); }
+    .skill-pill::before { content: ""; width: 5px; height: 5px; background: var(--red-bright); display: inline-block; }
+
+    /* 05 & 06 / LEADERSHIP & CREDENTIALS (Paper) */
+    .lead-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 56px;
+    }
+    .lead-card {
+      padding: 28px;
+      border: 1px solid var(--paper-line-strong);
+      background: var(--paper-2);
+    }
+    .lead-card .case-num { -webkit-text-stroke-color: var(--paper-dim); font-size: 38px; margin-bottom: 12px; }
+    .lead-card h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .lead-card p { font-size: 13px; color: var(--paper-muted); }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .cert-card {
+      padding: 20px;
+      border: 1px solid var(--paper-line-strong);
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .cert-card:hover { border-color: var(--ink); background: var(--paper-2); }
+    .cert-card h3 { font-family: var(--font-display); font-size: 18px; line-height: 1.25; color: var(--ink); }
+    .cert-meta { font-size: 11px; color: var(--paper-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 6px; }
+    .cert-link { font-size: 12px; color: var(--red); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+    .cert-link:hover { text-decoration: underline; }
+
+    /* Contact & Footer (Ink) */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: end;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--ink-line);
+    }
+    .contact-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 7vw, 88px);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .contact-block-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: 10px;
+    }
+    .email-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .email-val {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2vw, 24px);
+      color: var(--paper);
+    }
+    .elsewhere-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .ext-btn {
+      padding: 12px 14px;
+      border: 1px solid var(--ink-line-strong);
+      background: var(--ink-2);
+      font-size: 12px;
+      color: var(--paper);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .ext-btn:hover { border-color: var(--red-bright); transform: translateY(-2px); }
+    .ext-btn span { color: var(--red-bright); }
+
+    .footer-bar {
+      padding: 22px 0 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+    .footer-bar strong { color: var(--ink-muted); font-weight: 500; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--ease-expo), transform 0.6s var(--ease-expo); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .about-grid, .case-row, .stack-grid, .contact-grid, .lead-cards { grid-template-columns: 1fr; }
+      .case-row.reverse .case-visual { order: 0; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .tl-item { grid-template-columns: 1fr; gap: 6px; border-left: 1px solid var(--paper-line-strong); padding-left: 18px; }
+      .tl-rail { display: none; }
+    }
+    @media (max-width: 560px) {
+      .nav-links { gap: 12px; font-size: 12px; }
+      .nav-links a span { display: none; }
+      .stats-strip { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="tag-row">
-        <span class="badge">Morocco (UTC+1) · Open to Relocation (GCC / EU / Asia) &amp; Remote</span>
-        <span class="badge green">EN C1 (EF SET 85/100) · AR Native · FR Intermediate</span>
-      </div>
-      <h1>El Mehdi Hamte <span style="color:var(--accent)">(MrFall)</span></h1>
-      <p class="subtitle">Esports Operations Lead · Unity &amp; Godot Game Developer · Discord &amp; Full-Stack Engineer</p>
-      <p class="lead">
-        9+ years scaling competitive gaming ecosystems, producing national LAN &amp; online tournaments, and engineering custom gameplay systems, full-stack platforms, and 300+ commercial Discord bots.
-      </p>
-      <div class="cta-row">
-        <a class="btn primary" href="mailto:agadirmahdi07@gmail.com">Contact Email</a>
-        <a class="btn" href="https://hitmarker.net/el-mehdi-hamte" target="_blank" rel="noopener">Hitmarker Profile</a>
-        <a class="btn" href="https://www.linkedin.com/in/mehdi-hamet" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/mr-fall" target="_blank" rel="noopener">GitHub (mr-fall)</a>
-        <a class="btn" href="https://www.credly.com/users/el-mehdi-hamte" target="_blank" rel="noopener">Credly Badges</a>
-        <a class="btn" href="https://mrfall1.itch.io/" target="_blank" rel="noopener">Play Games (itch.io)</a>
-        <a class="btn" href="https://stackoverflow.com/users/27289813/el-mehdi-hamte" target="_blank" rel="noopener">Stack Overflow</a>
-        <a class="btn" href="https://www.start.gg/user/ae15e5a9" target="_blank" rel="noopener">Start.gg</a>
-      </div>
-    </header>
 
-    <div class="stats">
-      <div class="stat"><div class="num">556,887</div><div class="lbl">Community Members Scaled (159,450 concurrent)</div></div>
-      <div class="stat"><div class="num">300+</div><div class="lbl">Custom Discord Bots Delivered</div></div>
-      <div class="stat"><div class="num">9+ Years</div><div class="lbl">Esports Ops, Tournament Admin &amp; Dev</div></div>
-      <div class="stat"><div class="num">50,000 MAD</div><div class="lbl">Flagship National Cup Prize Pools Delivered</div></div>
+  <!-- NAVBAR -->
+  <nav class="nav" id="navbar">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">MF</span>
+        <span>mrfall</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#work"><span>01</span>Work</a>
+        <a href="#about"><span>02</span>About</a>
+        <a href="#stack"><span>03</span>Stack</a>
+        <a href="#contact"><span>04</span>Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO (INK) -->
+  <section class="ink-section hero" id="top">
+    <div class="meta-bar">
+      <div class="wrap meta-bar-inner">
+        <div><span class="status-dot"></span><span id="scrambleRole">ESPORTS OPS LEAD · UNITY/GODOT GAME &amp; FULL-STACK ENGINEER</span></div>
+        <div>// BASED IN MOROCCO · UTC+1 · RELOCATION &amp; REMOTE</div>
+      </div>
     </div>
 
-    <section>
-      <h2>Selected Work &amp; Experience</h2>
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-filter="all">All Pillars</button>
-        <button class="tab-btn" data-filter="esports">Esports Ops &amp; Tournaments</button>
-        <button class="tab-btn" data-filter="gamedev">Unity &amp; Godot Games</button>
-        <button class="tab-btn" data-filter="engineering">Software, AI &amp; Discord Bots</button>
-      </div>
-
-      <div class="grid" id="projectGrid">
-        <article class="card" data-cat="esports">
-          <div>
-            <h3>Al Barid Bank · EZY National Cups &amp; Morocco Gaming Expo</h3>
-            <div class="meta">Tournament Organizer &amp; Online/Offline Coordinator · 2025 – 2026</div>
-            <p>End-to-end delivery for EZY eFootball Cup (30,000 MAD) and EZY National Cup 2026 (50,000 MAD) plus Morocco Gaming Expo online qualifiers and LAN execution.</p>
-          </div>
-          <div class="chips"><span class="chip">Tournament Ops</span><span class="chip">LAN &amp; Online</span><span class="chip">Rulebooks</span></div>
-        </article>
-
-        <article class="card" data-cat="esports">
-          <div>
-            <h3>FIFAe / eBOTOLA, BOM &amp; GEEK Maroc Operations</h3>
-            <div class="meta">Head Admin, Referee &amp; Observer/Production Staff · 2025 – Present</div>
-            <p>Broadcast observer/production workflows for FIFAe / eBOTOLA, official Referee at BOM 2025–2026, and Head Admin across GEEK Maroc, Rass Derb Cup (30,000 DH), and Orange LAN.</p>
-          </div>
-          <div class="chips"><span class="chip">Observer &amp; Broadcast</span><span class="chip">Refereeing</span><span class="chip">PUBG Mobile</span></div>
-        </article>
-
-        <article class="card" data-cat="engineering">
-          <div>
-            <h3>KOD THE BEST &amp; 300+ Commercial Discord Bot Systems</h3>
-            <div class="meta">Founder &amp; Automation Architect · 556,887 Members · 159,450 Concurrent</div>
-            <p>Built 50+ flagship automation systems (verification, tickets, economies, auctions) and 300+ commercial tournament/community bots including Rass-Derb-Cup-Discord-Bot.</p>
-          </div>
-          <div>
-            <div class="chips" style="margin-bottom:10px;"><span class="chip">TypeScript</span><span class="chip">discord.js</span><span class="chip">Node.js</span><span class="chip">Python</span></div>
-            <a href="https://github.com/mr-fall/Rass-Derb-Cup-Discord-Bot" target="_blank" rel="noopener">View Bot Repository →</a>
-          </div>
-        </article>
-
-        <article class="card" data-cat="gamedev">
-          <div>
-            <h3>Shipped Game Jam Builds (Rembo V, New Vision, Vegas, Bubble Rush)</h3>
-            <div class="meta">Co-Founder &amp; Lead Game Developer · Ashira Studio &amp; Game Jams (2024 – 2026)</div>
-            <p>Designed and built 2D/3D playable prototypes in Unity (C#), Godot (GDScript), and Unreal (Blueprints) across Global Game Jam &amp; Moroccan Game Jam sprints.</p>
-          </div>
-          <div>
-            <div class="chips" style="margin-bottom:10px;"><span class="chip">Unity C#</span><span class="chip">Godot GDScript</span><span class="chip">Mobile AR</span></div>
-            <a href="https://mrfall1.itch.io/" target="_blank" rel="noopener">Play on itch.io →</a>
-          </div>
-        </article>
-
-        <article class="card" data-cat="engineering">
-          <div>
-            <h3>Systems, Algorithms &amp; Applied AI Engineering</h3>
-            <div class="meta">42 Network / 1337 Piscine (C) · Zone01 (Go) · Google Gemini AI Chatbot (Python)</div>
-            <p>461 annual GitHub contributions spanning C systems programming, Go concurrency, Java/C Huffman compression, and tooba-bot.v0.1 Gemini AI workflows.</p>
-          </div>
-          <div>
-            <div class="chips" style="margin-bottom:10px;"><span class="chip">C / Go</span><span class="chip">Python / FastAPI</span><span class="chip">React / Next.js</span></div>
-            <a href="https://github.com/mr-fall" target="_blank" rel="noopener">Explore GitHub (mr-fall) →</a>
-          </div>
-        </article>
-
-        <article class="card" data-cat="esports">
-          <div>
-            <h3>BACK2REVENGE Studio &amp; PUBG Mobile Morocco Community</h3>
-            <div class="meta">Founder &amp; CEO · Community Contributor &amp; Esports Designer (2019 – Present)</div>
-            <p>Directed competitive rosters, custom tournament visuals, UI/UX systems, and community activations across regional MENA events.</p>
-          </div>
-          <div class="chips"><span class="chip">Community Growth</span><span class="chip">Esports Design</span><span class="chip">Leadership</span></div>
-        </article>
-      </div>
-    </section>
-
-    <section>
-      <h2>Verified Credentials &amp; Certifications</h2>
-      <div class="certs-grid">
-        <div class="card">
-          <div><h3>PMI Foundations: Project Management for Entrepreneurs</h3><div class="meta">Project Management Institute · Oct 2026</div></div>
-          <a href="https://www.credly.com/badges/ecfcf3c4-3528-471c-b978-cd0f202f24e8" target="_blank" rel="noopener">Verify on Credly →</a>
+    <div class="wrap hero-main">
+      <div class="hero-top-grid">
+        <div class="hero-quick-meta">
+          <strong>Availability:</strong> Open to relocation (GCC / Europe / Asia) &amp; remote.<br />
+          <strong>Languages:</strong> Arabic Native · English C1 (EF SET 85/100) · French B2.
         </div>
-        <div class="card">
-          <div><h3>Microsoft Certified: Azure AI Fundamentals</h3><div class="meta">Microsoft · Dec 2025</div></div>
-          <a href="https://www.credly.com/badges/4d69ecf8-d5c9-4b80-afe9-59a247c7383b" target="_blank" rel="noopener">Verify on Credly →</a>
-        </div>
-        <div class="card">
-          <div><h3>Unity Junior Programmer &amp; Mobile AR Development</h3><div class="meta">Unity Technologies · Dec 2025</div></div>
-          <a href="https://www.credly.com/badges/7cfa2fac-09ac-4adb-b153-5767371eef40" target="_blank" rel="noopener">Verify on Credly →</a>
-        </div>
-        <div class="card">
-          <div><h3>HP/edX Esports Management · TryHackMe Advent #1</h3><div class="meta">HP/edX (2026) · Foundational C# · Python 3 (UMich)</div></div>
-          <a href="https://www.credly.com/users/el-mehdi-hamte" target="_blank" rel="noopener">All Credly Badges →</a>
+
+        <div class="switcher-box bracketed" id="heroSwitcher">
+          <span class="bracket-bl"></span><span class="bracket-br"></span>
+          <div class="switcher-screen" id="switcherScreen">
+            <div>
+              <div class="switcher-kicker" id="swKicker">ESPORTS OPS · 2025 – 2026</div>
+              <div class="switcher-title" id="swTitle">Al Barid Bank EZY Cups &amp; Morocco Gaming Expo</div>
+            </div>
+            <div class="switcher-metrics">
+              <span id="swMetricL">50,000 MAD PRIZE POOL</span>
+              <span id="swMetricR">LAN + QUALIFIERS</span>
+            </div>
+          </div>
+          <div class="switcher-footer">
+            <span id="swCat">ESPORTS PRODUCTION</span>
+            <div class="switcher-controls">
+              <button class="switcher-btn" id="swPrev" aria-label="Previous project">←</button>
+              <span id="swCounter">01 / 05</span>
+              <button class="switcher-btn" id="swNext" aria-label="Next project">→</button>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
 
-    <footer>
-      <span>© 2026 El Mehdi Hamte (MrFall) · Marrakech, Morocco</span>
-      <span>Email: <a href="mailto:agadirmahdi07@gmail.com">agadirmahdi07@gmail.com</a> · Phone: +212 621-627147</span>
-    </footer>
-  </div>
+      <div class="hero-bottom">
+        <div class="hero-title-group">
+          <div class="code-tag">h1 · el mehdi hamte</div>
+          <br />
+          <div class="hero-h1-wrap bracketed">
+            <span class="bracket-bl"></span><span class="bracket-br"></span>
+            <h1>el mehdi hamte</h1>
+          </div>
+          <p class="hero-sub">
+            Esports ops &amp; game engineer building scalable <span class="accent">systems</span>
+          </p>
+        </div>
+
+        <div class="hero-ctas">
+          <a href="#work" class="btn">See my work <span class="sq"></span></a>
+          <a href="#contact" class="btn red">Let's talk <span class="sq" style="background:#f4f0e8;"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / ABOUT (PAPER) -->
+  <section class="paper-section sec-pad" id="about">
+    <div class="wrap">
+      <div class="sec-kicker-row">
+        <span><span class="sec-num">01 /</span> ABOUT</span>
+        <span>// WHOAMI</span>
+      </div>
+
+      <div class="about-grid reveal">
+        <h2 class="display-h2">
+          Esports operator,<br />
+          game &amp; systems<br />
+          engineer<span class="dot">.</span>
+        </h2>
+        <div class="about-copy">
+          <p>
+            I'm <strong>El Mehdi Hamte (MrFall)</strong> — an Esports Operations Lead, Tournament Administrator, Unity/Godot Game Developer, and Full-Stack Software Engineer with <strong>9+ years of hands-on delivery</strong> across national LAN events, custom automation platforms, and shipped game prototypes.
+          </p>
+          <p>
+            From producing flagship national circuits like <strong>Al Barid Bank EZY Cups</strong> and <strong>Morocco Gaming Expo (2025 &amp; 2026)</strong>, officiating <strong>FIFAe / eBOTOLA</strong> &amp; <strong>BOM</strong>, to engineering <strong>300+ custom Discord bots</strong> and scaling <strong>556,887 community members</strong> (159,450 concurrent), I bridge live operations and low-level technical execution.
+          </p>
+        </div>
+      </div>
+
+      <div class="stats-strip reveal">
+        <div class="stat-cell">
+          <div class="stat-num">556K<span>+</span></div>
+          <div class="stat-lbl">Community members scaled (159,450 concurrent)</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">300<span>+</span></div>
+          <div class="stat-lbl">Commercial Discord &amp; tournament bots built</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">9<span>+</span> yrs</div>
+          <div class="stat-lbl">Esports ops, refereeing &amp; game software</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">50K<span> DH</span></div>
+          <div class="stat-lbl">Flagship national cup prize pools delivered</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / WORK (INK) -->
+  <section class="ink-section sec-pad" id="work">
+    <div class="wrap">
+      <div class="sec-kicker-row">
+        <span><span class="sec-num">02 /</span> SELECTED WORK</span>
+        <span>// OPERATIONS · GAMES · INFRASTRUCTURE</span>
+      </div>
+
+      <h2 class="display-h2">Systems, tournaments<br />&amp; playable builds<span class="dot">.</span></h2>
+
+      <div class="work-controls">
+        <div class="filter-row" role="tablist">
+          <button class="filter-btn active" data-filter="all">All (06)</button>
+          <button class="filter-btn" data-filter="esports">Esports Ops</button>
+          <button class="filter-btn" data-filter="engineering">Software &amp; Bots</button>
+          <button class="filter-btn" data-filter="gamedev">Game Dev</button>
+        </div>
+        <div class="hud-counter">VIEWING <strong id="visibleCount">06</strong> / 06 PROJECTS · MOROCCO → GLOBAL</div>
+      </div>
+
+      <div class="cases" id="projectGrid">
+
+        <!-- 01 -->
+        <article class="case-row reveal" data-cat="esports">
+          <div class="case-info">
+            <div>
+              <div class="case-num">01</div>
+              <div class="case-cat">ESPORTS OPERATIONS · NATIONAL CIRCUITS</div>
+              <h3 class="case-title">Al Barid Bank EZY Cups &amp; Morocco Gaming Expo</h3>
+              <p class="case-desc">
+                Delivered online qualifiers and national LAN tournament execution for EZY eFootball Cup (30,000 MAD) and EZY National Cup 2026 (50,000 MAD), alongside operations, rulebook administration, and logistics at Morocco Gaming Expo 2025 &amp; 2026.
+              </p>
+              <div class="case-tags">
+                <span class="tag">TOURNAMENT OPS</span>
+                <span class="tag">LAN &amp; ONLINE</span>
+                <span class="tag">RULEBOOKS</span>
+                <span class="tag">REFEREEING</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <a href="https://www.start.gg/user/ae15e5a9" target="_blank" rel="noopener" class="btn red">Start.gg Profile ↗</a>
+              <a href="https://hitmarker.net/el-mehdi-hamte" target="_blank" rel="noopener" class="btn">Hitmarker CV ↗</a>
+            </div>
+          </div>
+          <div class="case-visual bracketed">
+            <span class="bracket-bl"></span><span class="bracket-br"></span>
+            <div class="win-bar"><span>OPS TELEMETRY // EZY &amp; MGE</span><span class="win-dots"><i></i><i></i><i></i></span></div>
+            <div class="telemetry-body">
+              <div class="tele-row"><span>EZY National Cup 2026</span><strong class="red">50,000 MAD</strong></div>
+              <div class="tele-row"><span>EZY eFootball Cup</span><strong>30,000 MAD</strong></div>
+              <div class="tele-row"><span>Morocco Gaming Expo</span><strong>2025 &amp; 2026</strong></div>
+              <div class="tele-row"><span>Scope</span><strong>Brackets · Fair-Play · On-Site LAN</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="case-row reverse reveal" data-cat="engineering">
+          <div class="case-info">
+            <div>
+              <div class="case-num">02</div>
+              <div class="case-cat">AUTOMATION · OPEN SOURCE BOT</div>
+              <h3 class="case-title">Rass Derb Cup Discord Bot &amp; PUBG Mobile Ops</h3>
+              <p class="case-desc">
+                Architected and verified custom Discord tournament infrastructure for Rass Derb Cup (30,000 DH PUBG Mobile Flash circuit), automating team registration, lobby scheduling, ticket support, and multi-stage qualifier coordination across 10,000+ users.
+              </p>
+              <div class="case-tags">
+                <span class="tag">TYPESCRIPT</span>
+                <span class="tag">DISCORD.JS</span>
+                <span class="tag">NODE.JS</span>
+                <span class="tag">TOURNAMENT ADMIN</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <a href="https://github.com/mr-fall/Rass-Derb-Cup-Discord-Bot" target="_blank" rel="noopener" class="btn red">Inspect Repository ↗</a>
+            </div>
+          </div>
+          <div class="case-visual bracketed">
+            <span class="bracket-bl"></span><span class="bracket-br"></span>
+            <div class="win-bar"><span>GITHUB // RASS-DERB-CUP-DISCORD-BOT</span><span class="win-dots"><i></i><i></i><i></i></span></div>
+            <div class="telemetry-body">
+              <div class="tele-row"><span>Prize Pool Operated</span><strong class="red">30,000 DH (PUBG MOBILE)</strong></div>
+              <div class="tele-row"><span>Intent Status</span><strong>Privileged Intents Verified</strong></div>
+              <div class="tele-row"><span>Pipeline</span><strong>Teams · Check-In · Lobbies · Tickets</strong></div>
+              <div class="tele-row"><span>Schedule</span><strong>Dec 7–13 Online + Rabat LAN</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="case-row reveal" data-cat="esports">
+          <div class="case-info">
+            <div>
+              <div class="case-num">03</div>
+              <div class="case-cat">BROADCAST · FEDERATION · REFEREE</div>
+              <h3 class="case-title">FIFAe / eBOTOLA, BOM &amp; GEEK Maroc Operations</h3>
+              <p class="case-desc">
+                Worked inside FIFAe / eBOTOLA broadcast observer &amp; production workflows, officiated matches as Referee at BOM 2025–2026, and served as Head Admin across GEEK Maroc and Orange LAN competitive events.
+              </p>
+              <div class="case-tags">
+                <span class="tag">OBSERVER &amp; BROADCAST</span>
+                <span class="tag">HEAD ADMIN</span>
+                <span class="tag">FIFAE / EBOTOLA</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <a href="https://www.linkedin.com/in/mehdi-hamet" target="_blank" rel="noopener" class="btn">Experience on LinkedIn ↗</a>
+              <a href="https://www.faceit.com/en/players/MrFall1" target="_blank" rel="noopener" class="btn">FACEIT ↗</a>
+            </div>
+          </div>
+          <div class="case-visual bracketed">
+            <span class="bracket-bl"></span><span class="bracket-br"></span>
+            <div class="win-bar"><span>BROADCAST &amp; OFFICIATING</span><span class="win-dots"><i></i><i></i><i></i></span></div>
+            <div class="telemetry-body">
+              <div class="tele-row"><span>FIFAe / eBOTOLA</span><strong class="red">Observer &amp; Production</strong></div>
+              <div class="tele-row"><span>BOM 2025 – 2026</span><strong>Official Referee</strong></div>
+              <div class="tele-row"><span>GEEK Maroc &amp; Orange LAN</span><strong>Head Admin &amp; Fair Play</strong></div>
+              <div class="tele-row"><span>BACK2REVENGE (2019–Now)</span><strong>Founder &amp; Roster Ops</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="case-row reverse reveal" data-cat="gamedev">
+          <div class="case-info">
+            <div>
+              <div class="case-num">04</div>
+              <div class="case-cat">UNITY (C#) · GODOT (GDSCRIPT) · UNREAL</div>
+              <h3 class="case-title">Ashira Studio &amp; Shipped Game Jam Prototypes</h3>
+              <p class="case-desc">
+                Co-Founder &amp; Lead Game Developer at Ashira Studio. Designed and built playable 2D/3D builds across Global Game Jam &amp; Moroccan Game Jam sprints: Rembo V (Hollow Knight-inspired 2D platformer), VEGAS, What's Popping?, New Vision, Rampopage, and Bubble Rush.
+              </p>
+              <div class="case-tags">
+                <span class="tag">UNITY C#</span>
+                <span class="tag">GODOT GDSCRIPT</span>
+                <span class="tag">UNREAL BLUEPRINTS</span>
+                <span class="tag">MOBILE AR</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <a href="https://mrfall1.itch.io/" target="_blank" rel="noopener" class="btn red">Play on itch.io ↗</a>
+              <a href="https://github.com/mr-fall/New-Vision-Game" target="_blank" rel="noopener" class="btn">New Vision Repo ↗</a>
+            </div>
+          </div>
+          <div class="case-visual bracketed">
+            <span class="bracket-bl"></span><span class="bracket-br"></span>
+            <div class="win-bar"><span>ITCH.IO // MRFALL1 · GAME BUILDS</span><span class="win-dots"><i></i><i></i><i></i></span></div>
+            <div class="telemetry-body">
+              <div class="tele-row"><span>Rembo V (GGJ 2026)</span><strong class="red">2D Action Platformer</strong></div>
+              <div class="tele-row"><span>New Vision (MGJ 2025)</span><strong>Playable Prototype</strong></div>
+              <div class="tele-row"><span>VEGAS &amp; What's Popping?</span><strong>2025–2026 Jam Builds</strong></div>
+              <div class="tele-row"><span>Rampopage &amp; Bubble Rush</span><strong>Arcade Action Sprints</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="case-row reveal" data-cat="engineering">
+          <div class="case-info">
+            <div>
+              <div class="case-num">05</div>
+              <div class="case-cat">HIGH-SCALE ARCHITECTURE · 300+ BOTS</div>
+              <h3 class="case-title">KOD THE BEST &amp; Commercial Discord Infrastructure</h3>
+              <p class="case-desc">
+                Engineered 50+ flagship automation systems (onboarding verification, tickets, anti-raid moderation, virtual economies, auctions) at KOD THE BEST scaling to 556,887 community members and 159,450 concurrent users, plus 300+ commercial Discord bots delivered for clients.
+              </p>
+              <div class="case-tags">
+                <span class="tag">556,887 MEMBERS</span>
+                <span class="tag">NODE.JS / PYTHON</span>
+                <span class="tag">ANTI-RAID SECURITY</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <a href="https://stackoverflow.com/users/27289813/el-mehdi-hamte" target="_blank" rel="noopener" class="btn">Stack Overflow ↗</a>
+            </div>
+          </div>
+          <div class="case-visual bracketed">
+            <span class="bracket-bl"></span><span class="bracket-br"></span>
+            <div class="win-bar"><span>SYSTEM SCALE // KOD THE BEST</span><span class="win-dots"><i></i><i></i><i></i></span></div>
+            <div class="telemetry-body">
+              <div class="tele-row"><span>Peak Community Members</span><strong class="red">556,887</strong></div>
+              <div class="tele-row"><span>Concurrent Peak Users</span><strong>159,450</strong></div>
+              <div class="tele-row"><span>Bots Shipped Commercially</span><strong>300+ Custom Systems</strong></div>
+              <div class="tele-row"><span>Core Modules</span><strong>Economy · Auctions · Security</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="case-row reverse reveal" data-cat="engineering">
+          <div class="case-info">
+            <div>
+              <div class="case-num">06</div>
+              <div class="case-cat">C / GO / PYTHON · APPLIED AI</div>
+              <h3 class="case-title">Systems Programming, Huffman Compression &amp; tooba-bot AI</h3>
+              <p class="case-desc">
+                461+ annual GitHub contributions spanning 42 Network / 1337 Piscine (C systems programming), Zone01 (Go concurrency), UIR Huffman Compression engineering, OOP Programming Theory, and tooba-bot.v0.1 powered by Google Gemini AI &amp; Python.
+              </p>
+              <div class="case-tags">
+                <span class="tag">C / GO</span>
+                <span class="tag">PYTHON / GEMINI AI</span>
+                <span class="tag">ALGORITHMS</span>
+                <span class="tag">REACT / FASTAPI</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <a href="https://github.com/mr-fall/tooba-bot.v0.1" target="_blank" rel="noopener" class="btn red">tooba-bot.v0.1 ↗</a>
+              <a href="https://github.com/mr-fall/UIR-Projet_I-Huffman-Compression" target="_blank" rel="noopener" class="btn">Huffman Repo ↗</a>
+            </div>
+          </div>
+          <div class="case-visual bracketed">
+            <span class="bracket-bl"></span><span class="bracket-br"></span>
+            <div class="win-bar"><span>GITHUB.COM/MR-FALL // CORE REPOS</span><span class="win-dots"><i></i><i></i><i></i></span></div>
+            <div class="telemetry-body">
+              <div class="tele-row"><span>tooba-bot.v0.1</span><strong class="red">Google Gemini AI (Python)</strong></div>
+              <div class="tele-row"><span>UIR-Projet_I-Huffman</span><strong>Lossless Compression</strong></div>
+              <div class="tele-row"><span>1337-piscine.Backup</span><strong>42 C Systems Foundations</strong></div>
+              <div class="tele-row"><span>Annual GitHub Activity</span><strong>461+ Contributions</strong></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / EXPERIENCE (PAPER) -->
+  <section class="paper-section sec-pad" id="experience">
+    <div class="wrap">
+      <div class="sec-kicker-row">
+        <span><span class="sec-num">03 /</span> EXPERIENCE</span>
+        <span>// GIT LOG --AUTHOR=MRFALL</span>
+      </div>
+
+      <h2 class="display-h2" style="margin-bottom:44px;">Where operations meet code<span class="dot">.</span></h2>
+
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <div class="tl-date">2025 – 2026<small>National LAN &amp; Online</small></div>
+          <div class="tl-rail"><div class="tl-node"></div></div>
+          <div class="tl-body">
+            <h3>Tournament Organizer, Head Admin &amp; Observer</h3>
+            <div class="tl-org">Al Barid Bank EZY Cups · Morocco Gaming Expo · FIFAe/eBOTOLA · BOM · GEEK Maroc</div>
+            <ul class="tl-list">
+              <li>Directed end-to-end competitive logistics for EZY eFootball Cup (30,000 MAD) and EZY National Cup 2026 (50,000 MAD).</li>
+              <li>Operated online qualifiers, rulebook compliance, refereeing, and live LAN stage transitions at Morocco Gaming Expo 2025 &amp; 2026.</li>
+              <li>Supported FIFAe / eBOTOLA broadcast observer workflows, Rass Derb Cup (30,000 DH), and Orange LAN events.</li>
+            </ul>
+            <div class="paper-tags">
+              <span class="paper-tag">Tournament Admin</span>
+              <span class="paper-tag">Broadcast Observer</span>
+              <span class="paper-tag">Fair-Play Ops</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">JUN 2024 – PRESENT<small>Active Studio</small></div>
+          <div class="tl-rail"><div class="tl-node"></div></div>
+          <div class="tl-body">
+            <h3>Co-Founder &amp; Lead Game Developer · Full-Stack Engineer</h3>
+            <div class="tl-org">Ashira Studio</div>
+            <ul class="tl-list">
+              <li>Architected core 2D/3D gameplay systems, mechanics, and sprint pipelines across Unity (C#), Godot (GDScript), and Unreal.</li>
+              <li>Built full-stack web features and shipped playable prototypes at Global Game Jam &amp; Moroccan Game Jam events.</li>
+            </ul>
+            <div class="paper-tags">
+              <span class="paper-tag">Unity C#</span>
+              <span class="paper-tag">Godot</span>
+              <span class="paper-tag">Game Design</span>
+              <span class="paper-tag">Full-Stack</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2019 – PRESENT<small>Morocco · Esports &amp; Dev</small></div>
+          <div class="tl-rail"><div class="tl-node"></div></div>
+          <div class="tl-body">
+            <h3>Founder &amp; CEO — Competitive Org &amp; Bot Engineering</h3>
+            <div class="tl-org">BACK2REVENGE Studio (B2R Esports &amp; Studio)</div>
+            <ul class="tl-list">
+              <li>Directed esports rosters, visual branding, custom tournament interfaces, and MENA community activations.</li>
+              <li>Engineered 300+ custom Discord bots and automated command backends for commercial organizations.</li>
+              <li>Led game development workshops, hackathons, and project juries.</li>
+            </ul>
+            <div class="paper-tags">
+              <span class="paper-tag">Leadership</span>
+              <span class="paper-tag">300+ Bots</span>
+              <span class="paper-tag">UI/UX &amp; Branding</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2018 – MAY 2025<small>Remote Studios</small></div>
+          <div class="tl-rail"><div class="tl-node"></div></div>
+          <div class="tl-body">
+            <h3>Game Designer, UI/UX &amp; Full-Stack Developer</h3>
+            <div class="tl-org">RAFIA Studio (2024–2025) &amp; Khayal Studio (2018–2025)</div>
+            <ul class="tl-list">
+              <li>Delivered player flows, visual systems, game concepts, and frontend/backend modules across digital &amp; game products.</li>
+            </ul>
+            <div class="paper-tags">
+              <span class="paper-tag">UI/UX Systems</span>
+              <span class="paper-tag">TypeScript / React</span>
+              <span class="paper-tag">Node.js</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">MAY 2017 – OCT 2021<small>International</small></div>
+          <div class="tl-rail"><div class="tl-node"></div></div>
+          <div class="tl-body">
+            <h3>Founder &amp; Software Architect</h3>
+            <div class="tl-org">KOD THE BEST</div>
+            <ul class="tl-list">
+              <li>Built 50+ flagship Discord bots (verification, ticketing, economies, auctions, anti-raid) scaling to 556,887 members &amp; 159,450 concurrent users.</li>
+            </ul>
+            <div class="paper-tags">
+              <span class="paper-tag">556,887 Scale</span>
+              <span class="paper-tag">discord.js</span>
+              <span class="paper-tag">Automation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / STACK (INK) -->
+  <section class="ink-section sec-pad" id="stack">
+    <div class="wrap">
+      <div class="sec-kicker-row">
+        <span><span class="sec-num">04 /</span> TECHNICAL STACK</span>
+        <span>// SKILLS.TS</span>
+      </div>
+
+      <div class="stack-grid reveal">
+        <div class="stack-lead">
+          <h2 class="display-h2">Stack<span class="dot">.</span></h2>
+          <p>
+            Multidisciplinary toolkit spanning real-time game engines, low-level systems languages, full-stack web engineering, applied AI, and high-concurrency tournament automation.
+          </p>
+        </div>
+
+        <div class="editor-win">
+          <div class="editor-head">
+            <span>content/skills.ts</span>
+            <span>TYPESCRIPT</span>
+          </div>
+          <div class="editor-body">
+            <div class="code-line"><span class="ln">01</span><span><span class="kw">export const</span> <span class="prop">skills</span> = {</span></div>
+
+            <div class="code-line"><span class="ln">02</span><span>&nbsp;&nbsp;<span class="prop">gameEngines</span>: [</span></div>
+            <div class="pill-array">
+              <span class="skill-pill">Unity (C#)</span>
+              <span class="skill-pill">Godot (GDScript)</span>
+              <span class="skill-pill">Unreal (Blueprints)</span>
+              <span class="skill-pill">Mobile AR</span>
+              <span class="skill-pill">Gameplay &amp; Level Design</span>
+            </div>
+            <div class="code-line"><span class="ln">03</span><span>&nbsp;&nbsp;],</span></div>
+
+            <div class="code-line"><span class="ln">04</span><span>&nbsp;&nbsp;<span class="prop">languagesAndWeb</span>: [</span></div>
+            <div class="pill-array">
+              <span class="skill-pill">TypeScript</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-pill">React.js</span>
+              <span class="skill-pill">Node.js</span>
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">C (42 / 1337)</span>
+              <span class="skill-pill">Go</span>
+              <span class="skill-pill">Java</span>
+              <span class="skill-pill">FastAPI / REST</span>
+            </div>
+            <div class="code-line"><span class="ln">05</span><span>&nbsp;&nbsp;],</span></div>
+
+            <div class="code-line"><span class="ln">06</span><span>&nbsp;&nbsp;<span class="prop">esportsAndAutomation</span>: [</span></div>
+            <div class="pill-array">
+              <span class="skill-pill">discord.js (300+ Bots)</span>
+              <span class="skill-pill">Tournament Rulebooks</span>
+              <span class="skill-pill">LAN &amp; Online Ops</span>
+              <span class="skill-pill">Observer / Broadcast</span>
+              <span class="skill-pill">Anti-Raid Security</span>
+            </div>
+            <div class="code-line"><span class="ln">07</span><span>&nbsp;&nbsp;],</span></div>
+
+            <div class="code-line"><span class="ln">08</span><span>&nbsp;&nbsp;<span class="prop">cloudDesignAndOps</span>: [</span></div>
+            <div class="pill-array">
+              <span class="skill-pill">Azure AI</span>
+              <span class="skill-pill">Gemini AI Workflows</span>
+              <span class="skill-pill">Git &amp; CI/CD</span>
+              <span class="skill-pill">Figma &amp; Miro</span>
+              <span class="skill-pill">Agile / PMI</span>
+            </div>
+            <div class="code-line"><span class="ln">09</span><span>&nbsp;&nbsp;],</span></div>
+
+            <div class="code-line"><span class="ln">10</span><span>}; <span class="cm">// EN C1 (85/100) · AR Native · FR B2</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 & 06 / LEADERSHIP & CREDENTIALS (PAPER) -->
+  <section class="paper-section sec-pad" id="credentials">
+    <div class="wrap">
+      <div class="sec-kicker-row">
+        <span><span class="sec-num">05 /</span> COMMUNITY &amp; CERTIFICATIONS</span>
+        <span>// VERIFIED CREDENTIALS</span>
+      </div>
+
+      <div class="lead-cards reveal">
+        <div class="lead-card">
+          <div class="case-num">01</div>
+          <h3>Esports Community &amp; Workshop Leadership</h3>
+          <p>
+            Scaled competitive &amp; developer communities across Morocco and MENA (PUBG Mobile Morocco, GEEK Maroc, BACK2REVENGE, KOD THE BEST) while mentoring and judging local game jams, hackathons, and rapid-prototyping workshops.
+          </p>
+        </div>
+        <div class="lead-card">
+          <div class="case-num">02</div>
+          <h3>Coding Pools, Labs &amp; Competitive Cybersecurity</h3>
+          <p>
+            Completed intensive peer-to-peer C systems training at 1337 Coding School (42 Network Piscine) and Zone01 (Go), AUB SAIL Gaming Academy Summer Program (2025), and TryHackMe Advent of Cyber 2025 — Silver League Rank #1 (906 pts).
+          </p>
+        </div>
+      </div>
+
+      <h2 class="display-h2" style="font-size:clamp(24px,3vw,36px); margin-bottom:24px;">Verified credentials<span class="dot">.</span></h2>
+
+      <div class="certs-grid reveal">
+        <div class="cert-card">
+          <div>
+            <h3>PMI Project Management for Entrepreneurs</h3>
+            <div class="cert-meta">Project Management Institute · Oct 2026</div>
+          </div>
+          <a href="https://www.credly.com/badges/ecfcf3c4-3528-471c-b978-cd0f202f24e8" target="_blank" rel="noopener" class="cert-link">Verify on Credly ↗</a>
+        </div>
+        <div class="cert-card">
+          <div>
+            <h3>Microsoft Certified: Azure AI Fundamentals</h3>
+            <div class="cert-meta">Microsoft · Dec 2025</div>
+          </div>
+          <a href="https://www.credly.com/badges/4d69ecf8-d5c9-4b80-afe9-59a247c7833b" target="_blank" rel="noopener" class="cert-link">Verify on Credly ↗</a>
+        </div>
+        <div class="cert-card">
+          <div>
+            <h3>Unity Junior Programmer &amp; Mobile AR Dev</h3>
+            <div class="cert-meta">Unity Technologies · 2024 – Dec 2025</div>
+          </div>
+          <a href="https://www.credly.com/badges/7cfa2fac-09ac-4adb-b153-5767371eef40" target="_blank" rel="noopener" class="cert-link">Verify on Credly ↗</a>
+        </div>
+        <div class="cert-card">
+          <div>
+            <h3>HP/edX Esports Management · Foundational C# · Python 3</h3>
+            <div class="cert-meta">HP/edX (2026) · Microsoft · UMich</div>
+          </div>
+          <a href="https://www.credly.com/users/el-mehdi-hamte" target="_blank" rel="noopener" class="cert-link">All Credly Badges ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & FOOTER (INK) -->
+  <footer class="ink-section sec-pad" id="contact" style="padding-bottom: 0;">
+    <div class="wrap">
+      <div class="sec-kicker-row">
+        <span><span class="sec-num">06 /</span> CONTACT</span>
+        <span>// OPEN FOR ROLES &amp; COLLABORATION</span>
+      </div>
+
+      <div class="contact-grid reveal">
+        <div>
+          <h2 class="contact-h2">Let's talk<span class="dot">.</span></h2>
+          <div class="contact-block-label">DIRECT EMAIL &amp; PHONE</div>
+          <div class="email-row">
+            <span class="email-val">agadirmahdi07@gmail.com</span>
+            <button class="btn" id="copyEmailBtn" type="button">Copy email <span class="sq"></span></button>
+            <a class="btn red" href="mailto:agadirmahdi07@gmail.com">Send email ↗</a>
+          </div>
+          <div style="font-size:12px; color:var(--ink-muted);">Phone / WhatsApp: +212 621-627147 · Morocco (UTC+1)</div>
+        </div>
+
+        <div>
+          <div class="contact-block-label">ELSEWHERE</div>
+          <div class="elsewhere-grid">
+            <a class="ext-btn" href="https://www.linkedin.com/in/mehdi-hamet" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+            <a class="ext-btn" href="https://github.com/mr-fall" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+            <a class="ext-btn" href="https://hitmarker.net/el-mehdi-hamte" target="_blank" rel="noopener">Hitmarker <span>↗</span></a>
+            <a class="ext-btn" href="https://www.credly.com/users/el-mehdi-hamte" target="_blank" rel="noopener">Credly <span>↗</span></a>
+            <a class="ext-btn" href="https://mrfall1.itch.io/" target="_blank" rel="noopener">itch.io <span>↗</span></a>
+            <a class="ext-btn" href="https://stackoverflow.com/users/27289813/el-mehdi-hamte" target="_blank" rel="noopener">Stack Overflow <span>↗</span></a>
+            <a class="ext-btn" href="https://www.start.gg/user/ae15e5a9" target="_blank" rel="noopener">Start.gg <span>↗</span></a>
+            <a class="ext-btn" href="https://www.faceit.com/en/players/MrFall1" target="_blank" rel="noopener">FACEIT <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <div>© 2026 <strong>EL MEHDI HAMTE (MRFALL)</strong> · MOROCCO</div>
+        <div id="liveClock">LOCAL TIME · MOROCCO · --:--:-- UTC+1</div>
+        <div><a href="#top" style="color:var(--paper);">BACK TO TOP ↑</a></div>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const buttons = document.querySelectorAll('.tab-btn');
-    const cards = document.querySelectorAll('#projectGrid .card');
-    buttons.forEach(btn => {
+    // 1. Subtle load scramble on hero role bar
+    (function scrambleIntro() {
+      const el = document.getElementById('scrambleRole');
+      if (!el) return;
+      const target = el.textContent;
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·/';
+      let step = 0;
+      const iv = setInterval(() => {
+        el.textContent = target.split('').map((ch, idx) => {
+          if (ch === ' ' || ch === '·' || idx < step) return ch;
+          return chars[Math.floor(Math.random() * chars.length)];
+        }).join('');
+        step += 2;
+        if (step > target.length) {
+          el.textContent = target;
+          clearInterval(iv);
+        }
+      }, 24);
+    })();
+
+    // 2. Hero floating project switcher (01 / 05)
+    const slides = [
+      { kicker: 'ESPORTS OPS · 2025 – 2026', title: 'Al Barid Bank EZY Cups & Morocco Gaming Expo', ml: '50,000 MAD PRIZE POOL', mr: 'LAN + QUALIFIERS', cat: 'ESPORTS PRODUCTION' },
+      { kicker: 'DISCORD AUTOMATION · GITHUB', title: 'Rass Derb Cup Bot & PUBG Mobile Circuit', ml: '30,000 DH CIRCUIT', mr: 'INTENTS VERIFIED', cat: 'TOURNAMENT BOT' },
+      { kicker: 'SYSTEM SCALE · 300+ BOTS', title: 'KOD THE BEST Community Infrastructure', ml: '556,887 MEMBERS', mr: '159,450 CONCURRENT', cat: 'INFRASTRUCTURE' },
+      { kicker: 'ASHIRA STUDIO · ITCH.IO', title: 'Rembo V, New Vision, VEGAS & Jam Games', ml: 'UNITY C# / GODOT', mr: 'SHIPPED PROTOTYPES', cat: 'GAME DEVELOPMENT' },
+      { kicker: 'BROADCAST & ADMIN · 2025+', title: 'FIFAe / eBOTOLA Observer & BOM Referee', ml: 'GEEK MAROC HEAD ADMIN', mr: '9+ YRS EXPERIENCE', cat: 'OFFICIATING & OPS' }
+    ];
+    let curSlide = 0;
+    function renderSlide(idx) {
+      curSlide = (idx + slides.length) % slides.length;
+      const s = slides[curSlide];
+      document.getElementById('swKicker').textContent = s.kicker;
+      document.getElementById('swTitle').textContent = s.title;
+      document.getElementById('swMetricL').textContent = s.ml;
+      document.getElementById('swMetricR').textContent = s.mr;
+      document.getElementById('swCat').textContent = s.cat;
+      document.getElementById('swCounter').textContent = `0${curSlide + 1} / 0${slides.length}`;
+    }
+    document.getElementById('swPrev').addEventListener('click', () => renderSlide(curSlide - 1));
+    document.getElementById('swNext').addEventListener('click', () => renderSlide(curSlide + 1));
+    setInterval(() => renderSlide(curSlide + 1), 4800);
+
+    // 3. Navbar scroll state + active section link
+    const nav = document.getElementById('navbar');
+    const navAnchors = document.querySelectorAll('#navLinks a');
+    const sections = ['work', 'about', 'stack', 'contact'].map(id => document.getElementById(id));
+    function onScroll() {
+      nav.classList.toggle('scrolled', window.scrollY > 30);
+      let activeId = '';
+      const pos = window.scrollY + 140;
+      sections.forEach(sec => {
+        if (sec && sec.offsetTop <= pos) activeId = sec.id;
+      });
+      navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`));
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // 4. Filter project cards
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const caseRows = document.querySelectorAll('#projectGrid .case-row');
+    const visCount = document.getElementById('visibleCount');
+    filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
+        filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        cards.forEach(card => {
-          card.classList.toggle('hidden', filter !== 'all' && card.dataset.cat !== filter);
+        const f = btn.dataset.filter;
+        let shown = 0;
+        caseRows.forEach(row => {
+          const match = f === 'all' || row.dataset.cat === f;
+          row.classList.toggle('hidden', !match);
+          if (match) shown++;
         });
+        visCount.textContent = shown < 10 ? `0${shown}` : `${shown}`;
       });
     });
+
+    // 5. Scroll reveals
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // 6. Copy email feedback
+    const copyBtn = document.getElementById('copyEmailBtn');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('agadirmahdi07@gmail.com').then(() => {
+        const prev = copyBtn.innerHTML;
+        copyBtn.innerHTML = 'Copied ✓ <span class="sq"></span>';
+        setTimeout(() => { copyBtn.innerHTML = prev; }, 2200);
+      });
+    });
+
+    // 7. Live Morocco local time
+    function updateClock() {
+      try {
+        const str = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Africa/Casablanca',
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+        }).format(new Date());
+        document.getElementById('liveClock').textContent = `LOCAL TIME · MOROCCO · ${str} UTC+1`;
+      } catch (e) {}
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
   </script>
 </body>
-</html>
+                                                                </html>

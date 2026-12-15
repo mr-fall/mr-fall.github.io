@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>el mehdi hamte (mrfall) — esports ops lead &amp; game / full-stack engineer</title>
-  <meta name="description" content="Portfolio of El Mehdi Hamte (MrFall): Esports Operations Lead, Unity &amp; Godot Game Developer, and Discord/Full-Stack Engineer in Morocco. 9+ years, 556,887 community scale, 300+ custom bots, Morocco Gaming Expo &amp; Al Barid Bank EZY Cups." />
+  <meta name="description" content="El Mehdi Hamte (MrFall): Esports Operations Lead, Unity &amp; Godot Game Developer, and Discord/Full-Stack Engineer based in Morocco. 9+ years, 556,887 community scale, 300+ custom bots, Morocco Gaming Expo &amp; Al Barid Bank EZY Cups." />
   <meta name="author" content="El Mehdi Hamte" />
   <link rel="canonical" href="https://mr-fall.github.io/" />
   <meta property="og:title" content="El Mehdi Hamte (MrFall) — Esports Ops Lead &amp; Game / Full-Stack Engineer" />
-  <meta property="og:description" content="Esports Operations Lead, Tournament Organizer &amp; Unity/Godot/Full-Stack Engineer. Morocco (UTC+1) · Open to Relocation (GCC / Europe / Asia) &amp; Remote." />
+  <meta property="og:description" content="Esports Operations Lead, Tournament Organizer &amp; Unity/Godot/Full-Stack Engineer. Morocco (UTC+1) · Relocation &amp; Remote." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mr-fall.github.io/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,22 +23,9 @@
     "url": "https://mr-fall.github.io/",
     "email": "mailto:agadirmahdi07@gmail.com",
     "jobTitle": "Esports Operations Lead & Game / Full-Stack Engineer",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "BACK2REVENGE Studio / Ashira Studio"
-    },
+    "worksFor": { "@type": "Organization", "name": "BACK2REVENGE Studio / Ashira Studio" },
     "nationality": "Morocco",
-    "knowsAbout": [
-      "Esports Operations",
-      "Tournament Administration",
-      "Discord Community Architecture",
-      "Unity (C#)",
-      "Godot (GDScript)",
-      "Unreal Engine (Blueprints)",
-      "TypeScript",
-      "Python",
-      "Full-Stack Engineering"
-    ],
+    "knowsAbout": ["Esports Operations", "Tournament Administration", "Discord Architecture", "Unity (C#)", "Godot (GDScript)", "Unreal Engine", "TypeScript", "Python", "Go", "C"],
     "sameAs": [
       "https://www.linkedin.com/in/mehdi-hamet",
       "https://github.com/mr-fall",
@@ -54,1355 +41,1665 @@
   </script>
   <style>
     :root {
-      --ink: #0e0d0c;
-      --ink-2: #181715;
-      --ink-line: #221f1c;
-      --ink-line-strong: #2e2b27;
-      --ink-muted: #a39d93;
-      --ink-dim: #7a746a;
-
-      --paper: #f4f0e8;
-      --paper-2: #ebe6dc;
-      --paper-line: #e0d9cc;
-      --paper-line-strong: #d6cfc2;
-      --paper-muted: #5f594f;
-      --paper-dim: #78716a;
-
-      --red: #c1272d;
-      --red-hover: #a31f25;
-      --red-bright: #ef4b4f;
-
+      --nav-h: 72px;
+      --container: 1440px;
+      --gutter: clamp(16px, .6rem + 1.4vw, 24px);
+      --section-y: clamp(80px, 2.5rem + 6.5vw, 128px);
+      --dur-micro: .16s;
+      --dur-ui: .42s;
+      --dur-reveal: .9s;
+      --dur-hero: 1.4s;
+      --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+      --ease-in-out-quart: cubic-bezier(.76, 0, .24, 1);
+      --color-brand-red: #c1272d;
+      --color-red-hover: #a31f25;
+      --color-on-signal: #f4f0e8;
       --font-display: "Tektur", "Arial Narrow", Arial, sans-serif;
       --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    }
 
-      --container: 1380px;
-      --gutter: clamp(16px, 0.8rem + 1.5vw, 32px);
-      --section-y: clamp(72px, 3rem + 5.5vw, 120px);
-      --nav-h: 72px;
-      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    .theme-ink {
+      --surface-100: #0e0d0c;
+      --surface-200: #181715;
+      --surface-300: #221f1c;
+      --line: #2e2b27;
+      --line-strong: #7a746a;
+      --text: #f4f0e8;
+      --text-muted: #a39d93;
+      --signal: #ef4b4f;
+      background-color: var(--surface-100);
+      color: var(--text);
+    }
+
+    .theme-paper {
+      --surface-100: #f4f0e8;
+      --surface-200: #ebe6dc;
+      --surface-300: #e0d9cc;
+      --line: #d6cfc2;
+      --line-strong: #78716a;
+      --text: #0e0d0c;
+      --text-muted: #5f594f;
+      --signal: #b0222a;
+      background-color: var(--surface-100);
+      color: var(--text);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--ink); }
+    ::selection { background: var(--color-brand-red); color: var(--color-on-signal); }
+    html { background: #0e0d0c; scroll-behavior: auto; }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
     body {
       font-family: var(--font-mono);
-      background: var(--ink);
-      color: var(--paper);
-      font-size: 14px;
+      font-size: 15px;
       line-height: 1.65;
+      background: #0e0d0c;
+      color: #f4f0e8;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
 
-    .wrap {
+    /* Custom inverted pointer cursor */
+    @media (hover: hover) and (pointer: fine) {
+      html.has-cursor, html.has-cursor * { cursor: none !important; }
+      .il-cursor {
+        position: fixed;
+        top: 0; left: 0;
+        z-index: 9999;
+        pointer-events: none;
+        transform: translate3d(-100px, -100px, 0);
+        transition: opacity .2s ease;
+        mix-blend-mode: difference;
+      }
+      .il-cursor__pill {
+        width: 14px;
+        height: 14px;
+        background: #f4f0e8;
+        color: #0e0d0c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        padding: 0;
+        transform: translate(-50%, -50%);
+        transition: width .28s var(--ease-out-expo), height .28s var(--ease-out-expo), padding .28s var(--ease-out-expo), background-color .2s ease;
+      }
+      .il-cursor.is-label .il-cursor__pill {
+        width: auto;
+        min-width: 58px;
+        height: 28px;
+        padding: 0 12px;
+        mix-blend-mode: normal;
+      }
+      .il-cursor.is-active:not(.is-label) .il-cursor__pill {
+        width: 28px;
+        height: 28px;
+      }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .il-cursor { display: none !important; }
+    }
+
+    /* Typography classes matching issam-laafar.me */
+    .t-display-xl { font-family: var(--font-display); font-size: clamp(46px, 9.4vw, 138px); font-weight: 700; line-height: .88; letter-spacing: -.015em; }
+    .t-display { font-family: var(--font-display); font-size: clamp(44px, 8vw, 108px); font-weight: 700; line-height: .9; letter-spacing: -.015em; }
+    .t-h1 { font-family: var(--font-display); font-size: clamp(36px, 5.4vw, 68px); font-weight: 700; line-height: .96; }
+    .t-h2 { font-family: var(--font-display); font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; line-height: 1.02; }
+    .t-h3 { font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; line-height: 1.15; letter-spacing: .01em; }
+    .t-body-lg { font-family: var(--font-mono); font-size: clamp(15px, .9rem + .25vw, 18px); line-height: 1.6; }
+    .t-code { font-family: var(--font-mono); font-size: 13.5px; line-height: 1.65; }
+    .t-small { font-family: var(--font-mono); font-size: 13px; line-height: 1.55; }
+    .t-label { font-family: var(--font-mono); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .t-key { color: var(--signal); }
+
+    .container-x {
       width: 100%;
       max-width: var(--container);
       margin: 0 auto;
       padding-left: var(--gutter);
       padding-right: var(--gutter);
     }
+    .py-section { padding-top: var(--section-y); padding-bottom: var(--section-y); }
 
-    /* Architectural Corner Brackets */
-    .bracketed { position: relative; }
-    .bracketed::before,
-    .bracketed::after,
-    .bracket-bl,
-    .bracket-br {
-      content: "";
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      pointer-events: none;
+    /* Architectural Corner Frame (.il-frame) */
+    .il-frame {
+      --il-arm: 16px;
+      --il-stroke: 2px;
+      --il-color: var(--line-strong);
+      position: relative;
+      padding: 12px;
     }
-    .bracketed::before { top: -1px; left: -1px; border-top: 1px solid var(--ink-dim); border-left: 1px solid var(--ink-dim); }
-    .bracketed::after { top: -1px; right: -1px; border-top: 1px solid var(--ink-dim); border-right: 1px solid var(--ink-dim); }
-    .bracket-bl { bottom: -1px; left: -1px; border-bottom: 1px solid var(--ink-dim); border-left: 1px solid var(--ink-dim); }
-    .bracket-br { bottom: -1px; right: -1px; border-bottom: 1px solid var(--ink-dim); border-right: 1px solid var(--ink-dim); }
+    .il-frame .c {
+      position: absolute;
+      width: var(--il-arm);
+      height: var(--il-arm);
+      pointer-events: none;
+      transition: width .35s var(--ease-out-expo), height .35s var(--ease-out-expo), border-color .25s ease;
+    }
+    .il-frame .c.tl { top: 0; left: 0; border-top: var(--il-stroke) solid var(--il-color); border-left: var(--il-stroke) solid var(--il-color); }
+    .il-frame .c.tr { top: 0; right: 0; border-top: var(--il-stroke) solid var(--il-color); border-right: var(--il-stroke) solid var(--il-color); }
+    .il-frame .c.bl { bottom: 0; left: 0; border-bottom: var(--il-stroke) solid var(--il-color); border-left: var(--il-stroke) solid var(--il-color); }
+    .il-frame .c.br { bottom: 0; right: 0; border-bottom: var(--il-stroke) solid var(--il-color); border-right: var(--il-stroke) solid var(--il-color); }
+    .il-frame:hover .c { border-color: var(--signal); }
 
-    .paper-section .bracketed::before { border-color: var(--paper-dim); }
-    .paper-section .bracketed::after { border-color: var(--paper-dim); }
-    .paper-section .bracket-bl { border-color: var(--paper-dim); }
-    .paper-section .bracket-br { border-color: var(--paper-dim); }
+    /* Buttons (.il-btn--ghost & .il-btn--red) */
+    .il-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 20px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      border: 1px solid var(--line);
+      background: var(--surface-200);
+      color: var(--text);
+      transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease, color var(--dur-micro) ease;
+    }
+    .il-btn::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--color-brand-red);
+      display: inline-block;
+      transition: transform var(--dur-ui) var(--ease-out-expo), background-color var(--dur-micro) ease;
+    }
+    .il-btn:hover { border-color: var(--line-strong); background: var(--surface-300); }
+    .il-btn:hover::after { transform: translateX(4px) scale(1.25); }
+    .il-btn--red {
+      background: var(--color-brand-red);
+      border-color: var(--color-brand-red);
+      color: var(--color-on-signal);
+    }
+    .il-btn--red::after { background: var(--color-on-signal); }
+    .il-btn--red:hover { background: var(--color-red-hover); border-color: var(--color-red-hover); }
+
+    /* Underlined link (.u-line) */
+    .u-line {
+      background-image: linear-gradient(currentColor, currentColor);
+      background-repeat: no-repeat;
+      background-position: 0 100%;
+      background-size: 0% 1px;
+      padding-bottom: 2px;
+      transition: background-size var(--dur-ui) var(--ease-out-expo), color var(--dur-micro) ease;
+    }
+    .u-line:hover { background-size: 100% 1px; color: var(--signal); }
+
+    /* Tags (.il-tag) */
+    .il-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-200);
+      color: var(--text-muted);
+    }
+
+    /* Rolling nav chars (.roll__char) */
+    .roll-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color .2s ease;
+    }
+    .roll-link .num { font-size: 12px; color: var(--line-strong); transition: color .2s ease; }
+    .roll-word { display: inline-flex; overflow: hidden; line-height: 1.15; height: 1.15em; }
+    .roll__char {
+      display: inline-block;
+      position: relative;
+      transition: transform var(--dur-ui) var(--ease-in-out-quart);
+      transition-delay: calc(var(--i) * 16ms);
+    }
+    .roll__char::after {
+      content: attr(data-ch);
+      position: absolute;
+      left: 0;
+      top: 100%;
+    }
+    .roll-link:hover .roll__char { transform: translateY(-100%); }
+    .roll-link:hover, .roll-link.active { color: var(--text); }
+    .roll-link.active .num, .roll-link:hover .num, .roll-link.active .roll-word { color: var(--signal); }
 
     /* Navbar */
-    .nav {
+    .site-header {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      inset: 0 0 auto 0;
       height: var(--nav-h);
       z-index: 100;
       display: flex;
       align-items: center;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
       border-bottom: 1px solid transparent;
+      transition: background-color .3s ease, border-color .3s ease;
     }
-    .nav.scrolled {
-      background: rgba(14, 13, 12, 0.94);
+    .site-header[data-scrolled="true"] {
+      background: rgba(14, 13, 12, .94);
       backdrop-filter: blur(8px);
-      border-bottom-color: var(--ink-line);
+      border-bottom-color: var(--line);
     }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .brand {
+    .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .nav-brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 20px;
-      letter-spacing: -0.02em;
-      color: var(--paper);
+      letter-spacing: -.01em;
     }
-    .brand-mark {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px 6px;
-      border: 1px solid var(--ink-line-strong);
-      background: var(--ink-2);
-      font-size: 15px;
-      letter-spacing: 0.04em;
-    }
-    .brand-mark::after {
-      content: "";
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      width: 6px;
-      height: 6px;
-      background: var(--red-bright);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: clamp(14px, 2vw, 32px);
-      font-size: 13px;
-      letter-spacing: 0.02em;
-    }
-    .nav-links a {
-      color: var(--ink-muted);
-      transition: color 0.18s ease;
-      white-space: nowrap;
-    }
-    .nav-links a span { color: var(--ink-dim); margin-right: 4px; font-size: 11px; }
-    .nav-links a:hover, .nav-links a.active { color: var(--paper); }
-    .nav-links a.active span, .nav-links a.active { color: var(--red-bright); }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 34px); }
 
-    /* Hero */
-    .ink-section {
-      background: var(--ink);
-      color: var(--paper);
-      position: relative;
-    }
-    .paper-section {
-      background: var(--paper);
-      color: var(--ink);
-      position: relative;
-    }
-
+    /* HERO */
     .hero {
-      min-height: 100vh;
+      min-height: 100svh;
       padding-top: var(--nav-h);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background-image:
-        linear-gradient(to right, rgba(46, 43, 39, 0.22) 1px, transparent 1px);
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-meta-bar {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 15px 0;
+      color: var(--text-muted);
+    }
+    .hero-meta-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(to right, rgba(46, 43, 39, .24) 1px, transparent 1px);
       background-size: 25% 100%;
-      border-bottom: 1px solid var(--ink-line);
     }
-    .meta-bar {
-      border-top: 1px solid var(--ink-line);
-      border-bottom: 1px solid var(--ink-line);
-      padding: 12px 0;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-    .meta-bar-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: center;
-    }
-    .status-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      background: var(--red-bright);
-      margin-right: 8px;
-      vertical-align: middle;
-    }
-
-    .hero-main {
+    .hero-body {
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(28px, 4vh, 52px) 0 clamp(32px, 5vh, 56px);
-      gap: 36px;
-    }
-    .hero-top-grid {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-    .hero-quick-meta {
-      max-width: 420px;
-      font-size: 12px;
-      color: var(--ink-muted);
-      border-left: 1px solid var(--ink-line-strong);
-      padding-left: 14px;
-    }
-    .hero-quick-meta strong { color: var(--paper); font-weight: 500; }
-
-    /* Top-right floating corner-bracket switcher */
-    .switcher-box {
-      width: min(100%, 400px);
-      margin-left: auto;
-      background: var(--ink-2);
-      border: 1px solid var(--ink-line);
-      padding: 12px;
-    }
-    .switcher-screen {
-      height: 185px;
-      background: #121110;
-      border: 1px solid var(--ink-line-strong);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-end;
+      padding: 40px 0 clamp(28px, 4.5vh, 48px);
+      gap: 28px;
       position: relative;
-      overflow: hidden;
-      transition: opacity 0.25s ease;
+      z-index: 2;
     }
-    .switcher-screen::after {
-      content: "";
+
+    /* Hero floating clip-path reel (bottom-right above CTAs matching issam-laafar.me) */
+    .hero-reel-row {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+      align-items: end;
+      margin-top: auto;
+    }
+    .hero-reel-wrap {
+      grid-column: 8 / span 5;
+    }
+    .reel-stage {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--surface-200);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .reel-item {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at top right, rgba(193, 39, 45, 0.14), transparent 55%);
-      pointer-events: none;
-    }
-    .switcher-kicker {
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      color: var(--red-bright);
-      text-transform: uppercase;
-    }
-    .switcher-title {
-      font-family: var(--font-display);
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.15;
-      color: var(--paper);
-      margin-top: 6px;
-    }
-    .switcher-metrics {
-      font-size: 11px;
-      color: var(--ink-muted);
-      border-top: 1px dashed var(--ink-line-strong);
-      padding-top: 10px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .switcher-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 10px;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-    }
-    .switcher-controls { display: inline-flex; align-items: center; gap: 8px; }
-    .switcher-btn {
-      width: 24px; height: 24px;
-      border: 1px solid var(--ink-line-strong);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 11px;
-      color: var(--ink-muted);
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-    .switcher-btn:hover { border-color: var(--red-bright); color: var(--paper); }
-
-    /* Bottom hero block */
-    .hero-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 32px;
-      flex-wrap: wrap;
-    }
-    .hero-title-group { max-width: 820px; }
-    .code-tag {
-      display: inline-block;
-      background: var(--ink-2);
-      border: 1px solid var(--ink-line-strong);
-      color: var(--ink-muted);
-      font-size: 11px;
-      padding: 4px 10px;
-      margin-bottom: 10px;
-    }
-    .hero-h1-wrap {
-      padding: 14px 22px;
-      display: inline-block;
-      margin-bottom: 18px;
-    }
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(44px, 7.5vw, 96px);
-      font-weight: 700;
-      line-height: 0.94;
-      letter-spacing: -0.03em;
-      color: var(--paper);
-      text-transform: lowercase;
-    }
-    .hero-sub {
-      font-family: var(--font-display);
-      font-size: clamp(22px, 3vw, 36px);
-      line-height: 1.15;
-      font-weight: 600;
-      color: var(--paper);
-      letter-spacing: -0.02em;
-    }
-    .hero-sub .accent { color: var(--red-bright); }
-
-    .hero-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 22px;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      border: 1px solid var(--ink-line-strong);
-      background: var(--ink-2);
-      color: var(--paper);
-      transition: border-color 0.2s var(--ease-expo), background-color 0.2s var(--ease-expo), transform 0.2s var(--ease-expo);
-    }
-    .btn:hover { border-color: var(--paper); transform: translateY(-2px); }
-    .btn .sq { width: 6px; height: 6px; background: var(--red-bright); display: inline-block; }
-    .btn.red {
-      background: var(--red);
-      border-color: var(--red);
-      color: var(--paper);
-    }
-    .btn.red:hover { background: var(--red-hover); border-color: var(--red-hover); }
-    .btn.paper-btn {
-      background: var(--paper-2);
-      border-color: var(--paper-line-strong);
-      color: var(--ink);
-    }
-    .btn.paper-btn:hover { border-color: var(--ink); }
-
-    /* Section Header Pattern */
-    .sec-pad { padding: var(--section-y) 0; }
-    .sec-kicker-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      border-bottom: 1px solid currentColor;
-      margin-bottom: 40px;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-    .paper-section .sec-kicker-row { border-bottom-color: var(--paper-line-strong); color: var(--paper-muted); }
-    .ink-section .sec-kicker-row { border-bottom-color: var(--ink-line); color: var(--ink-muted); }
-    .sec-num { color: var(--red); font-weight: 600; }
-    .ink-section .sec-num { color: var(--red-bright); }
-
-    h2.display-h2 {
-      font-family: var(--font-display);
-      font-size: clamp(32px, 4.8vw, 60px);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.025em;
-    }
-    .dot { color: var(--red-bright); }
-    .paper-section .dot { color: var(--red); }
-
-    /* 01 / ABOUT (Paper) */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: clamp(28px, 4vw, 72px);
-      align-items: start;
-      margin-bottom: 56px;
-    }
-    .about-copy {
-      font-size: 14px;
-      color: var(--paper-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .about-copy strong { color: var(--ink); font-weight: 600; }
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--paper-line-strong);
-      border-left: 1px solid var(--paper-line-strong);
-    }
-    .stat-cell {
-      padding: 24px 20px;
-      border-right: 1px solid var(--paper-line-strong);
-      border-bottom: 1px solid var(--paper-line-strong);
-      background: var(--paper);
-      transition: background-color 0.2s ease;
-    }
-    .stat-cell:hover { background: var(--paper-2); }
-    .stat-num {
-      font-family: var(--font-display);
-      font-size: clamp(28px, 3vw, 42px);
-      font-weight: 700;
-      line-height: 1;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-    .stat-num span { color: var(--red); }
-    .stat-lbl { font-size: 12px; color: var(--paper-muted); }
-
-    /* 02 / WORK (Ink) */
-    .work-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin: 28px 0 36px;
-      padding: 14px 18px;
-      background: var(--ink-2);
-      border: 1px solid var(--ink-line);
-    }
-    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-btn {
-      padding: 7px 14px;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border: 1px solid var(--ink-line-strong);
-      color: var(--ink-muted);
-      transition: all 0.18s ease;
-    }
-    .filter-btn:hover { color: var(--paper); border-color: var(--ink-dim); }
-    .filter-btn.active {
-      background: var(--red);
-      border-color: var(--red);
-      color: var(--paper);
-    }
-    .hud-counter {
-      font-size: 11px;
-      color: var(--ink-dim);
-      letter-spacing: 0.08em;
-    }
-    .hud-counter strong { color: var(--red-bright); }
-
-    .cases { display: flex; flex-direction: column; gap: 40px; }
-    .case-row {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 28px;
-      padding: 28px;
-      border: 1px solid var(--ink-line);
-      background: linear-gradient(180deg, rgba(24,23,21,0.9), rgba(14,13,12,0.96));
-      transition: border-color 0.25s ease;
-    }
-    .case-row:hover { border-color: var(--ink-line-strong); }
-    .case-row.hidden { display: none; }
-    .case-row.reverse .case-visual { order: -1; }
-
-    .case-info {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .case-num {
-      font-family: var(--font-display);
-      font-size: 48px;
-      font-weight: 700;
-      line-height: 1;
-      color: transparent;
-      -webkit-text-stroke: 1px var(--ink-line-strong);
-      margin-bottom: 10px;
-      user-select: none;
-    }
-    .case-cat {
-      font-size: 11px;
-      color: var(--red-bright);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .case-title {
-      font-family: var(--font-display);
-      font-size: clamp(22px, 2.4vw, 30px);
-      font-weight: 700;
-      line-height: 1.15;
-      color: var(--paper);
-      margin-bottom: 12px;
-    }
-    .case-desc { font-size: 13px; color: var(--ink-muted); margin-bottom: 16px; }
-    .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-    .tag {
-      font-size: 11px;
-      padding: 4px 9px;
-      border: 1px solid var(--ink-line-strong);
-      background: var(--ink-2);
-      color: var(--ink-muted);
-      letter-spacing: 0.04em;
-    }
-    .case-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-
-    /* Visual architectural telemetry frame */
-    .case-visual {
-      background: #121110;
-      border: 1px solid var(--ink-line-strong);
       padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 270px;
+      background: linear-gradient(135deg, #161412 0%, #0e0d0c 100%);
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path .75s var(--ease-in-out-quart);
+      z-index: 1;
     }
-    .win-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--ink-line);
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      color: var(--ink-dim);
-      text-transform: uppercase;
-    }
-    .win-dots { display: inline-flex; gap: 5px; }
-    .win-dots i { width: 7px; height: 7px; background: var(--ink-line-strong); display: block; font-style: normal; }
-    .win-dots i:first-child { background: var(--red-bright); }
-    .telemetry-body {
-      padding: 16px 0;
-      display: grid;
-      gap: 10px;
-      font-size: 12px;
-    }
-    .tele-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 10px;
-      border: 1px solid var(--ink-line);
-      background: var(--ink-2);
-    }
-    .tele-row span { color: var(--ink-muted); }
-    .tele-row strong { color: var(--paper); font-weight: 500; }
-    .tele-row strong.red { color: var(--red-bright); }
-
-    /* 03 / EXPERIENCE (Paper) */
-    .timeline {
-      display: flex;
-      flex-direction: column;
-    }
-    .tl-item {
-      display: grid;
-      grid-template-columns: 220px 28px 1fr;
-      gap: 0 20px;
-      padding-bottom: 40px;
-    }
-    .tl-item:last-child { padding-bottom: 0; }
-    .tl-date {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--paper-muted);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding-top: 3px;
-    }
-    .tl-date small { display: block; color: var(--paper-dim); font-weight: 400; margin-top: 2px; }
-    .tl-rail {
-      position: relative;
-      display: flex;
-      justify-content: center;
-    }
-    .tl-rail::before {
+    .reel-item::after {
       content: "";
       position: absolute;
-      top: 10px;
-      bottom: -40px;
-      width: 1px;
-      background: var(--paper-line-strong);
+      inset: 0;
+      background: radial-gradient(circle at 85% 18%, rgba(239, 75, 79, .18), transparent 55%);
+      pointer-events: none;
     }
-    .tl-item:last-child .tl-rail::before { display: none; }
-    .tl-node {
-      width: 9px;
-      height: 9px;
-      background: var(--ink);
-      margin-top: 6px;
-      position: relative;
+    .reel-item.is-active {
+      clip-path: inset(0 0 0 0);
+      z-index: 3;
+    }
+    .reel-item.is-prev {
+      clip-path: inset(0 0 0 0);
       z-index: 2;
     }
-    .tl-item:first-child .tl-node { background: var(--red); }
-    .tl-body h3 {
-      font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.2;
-      color: var(--ink);
-    }
-    .tl-org {
-      font-size: 12px;
-      color: var(--red);
-      font-weight: 600;
-      margin: 4px 0 12px;
-      letter-spacing: 0.04em;
-    }
-    .tl-list {
-      list-style: none;
+    .reel-top { display: flex; justify-content: space-between; font-size: 10px; color: var(--signal); letter-spacing: .1em; text-transform: uppercase; }
+    .reel-title { font-family: var(--font-display); font-size: clamp(18px, 1.8vw, 24px); font-weight: 700; line-height: 1.15; color: var(--text); max-width: 92%; }
+    .reel-bottom {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      color: var(--paper-muted);
-      font-size: 13px;
-      margin-bottom: 14px;
-    }
-    .tl-list li::before { content: "— "; color: var(--paper-dim); }
-    .paper-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .paper-tag {
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
       font-size: 11px;
-      padding: 3px 8px;
-      border: 1px solid var(--paper-line-strong);
-      background: var(--paper-2);
-      color: var(--paper-muted);
+      color: var(--text-muted);
+    }
+    .reel-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      font-size: 11px;
+      letter-spacing: .07em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .reel-nav { display: inline-flex; align-items: center; gap: 6px; }
+    .reel-btn {
+      width: 24px; height: 24px;
+      border: 1px solid var(--line);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; color: var(--text-muted);
+      transition: border-color .2s ease, color .2s ease;
+    }
+    .reel-btn:hover { border-color: var(--signal); color: var(--text); }
+
+    /* Hero bottom H1 & CTAs */
+    .hero-name-col { grid-column: 1 / span 12; }
+    .code-badge {
+      display: inline-block;
+      background: var(--surface-200);
+      border: 1px solid var(--line);
+      color: var(--text-muted);
+      font-size: 11px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+    }
+    .name-mask { overflow: hidden; display: inline-block; vertical-align: bottom; }
+    @keyframes name-rise {
+      from { transform: translateY(108%); }
+      to { transform: translateY(0%); }
+    }
+    .name-char {
+      display: inline-block;
+      transform: translateY(108%);
+      animation: name-rise 1.05s var(--ease-out-expo) forwards;
+      animation-delay: calc(var(--i) * 28ms + 80ms);
+    }
+    .hero-bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+      align-items: end;
+    }
+    .hero-sub-col { grid-column: 1 / span 7; }
+    .hero-cta-col { grid-column: 8 / span 5; display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+
+    /* Section Header Bar */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 48px;
+      color: var(--text-muted);
     }
 
-    /* 04 / STACK (Ink) - Code Editor Window */
-    .stack-grid {
+    /* 01 / ABOUT - Scroll-scrubbed .fill-word outline -> solid fill */
+    .fill-statement { margin-bottom: 44px; }
+    .fill-word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+      margin-right: .22em;
+    }
+    .fill-word__ghost {
+      color: transparent;
+      -webkit-text-stroke: 1px var(--line-strong);
+      user-select: none;
+    }
+    .fill-word__fill {
+      position: absolute;
+      inset: 0;
+      color: var(--text);
+      clip-path: inset(0 calc(100% - var(--fill, 100%)) 0 0);
+      will-change: clip-path;
+    }
+    .fill-word__fill.is-accent { color: var(--signal); }
+
+    .about-bio-grid {
       display: grid;
-      grid-template-columns: 0.78fr 1.22fr;
-      gap: 36px;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+    .about-bio { grid-column: 6 / span 7; color: var(--text-muted); display: flex; flex-direction: column; gap: 18px; }
+    .about-bio strong { color: var(--text); font-weight: 600; }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .fact-cell {
+      padding: 28px 20px;
+      border-right: 1px solid var(--line);
+      transition: background-color .25s ease;
+    }
+    .fact-cell:last-child { border-right: none; }
+    .fact-cell:hover { background: var(--surface-200); }
+    .fact-val {
+      font-family: var(--font-mono);
+      font-size: clamp(32px, 4.2vw, 62px);
+      font-weight: 600;
+      letter-spacing: -.06em;
+      line-height: 1;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .fact-val span { color: var(--signal); }
+    .fact-lbl { font-size: 12px; color: var(--text-muted); }
+
+    /* 02 / WORK - PINNED CAMERA.Z 3D Z-TUNNEL */
+    .cp-wrap {
+      position: relative;
+      height: 540vh;
+    }
+    .cp-stage {
+      height: 100svh;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cp-grid-cols {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      pointer-events: none;
+      opacity: .42;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+    .cp-grid-cols span { border-left: 1px solid var(--line); height: 100%; }
+    .cp-grid-cols span:last-child { border-right: 1px solid var(--line); }
+
+    .cp-ghost-title {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-size: clamp(64px, 16vw, 240px);
+      font-weight: 700;
+      line-height: .88;
+      text-transform: uppercase;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--line);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      opacity: .55;
+    }
+
+    .cp-top-hud {
+      position: relative;
+      z-index: 150;
+      padding-top: calc(var(--nav-h) + 18px);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .cp-big-index {
+      font-family: var(--font-display);
+      font-size: clamp(46px, 6.2vw, 96px);
+      line-height: .88;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .cp-big-index small { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--text-muted); margin-top: 8px; }
+    .cp-cam-readout {
+      text-align: right;
+      font-size: 12px;
+      letter-spacing: .08em;
+      color: var(--text-muted);
+    }
+    .cp-cam-readout strong { display: block; color: var(--signal); font-size: 15px; min-width: 11ch; }
+
+    /* 3D Perspective Card Stack */
+    .cp-layers {
+      position: absolute;
+      inset: 0;
+      perspective: 1000px;
+      perspective-origin: 64% 52%;
+      pointer-events: none;
+    }
+    .cp-layer {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+    .cp-frame {
+      position: absolute;
+      top: 50%;
+      left: 64%;
+      width: min(50vw, 760px, 78svh);
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      pointer-events: auto;
+    }
+    .cp-card-chrome {
+      background: var(--surface-200);
+      border: 1px solid var(--line);
+    }
+    .cp-browser-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--surface-300);
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .cp-dots { display: inline-flex; gap: 6px; }
+    .cp-dots i { width: 8px; height: 8px; background: var(--line-strong); display: block; font-style: normal; }
+    .cp-dots i:first-child { background: var(--signal); }
+    .cp-screen {
+      aspect-ratio: 16 / 10;
+      padding: clamp(18px, 2.5vw, 30px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(145deg, #161412 0%, #0e0d0c 100%);
+      position: relative;
+    }
+    .cp-screen-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .cp-badge { font-size: 10px; padding: 3px 8px; border: 1px solid var(--signal); color: var(--signal); text-transform: uppercase; letter-spacing: .08em; }
+    .cp-screen h3 { font-family: var(--font-display); font-size: clamp(22px, 2.5vw, 34px); line-height: 1.08; color: var(--text); margin: 10px 0 8px; }
+    .cp-tele-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .cp-tele {
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      background: rgba(14, 13, 12, .75);
+      font-size: 11.5px;
+    }
+    .cp-tele span { display: block; color: var(--text-muted); font-size: 10px; text-transform: uppercase; }
+    .cp-tele strong { color: var(--text); font-weight: 500; }
+
+    /* Bottom-left active project details & bottom HUD track */
+    .cp-bottom-hud {
+      position: relative;
+      z-index: 150;
+      padding-bottom: 24px;
+    }
+    .cp-details-wrap {
+      position: relative;
+      min-height: 150px;
+      max-width: 440px;
+      margin-bottom: 18px;
+    }
+    .cp-details {
+      position: absolute;
+      inset: 0 auto auto 0;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity .35s ease, transform .35s var(--ease-out-expo);
+    }
+    .cp-details[data-active="true"] {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .cp-details h4 { font-family: var(--font-display); font-size: 22px; margin-bottom: 6px; color: var(--text); }
+    .cp-details p { font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px; }
+
+    .cp-hud-track {
+      height: 1px;
+      background: var(--line);
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .cp-hud-bar {
+      position: absolute;
+      inset: 0;
+      background: var(--signal);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .cp-ticks {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .cp-tick {
+      min-width: 40px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: color .2s ease, border-color .2s ease;
+    }
+    .cp-tick:hover { color: var(--text); }
+    .cp-tick[aria-current="true"] {
+      color: var(--signal);
+      border-bottom-color: var(--signal);
+      font-weight: 600;
+    }
+
+    /* LOWER #work - Featured Showcases w/ Overlapping Phone + Desktop Parallax */
+    .redesigns-wrap {
+      border-top: 1px solid var(--line);
+      padding-top: clamp(72px, 6vw, 112px);
+      padding-bottom: var(--section-y);
+    }
+    .redesigns-head {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 56px;
+    }
+    .redesigns-head-left { grid-column: 1 / span 7; }
+    .redesigns-head-right { grid-column: 8 / span 5; }
+    .disclaimer-box {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      background: var(--surface-200);
+      font-size: 11px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .showcase-list { display: flex; flex-direction: column; gap: 84px; }
+    .showcase-row {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px 24px;
       align-items: start;
     }
-    .stack-lead p { color: var(--ink-muted); margin-top: 16px; max-width: 380px; }
-    .editor-win {
-      background: #141311;
-      border: 1px solid var(--ink-line-strong);
+    .showcase-media { grid-column: 1 / span 8; position: relative; }
+    .showcase-aside {
+      grid-column: 9 / span 4;
+      position: sticky;
+      top: calc(var(--nav-h) + 28px);
     }
-    .editor-head {
+    .showcase-desktop {
+      aspect-ratio: 16 / 10;
+      background: var(--surface-200);
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: transform .5s var(--ease-out-expo);
+    }
+    .showcase-media:hover .showcase-desktop { transform: scale(1.015); }
+    .showcase-phone {
+      position: absolute;
+      bottom: -24px;
+      right: 28px;
+      width: 22%;
+      min-width: 126px;
+      aspect-ratio: 390 / 844;
+      border: 1px solid var(--line-strong);
+      background: #141210;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, .55);
+      will-change: transform;
+      z-index: 4;
+    }
+    .phone-notch { width: 34%; height: 4px; background: var(--line-strong); margin: 0 auto 6px; }
+    .phone-screen {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: #0e0d0c;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 10px;
+    }
+    .outline-idx {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5vw, 72px);
+      line-height: .9;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--line-strong);
+      margin-bottom: 12px;
+      user-select: none;
+    }
+
+    .cta-strip {
+      margin-top: 72px;
+      padding-top: 36px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* 03 / EXPERIENCE & 06 / CERTIFICATIONS - Scroll-Scrubbed Vertical Rail */
+    .rail-list {
+      position: relative;
+      list-style: none;
+    }
+    .rail-track {
+      position: absolute;
+      left: calc(25% + 5px);
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--line);
+    }
+    .rail-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--text);
+      transform-origin: top center;
+      transform: scaleY(0);
+      will-change: transform;
+    }
+    .rail-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: 48px;
+      position: relative;
+    }
+    .rail-row:last-child { padding-bottom: 0; }
+    .rail-date { padding-right: 28px; color: var(--text-muted); }
+    .rail-node {
+      position: absolute;
+      left: 25%;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      background: var(--surface-100);
+      border: 2px solid var(--line-strong);
+      z-index: 3;
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+    .rail-row.is-lit .rail-node { background: var(--text); border-color: var(--text); }
+    .rail-row:first-child.is-lit .rail-node { background: var(--signal); border-color: var(--signal); }
+    .rail-content { grid-column: 2 / span 3; padding-left: 44px; }
+    .rail-org { font-size: 12px; font-weight: 600; color: var(--signal); margin: 4px 0 12px; letter-spacing: .04em; }
+    .dash-list { list-style: none; display: flex; flex-direction: column; gap: 7px; color: var(--text-muted); font-size: 13.5px; margin-bottom: 14px; }
+    .dash-list li { position: relative; padding-left: 18px; }
+    .dash-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 10px; height: 1px; background: var(--line-strong); }
+
+    /* 04 / STACK - content/skills.ts with --brand:#HEX hover */
+    .stack-layout {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .stack-sticky { grid-column: 1 / span 4; position: sticky; top: calc(var(--nav-h) + 32px); }
+    .stack-editor-col { grid-column: 5 / span 8; }
+    .editor {
+      border: 1px solid var(--line);
+      background: var(--surface-200);
+    }
+    .editor-topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 11px 16px;
-      background: var(--ink-2);
-      border-bottom: 1px solid var(--ink-line);
-      font-size: 11px;
-      color: var(--ink-dim);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-300);
+      font-size: 12px;
+      color: var(--text-muted);
     }
-    .editor-body {
-      padding: 18px 16px;
-      font-size: 12.5px;
-      line-height: 1.9;
-      overflow-x: auto;
+    .ed-row {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      padding: 4px 14px;
+      transition: background-color .15s ease;
     }
-    .code-line { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
-    .ln {
-      color: var(--ink-dim);
-      min-width: 24px;
-      user-select: none;
-      font-size: 11px;
-      padding-top: 2px;
-    }
-    .kw { color: var(--red-bright); }
-    .prop { color: var(--paper); font-weight: 500; }
-    .cm { color: var(--ink-dim); font-style: italic; }
-    .pill-array {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 4px 0 8px 40px;
-    }
-    .skill-pill {
+    .ed-row:hover { background: var(--surface-300); }
+    .ed-ln { color: var(--line-strong); font-size: 12px; user-select: none; padding-top: 2px; }
+    .ed-pills { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 0 6px 20px; }
+    .s-pill {
+      --brand: #ef4b4f;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      background: var(--ink-2);
-      border: 1px solid var(--ink-line-strong);
-      color: var(--paper);
-      font-size: 11.5px;
-      transition: border-color 0.15s ease;
-    }
-    .skill-pill:hover { border-color: var(--red-bright); }
-    .skill-pill::before { content: ""; width: 5px; height: 5px; background: var(--red-bright); display: inline-block; }
-
-    /* 05 & 06 / LEADERSHIP & CREDENTIALS (Paper) */
-    .lead-cards {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      margin-bottom: 56px;
-    }
-    .lead-card {
-      padding: 28px;
-      border: 1px solid var(--paper-line-strong);
-      background: var(--paper-2);
-    }
-    .lead-card .case-num { -webkit-text-stroke-color: var(--paper-dim); font-size: 38px; margin-bottom: 12px; }
-    .lead-card h3 {
-      font-family: var(--font-display);
-      font-size: 22px;
-      margin-bottom: 8px;
-      color: var(--ink);
-    }
-    .lead-card p { font-size: 13px; color: var(--paper-muted); }
-
-    .certs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-    .cert-card {
-      padding: 20px;
-      border: 1px solid var(--paper-line-strong);
-      background: var(--paper);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
-    }
-    .cert-card:hover { border-color: var(--ink); background: var(--paper-2); }
-    .cert-card h3 { font-family: var(--font-display); font-size: 18px; line-height: 1.25; color: var(--ink); }
-    .cert-meta { font-size: 11px; color: var(--paper-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 6px; }
-    .cert-link { font-size: 12px; color: var(--red); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
-    .cert-link:hover { text-decoration: underline; }
-
-    /* Contact & Footer (Ink) */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: end;
-      padding-bottom: 56px;
-      border-bottom: 1px solid var(--ink-line);
-    }
-    .contact-h2 {
-      font-family: var(--font-display);
-      font-size: clamp(44px, 7vw, 88px);
-      font-weight: 700;
-      line-height: 0.96;
-      letter-spacing: -0.03em;
-      margin-bottom: 18px;
-    }
-    .contact-block-label {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-      margin-bottom: 10px;
-    }
-    .email-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .email-val {
-      font-family: var(--font-display);
-      font-size: clamp(18px, 2vw, 24px);
-      color: var(--paper);
-    }
-    .elsewhere-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-    }
-    .ext-btn {
-      padding: 12px 14px;
-      border: 1px solid var(--ink-line-strong);
-      background: var(--ink-2);
+      gap: 7px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-100);
       font-size: 12px;
-      color: var(--paper);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      color: var(--text);
+      transition: border-color .2s ease, color .2s ease, transform .2s var(--ease-out-expo);
     }
-    .ext-btn:hover { border-color: var(--red-bright); transform: translateY(-2px); }
-    .ext-btn span { color: var(--red-bright); }
+    .s-pill svg { width: 14px; height: 14px; fill: var(--text-muted); transition: fill .2s ease; flex-shrink: 0; }
+    .s-pill:hover { border-color: var(--brand); transform: translateY(-1px); }
+    .s-pill:hover svg { fill: var(--brand); }
 
-    .footer-bar {
-      padding: 22px 0 36px;
+    /* 05 / LEADERSHIP rows */
+    .lead-row {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+    .lead-row:last-of-type { border-bottom: 1px solid var(--line); margin-bottom: 64px; }
+    .lead-num { grid-column: 1 / span 2; color: var(--signal); font-weight: 600; }
+    .lead-title { grid-column: 3 / span 5; transition: transform .35s var(--ease-out-expo); }
+    .lead-row:hover .lead-title { transform: translateX(12px); }
+    .lead-desc { grid-column: 8 / span 5; }
+
+    /* 07 / CONTACT & FOOTER */
+    .talk-word {
+      font-family: var(--font-display);
+      font-size: clamp(54px, 14.5vw, 224px);
+      line-height: .86;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: 36px;
+      overflow: hidden;
+    }
+    .talk-char {
+      display: inline-block;
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(20%);
+      transition: clip-path .7s var(--ease-out-expo), transform .7s var(--ease-out-expo);
+      transition-delay: calc(var(--i) * 35ms);
+    }
+    .talk-word.is-in .talk-char { clip-path: inset(0 0 0% 0); transform: translateY(0); }
+
+    .contact-split {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px;
+      padding: 40px 0 56px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .contact-left { grid-column: 1 / span 6; }
+    .contact-right { grid-column: 7 / span 6; }
+    .else-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+    .else-btn {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: var(--surface-200);
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      font-size: 12.5px;
+      transition: border-color .2s ease, background-color .2s ease;
+    }
+    .else-btn:hover { border-color: var(--signal); background: var(--surface-300); }
+    .else-btn span { color: var(--signal); }
+
+    .footer-grid {
+      padding: 32px 0;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .colophon {
+      padding: 18px 0 36px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
       font-size: 11px;
-      letter-spacing: 0.06em;
-      color: var(--ink-dim);
+      letter-spacing: .06em;
+      color: var(--text-muted);
       text-transform: uppercase;
     }
-    .footer-bar strong { color: var(--ink-muted); font-weight: 500; }
 
-    /* Reveal */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--ease-expo), transform 0.6s var(--ease-expo); }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 960px) {
-      .about-grid, .case-row, .stack-grid, .contact-grid, .lead-cards { grid-template-columns: 1fr; }
-      .case-row.reverse .case-visual { order: 0; }
-      .stats-strip { grid-template-columns: repeat(2, 1fr); }
-      .tl-item { grid-template-columns: 1fr; gap: 6px; border-left: 1px solid var(--paper-line-strong); padding-left: 18px; }
-      .tl-rail { display: none; }
+    /* Mobile & Tablet Responsive */
+    @media (max-width: 1023px) {
+      .hero-reel-wrap, .hero-sub-col, .hero-cta-col,
+      .about-bio, .redesigns-head-left, .redesigns-head-right,
+      .showcase-media, .showcase-aside, .stack-sticky, .stack-editor-col,
+      .contact-left, .contact-right { grid-column: 1 / -1; position: static; }
+      .hero-cta-col { justify-content: flex-start; }
+      .facts-grid { grid-template-columns: repeat(2, 1fr); }
+      .cp-layers { perspective-origin: 50% 34%; }
+      .cp-frame { left: 50%; top: 44%; width: min(88vw, 540px); }
+      .rail-track { left: 5px; }
+      .rail-node { left: 0; }
+      .rail-row { grid-template-columns: 1fr; padding-left: 26px; }
+      .rail-content { grid-column: 1; padding-left: 0; margin-top: 8px; }
+      .lead-num, .lead-title, .lead-desc { grid-column: 1 / -1; }
+      .footer-grid > div { grid-column: 1 / -1 !important; }
+      .showcase-phone { width: 115px; right: 12px; bottom: -16px; }
     }
-    @media (max-width: 560px) {
-      .nav-links { gap: 12px; font-size: 12px; }
-      .nav-links a span { display: none; }
-      .stats-strip { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      .nav-links { gap: 12px; }
+      .nav-links .num { display: none; }
+      .facts-grid { grid-template-columns: 1fr; }
+      .fact-cell { border-right: none; border-bottom: 1px solid var(--line); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .name-char { animation: none !important; transform: none !important; }
+      .talk-char { clip-path: none !important; transform: none !important; }
+      .fill-word__fill { clip-path: none !important; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Custom Inverted Cursor -->
+  <div class="il-cursor" id="ilCursor" aria-hidden="true">
+    <div class="il-cursor__pill" id="ilCursorPill"></div>
+  </div>
+
   <!-- NAVBAR -->
-  <nav class="nav" id="navbar">
-    <div class="wrap nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark">MF</span>
-        <span>mrfall</span>
+  <header class="site-header theme-ink" id="siteHeader">
+    <div class="container-x nav-row">
+      <a href="#top" class="nav-brand" data-cursor="Top">
+        <svg viewBox="0 0 84 40" width="42" height="20" aria-hidden="true">
+          <path d="M4 34V6h8l10 14L32 6h8v28h-7V18L22 32 11 18v16H4zm44 0V6h24v7H55v5h14v6H55v10h-7z" fill="#f4f0e8"/>
+          <rect x="74" y="2" width="8" height="8" fill="#ef4b4f"/>
+        </svg>
+        <span>el mehdi hamte</span>
       </a>
-      <div class="nav-links" id="navLinks">
-        <a href="#work"><span>01</span>Work</a>
-        <a href="#about"><span>02</span>About</a>
-        <a href="#stack"><span>03</span>Stack</a>
-        <a href="#contact"><span>04</span>Contact</a>
-      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work" class="roll-link" data-nav="work"><span class="num">01</span><span class="roll-word">Work</span></a>
+        <a href="#about" class="roll-link" data-nav="about"><span class="num">02</span><span class="roll-word">About</span></a>
+        <a href="#stack" class="roll-link" data-nav="stack"><span class="num">03</span><span class="roll-word">Stack</span></a>
+        <a href="#contact" class="roll-link" data-nav="contact"><span class="num">04</span><span class="roll-word">Contact</span></a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
   <!-- HERO (INK) -->
-  <section class="ink-section hero" id="top">
-    <div class="meta-bar">
-      <div class="wrap meta-bar-inner">
-        <div><span class="status-dot"></span><span id="scrambleRole">ESPORTS OPS LEAD · UNITY/GODOT GAME &amp; FULL-STACK ENGINEER</span></div>
-        <div>// BASED IN MOROCCO · UTC+1 · RELOCATION &amp; REMOTE</div>
+  <section class="hero theme-ink" id="top">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+
+    <div class="hero-meta-bar">
+      <div class="container-x hero-meta-inner t-label">
+        <div id="heroScramble">ESPORTS OPS LEAD · UNITY/GODOT GAME &amp; FULL-STACK ENGINEER</div>
+        <div>// BASED IN MOROCCO · UTC+1</div>
       </div>
     </div>
 
-    <div class="wrap hero-main">
-      <div class="hero-top-grid">
-        <div class="hero-quick-meta">
-          <strong>Availability:</strong> Open to relocation (GCC / Europe / Asia) &amp; remote.<br />
-          <strong>Languages:</strong> Arabic Native · English C1 (EF SET 85/100) · French B2.
-        </div>
-
-        <div class="switcher-box bracketed" id="heroSwitcher">
-          <span class="bracket-bl"></span><span class="bracket-br"></span>
-          <div class="switcher-screen" id="switcherScreen">
-            <div>
-              <div class="switcher-kicker" id="swKicker">ESPORTS OPS · 2025 – 2026</div>
-              <div class="switcher-title" id="swTitle">Al Barid Bank EZY Cups &amp; Morocco Gaming Expo</div>
+    <div class="container-x hero-body">
+      <div class="hero-reel-row">
+        <div class="hero-reel-wrap">
+          <div class="il-frame" data-cursor="Cycle">
+            <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+            <div class="reel-stage" id="heroReel">
+              <div class="reel-item is-active" data-title="AL BARID BANK · EZY CUPS" data-sub="ESPORTS PRODUCTION · 50K MAD">
+                <div class="reel-top"><span>NATIONAL CIRCUIT // 2025–2026</span><span>[01]</span></div>
+                <div class="reel-title">Al Barid Bank EZY Cups &amp; Morocco Gaming Expo</div>
+                <div class="reel-bottom"><span>QUALIFIERS + LAN STAGE</span><span>30K – 50K MAD</span></div>
+              </div>
+              <div class="reel-item" data-title="RASS DERB CUP BOT" data-sub="DISCORD AUTOMATION · GITHUB">
+                <div class="reel-top"><span>PUBG MOBILE FLASH // 30K DH</span><span>[02]</span></div>
+                <div class="reel-title">Rass Derb Cup Tournament Bot Architecture</div>
+                <div class="reel-bottom"><span>DISCORD.JS + TYPESCRIPT</span><span>10,000+ USERS</span></div>
+              </div>
+              <div class="reel-item" data-title="KOD THE BEST" data-sub="556,887 MEMBERS · 300+ BOTS">
+                <div class="reel-top"><span>HIGH-SCALE INFRASTRUCTURE</span><span>[03]</span></div>
+                <div class="reel-title">50+ Core Systems &amp; 300+ Commercial Bots</div>
+                <div class="reel-bottom"><span>159,450 CONCURRENT PEAK</span><span>NODE / PYTHON</span></div>
+              </div>
+              <div class="reel-item" data-title="ASHIRA STUDIO BUILDS" data-sub="UNITY C# · GODOT · ITCH.IO">
+                <div class="reel-top"><span>GAME DEVELOPMENT // 2024–2026</span><span>[04]</span></div>
+                <div class="reel-title">Rembo V, New Vision, VEGAS &amp; Jam Prototypes</div>
+                <div class="reel-bottom"><span>GGJ &amp; MOROCCAN JAMS</span><span>PLAYABLE BUILDS</span></div>
+              </div>
+              <div class="reel-item" data-title="FIFAE / EBOTOLA &amp; BOM" data-sub="BROADCAST · REFEREE · ADMIN">
+                <div class="reel-top"><span>FEDERATION &amp; STAGE OPS</span><span>[05]</span></div>
+                <div class="reel-title">FIFAe Observer, BOM Referee &amp; GEEK Head Admin</div>
+                <div class="reel-bottom"><span>9+ YEARS EXPERIENCE</span><span>MOROCCO → GLOBAL</span></div>
+              </div>
             </div>
-            <div class="switcher-metrics">
-              <span id="swMetricL">50,000 MAD PRIZE POOL</span>
-              <span id="swMetricR">LAN + QUALIFIERS</span>
-            </div>
-          </div>
-          <div class="switcher-footer">
-            <span id="swCat">ESPORTS PRODUCTION</span>
-            <div class="switcher-controls">
-              <button class="switcher-btn" id="swPrev" aria-label="Previous project">←</button>
-              <span id="swCounter">01 / 05</span>
-              <button class="switcher-btn" id="swNext" aria-label="Next project">→</button>
+            <div class="reel-caption">
+              <span id="reelLabel">AL BARID BANK · EZY CUPS · LAN &amp; ONLINE</span>
+              <div class="reel-nav">
+                <button class="reel-btn" id="reelPrev" aria-label="Previous highlight">←</button>
+                <span class="tabular" id="reelCount">01 / 05</span>
+                <button class="reel-btn" id="reelNext" aria-label="Next highlight">→</button>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="hero-bottom">
-        <div class="hero-title-group">
-          <div class="code-tag">h1 · el mehdi hamte</div>
-          <br />
-          <div class="hero-h1-wrap bracketed">
-            <span class="bracket-bl"></span><span class="bracket-br"></span>
-            <h1>el mehdi hamte</h1>
-          </div>
-          <p class="hero-sub">
-            Esports ops &amp; game engineer building scalable <span class="accent">systems</span>
+      <div class="hero-name-col" id="heroNameWrap">
+        <div class="code-badge">h1 · el mehdi hamte (mrfall)</div>
+        <div class="il-frame" style="width: fit-content; max-width: 100%; margin-bottom: 18px;">
+          <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+          <h1 class="t-display-xl" id="heroH1" style="text-transform:lowercase; padding: 6px 10px;"></h1>
+        </div>
+      </div>
+
+      <div class="hero-bottom-grid">
+        <div class="hero-sub-col">
+          <p class="t-h2">
+            Esports ops &amp; game engineer building scalable <span class="t-key">systems</span>
           </p>
         </div>
-
-        <div class="hero-ctas">
-          <a href="#work" class="btn">See my work <span class="sq"></span></a>
-          <a href="#contact" class="btn red">Let's talk <span class="sq" style="background:#f4f0e8;"></span></a>
+        <div class="hero-cta-col">
+          <a href="#work" class="il-btn" data-cursor="Work">See my work</a>
+          <a href="#contact" class="il-btn il-btn--red" data-cursor="Email">Let's talk</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 01 / ABOUT (PAPER) -->
-  <section class="paper-section sec-pad" id="about">
-    <div class="wrap">
-      <div class="sec-kicker-row">
-        <span><span class="sec-num">01 /</span> ABOUT</span>
+  <section class="theme-paper py-section" id="about">
+    <div class="container-x">
+      <div class="sec-head t-label">
+        <span><strong style="color:var(--signal)">01 /</strong> ABOUT</span>
         <span>// WHOAMI</span>
       </div>
 
-      <div class="about-grid reveal">
-        <h2 class="display-h2">
-          Esports operator,<br />
-          game &amp; systems<br />
-          engineer<span class="dot">.</span>
-        </h2>
-        <div class="about-copy">
+      <div class="fill-statement t-h1" id="fillStatement">
+        <!-- Populated as animated outline->fill words via JS -->
+      </div>
+
+      <div class="about-bio-grid">
+        <div class="about-bio t-body-lg">
           <p>
-            I'm <strong>El Mehdi Hamte (MrFall)</strong> — an Esports Operations Lead, Tournament Administrator, Unity/Godot Game Developer, and Full-Stack Software Engineer with <strong>9+ years of hands-on delivery</strong> across national LAN events, custom automation platforms, and shipped game prototypes.
+            I'm <strong>El Mehdi Hamte (MrFall)</strong> — an Esports Operations Lead, Tournament Administrator, Unity &amp; Godot Game Developer, and Full-Stack Engineer from Morocco with <strong>9+ years of production experience</strong> across live LAN tournaments, high-concurrency Discord infrastructure, and playable game prototypes.
           </p>
           <p>
-            From producing flagship national circuits like <strong>Al Barid Bank EZY Cups</strong> and <strong>Morocco Gaming Expo (2025 &amp; 2026)</strong>, officiating <strong>FIFAe / eBOTOLA</strong> &amp; <strong>BOM</strong>, to engineering <strong>300+ custom Discord bots</strong> and scaling <strong>556,887 community members</strong> (159,450 concurrent), I bridge live operations and low-level technical execution.
+            From executing flagship national circuits like <strong>Al Barid Bank EZY Cups (30,000–50,000 MAD)</strong> and <strong>Morocco Gaming Expo (2025 &amp; 2026)</strong> to engineering <strong>300+ custom Discord bots</strong> and scaling <strong>556,887 community members</strong>, I combine real-world event precision with hands-on C#, GDScript, TypeScript, Python, C, and Go engineering.
           </p>
         </div>
       </div>
 
-      <div class="stats-strip reveal">
-        <div class="stat-cell">
-          <div class="stat-num">556K<span>+</span></div>
-          <div class="stat-lbl">Community members scaled (159,450 concurrent)</div>
+      <dl class="facts-grid" data-facts>
+        <div class="fact-cell">
+          <dt class="fact-val tabular" data-count="556887" data-suffix="+">556K<span>+</span></dt>
+          <dd class="fact-lbl">Community members scaled (159,450 concurrent)</dd>
         </div>
-        <div class="stat-cell">
-          <div class="stat-num">300<span>+</span></div>
-          <div class="stat-lbl">Commercial Discord &amp; tournament bots built</div>
+        <div class="fact-cell">
+          <dt class="fact-val tabular" data-count="300" data-suffix="+">300<span>+</span></dt>
+          <dd class="fact-lbl">Commercial Discord &amp; tournament bots delivered</dd>
         </div>
-        <div class="stat-cell">
-          <div class="stat-num">9<span>+</span> yrs</div>
-          <div class="stat-lbl">Esports ops, refereeing &amp; game software</div>
+        <div class="fact-cell">
+          <dt class="fact-val tabular" data-count="9" data-suffix="+">9<span>+</span></dt>
+          <dd class="fact-lbl">Years scaling esports ops &amp; game software</dd>
         </div>
-        <div class="stat-cell">
-          <div class="stat-num">50K<span> DH</span></div>
-          <div class="stat-lbl">Flagship national cup prize pools delivered</div>
+        <div class="fact-cell">
+          <dt class="fact-val tabular" data-count="50" data-suffix="K">50<span>K</span></dt>
+          <dd class="fact-lbl">MAD flagship national cup prize pools</dd>
         </div>
-      </div>
+      </dl>
     </div>
   </section>
 
-  <!-- 02 / WORK (INK) -->
-  <section class="ink-section sec-pad" id="work">
-    <div class="wrap">
-      <div class="sec-kicker-row">
-        <span><span class="sec-num">02 /</span> SELECTED WORK</span>
-        <span>// OPERATIONS · GAMES · INFRASTRUCTURE</span>
-      </div>
-
-      <h2 class="display-h2">Systems, tournaments<br />&amp; playable builds<span class="dot">.</span></h2>
-
-      <div class="work-controls">
-        <div class="filter-row" role="tablist">
-          <button class="filter-btn active" data-filter="all">All (06)</button>
-          <button class="filter-btn" data-filter="esports">Esports Ops</button>
-          <button class="filter-btn" data-filter="engineering">Software &amp; Bots</button>
-          <button class="filter-btn" data-filter="gamedev">Game Dev</button>
+  <!-- 02 / WORK (INK): PINNED CAMERA.Z Z-TUNNEL + FEATURED SHOWCASES -->
+  <section class="theme-ink" id="work">
+    <!-- Pinned 3D Z-Axis Camera Tunnel -->
+    <div class="cp-wrap" id="cpWrap">
+      <div class="cp-stage" id="cpStage">
+        <div class="cp-grid-cols" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <div class="hud-counter">VIEWING <strong id="visibleCount">06</strong> / 06 PROJECTS · MOROCCO → GLOBAL</div>
+
+        <div class="cp-ghost-title" id="cpGhostTitle">EZY CUPS</div>
+
+        <div class="container-x cp-top-hud">
+          <div class="cp-big-index tabular">
+            <span id="cpHudIndex">01</span>
+            <small><span style="color:var(--signal)">02 /</span> SELECTED WORK (SCROLL TO FLY THROUGH)</small>
+          </div>
+          <div class="cp-cam-readout tabular">
+            <span>CAMERA.Z</span>
+            <strong id="cpCamZ">0px</strong>
+          </div>
+        </div>
+
+        <!-- 6 Layered 3D Cards spaced 1100px along Z -->
+        <div class="cp-layers" id="cpLayers">
+          <!-- 01 -->
+          <div class="cp-layer" style="z-index:106">
+            <div class="cp-frame il-frame" data-idx="0" data-cursor="View">
+              <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+              <div class="cp-card-chrome">
+                <div class="cp-browser-bar">
+                  <span class="cp-dots"><i></i><i></i><i></i></span>
+                  <span>ezy-cups · morocco-gaming-expo</span>
+                  <span class="tabular">01</span>
+                </div>
+                <div class="cp-screen">
+                  <div class="cp-screen-top">
+                    <span class="cp-badge">Esports Ops · National LAN</span>
+                    <span class="t-label" style="color:var(--text-muted)">2025 – 2026</span>
+                  </div>
+                  <h3>Al Barid Bank EZY Cups &amp; Morocco Gaming Expo</h3>
+                  <div class="cp-tele-grid">
+                    <div class="cp-tele"><span>EZY National Cup</span><strong>50,000 MAD</strong></div>
+                    <div class="cp-tele"><span>EZY eFootball Cup</span><strong>30,000 MAD</strong></div>
+                    <div class="cp-tele"><span>MGE Scope</span><strong>2025 &amp; 2026 Editions</strong></div>
+                    <div class="cp-tele"><span>Role</span><strong>Organizer &amp; Coordinator</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 -->
+          <div class="cp-layer" style="z-index:105">
+            <div class="cp-frame il-frame" data-idx="1" data-cursor="GitHub">
+              <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+              <div class="cp-card-chrome">
+                <div class="cp-browser-bar">
+                  <span class="cp-dots"><i></i><i></i><i></i></span>
+                  <span>github.com/mr-fall/Rass-Derb-Cup-Discord-Bot</span>
+                  <span class="tabular">02</span>
+                </div>
+                <div class="cp-screen">
+                  <div class="cp-screen-top">
+                    <span class="cp-badge">Automation · Open Source</span>
+                    <span class="t-label" style="color:var(--text-muted)">DEC 2026</span>
+                  </div>
+                  <h3>Rass Derb Cup Bot &amp; PUBG Mobile Circuit</h3>
+                  <div class="cp-tele-grid">
+                    <div class="cp-tele"><span>Prize Pool</span><strong>30,000 DH Flash Cup</strong></div>
+                    <div class="cp-tele"><span>Intents</span><strong>Verified (10K+ Users)</strong></div>
+                    <div class="cp-tele"><span>Stack</span><strong>TypeScript · discord.js</strong></div>
+                    <div class="cp-tele"><span>Features</span><strong>Lobbies · Rosters · Tickets</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 -->
+          <div class="cp-layer" style="z-index:104">
+            <div class="cp-frame il-frame" data-idx="2" data-cursor="Open">
+              <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+              <div class="cp-card-chrome">
+                <div class="cp-browser-bar">
+                  <span class="cp-dots"><i></i><i></i><i></i></span>
+                  <span>fifae-ebotola · bom · geek-maroc</span>
+                  <span class="tabular">03</span>
+                </div>
+                <div class="cp-screen">
+                  <div class="cp-screen-top">
+                    <span class="cp-badge">Broadcast · Referee · Admin</span>
+                    <span class="t-label" style="color:var(--text-muted)">2025 – NOW</span>
+                  </div>
+                  <h3>FIFAe / eBOTOLA, BOM &amp; GEEK Maroc Ops</h3>
+                  <div class="cp-tele-grid">
+                    <div class="cp-tele"><span>FIFAe / eBOTOLA</span><strong>Observer &amp; Production</strong></div>
+                    <div class="cp-tele"><span>BOM 2025–2026</span><strong>Official Referee</strong></div>
+                    <div class="cp-tele"><span>GEEK Maroc &amp; Orange</span><strong>Head Admin</strong></div>
+                    <div class="cp-tele"><span>BACK2REVENGE</span><strong>Founder (2019–Now)</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 -->
+          <div class="cp-layer" style="z-index:103">
+            <div class="cp-frame il-frame" data-idx="3" data-cursor="Scale">
+              <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+              <div class="cp-card-chrome">
+                <div class="cp-browser-bar">
+                  <span class="cp-dots"><i></i><i></i><i></i></span>
+                  <span>kod-the-best · 300-plus-bots</span>
+                  <span class="tabular">04</span>
+                </div>
+                <div class="cp-screen">
+                  <div class="cp-screen-top">
+                    <span class="cp-badge">Architecture · Scale</span>
+                    <span class="t-label" style="color:var(--text-muted)">2017 – NOW</span>
+                  </div>
+                  <h3>KOD THE BEST &amp; 300+ Commercial Discord Systems</h3>
+                  <div class="cp-tele-grid">
+                    <div class="cp-tele"><span>Community Peak</span><strong>556,887 Members</strong></div>
+                    <div class="cp-tele"><span>Concurrent Peak</span><strong>159,450 Users</strong></div>
+                    <div class="cp-tele"><span>Flagship Systems</span><strong>50+ Core Bots</strong></div>
+                    <div class="cp-tele"><span>Commercial Delivery</span><strong>300+ Custom Bots</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05 -->
+          <div class="cp-layer" style="z-index:102">
+            <div class="cp-frame il-frame" data-idx="4" data-cursor="Play">
+              <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+              <div class="cp-card-chrome">
+                <div class="cp-browser-bar">
+                  <span class="cp-dots"><i></i><i></i><i></i></span>
+                  <span>mrfall1.itch.io · ashira-studio</span>
+                  <span class="tabular">05</span>
+                </div>
+                <div class="cp-screen">
+                  <div class="cp-screen-top">
+                    <span class="cp-badge">Game Dev · Unity &amp; Godot</span>
+                    <span class="t-label" style="color:var(--text-muted)">2024 – 2026</span>
+                  </div>
+                  <h3>Ashira Studio &amp; Shipped Game Jam Prototypes</h3>
+                  <div class="cp-tele-grid">
+                    <div class="cp-tele"><span>Rembo V (GGJ 26)</span><strong>2D Platformer</strong></div>
+                    <div class="cp-tele"><span>New Vision (MGJ 25)</span><strong>Playable Build</strong></div>
+                    <div class="cp-tele"><span>VEGAS &amp; What's Popping?</span><strong>2025–2026 Sprints</strong></div>
+                    <div class="cp-tele"><span>Engines</span><strong>Unity C# · Godot · UE</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 06 -->
+          <div class="cp-layer" style="z-index:101">
+            <div class="cp-frame il-frame" data-idx="5" data-cursor="GitHub">
+              <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+              <div class="cp-card-chrome">
+                <div class="cp-browser-bar">
+                  <span class="cp-dots"><i></i><i></i><i></i></span>
+                  <span>github.com/mr-fall · 1337 · zone01 · ai</span>
+                  <span class="tabular">06</span>
+                </div>
+                <div class="cp-screen">
+                  <div class="cp-screen-top">
+                    <span class="cp-badge">Systems · C / Go / AI</span>
+                    <span class="t-label" style="color:var(--text-muted)">461+ COMMITS</span>
+                  </div>
+                  <h3>Huffman Compression, 1337 Piscine &amp; Gemini AI</h3>
+                  <div class="cp-tele-grid">
+                    <div class="cp-tele"><span>tooba-bot.v0.1</span><strong>Google Gemini AI</strong></div>
+                    <div class="cp-tele"><span>UIR Huffman Project</span><strong>Compression Engine</strong></div>
+                    <div class="cp-tele"><span>1337 &amp; Zone01</span><strong>C Systems &amp; Go</strong></div>
+                    <div class="cp-tele"><span>Web Stack</span><strong>TypeScript · FastAPI</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-left Active Card Copy + Progress Track -->
+        <div class="container-x cp-bottom-hud">
+          <div class="cp-details-wrap" id="cpDetailsWrap">
+            <div class="cp-details" data-active="true">
+              <h4>Al Barid Bank EZY Cups &amp; MGE</h4>
+              <p>National LAN &amp; online tournament execution (30k–50k MAD), brackets, rulebooks, and live stage coordination.</p>
+              <a href="https://www.start.gg/user/ae15e5a9" target="_blank" rel="noopener" class="il-btn" data-cursor="Open">Start.gg Profile</a>
+            </div>
+            <div class="cp-details" data-active="false">
+              <h4>Rass Derb Cup Discord Bot</h4>
+              <p>Automated registration, lobby scheduling, and verified Privileged Intents bot powering a 30,000 DH PUBG Mobile cup.</p>
+              <a href="https://github.com/mr-fall/Rass-Derb-Cup-Discord-Bot" target="_blank" rel="noopener" class="il-btn" data-cursor="GitHub">View Repository</a>
+            </div>
+            <div class="cp-details" data-active="false">
+              <h4>FIFAe / eBOTOLA &amp; GEEK Maroc</h4>
+              <p>Broadcast observer workflows, BOM refereeing (2025–2026), and Head Admin competitive integrity management.</p>
+              <a href="https://www.linkedin.com/in/mehdi-hamet" target="_blank" rel="noopener" class="il-btn" data-cursor="LinkedIn">LinkedIn Experience</a>
+            </div>
+            <div class="cp-details" data-active="false">
+              <h4>KOD THE BEST &amp; 300+ Bots</h4>
+              <p>50+ core automation platforms scaling to 556,887 members &amp; 159,450 concurrent users plus 300+ client bots.</p>
+              <a href="https://stackoverflow.com/users/27289813/el-mehdi-hamte" target="_blank" rel="noopener" class="il-btn" data-cursor="Stack">Developer Profile</a>
+            </div>
+            <div class="cp-details" data-active="false">
+              <h4>Ashira Studio &amp; Game Jams</h4>
+              <p>Playable Unity C#, Godot, and Unreal builds including Rembo V, VEGAS, What's Popping?, New Vision &amp; Bubble Rush.</p>
+              <a href="https://mrfall1.itch.io/" target="_blank" rel="noopener" class="il-btn" data-cursor="Play">Play on itch.io</a>
+            </div>
+            <div class="cp-details" data-active="false">
+              <h4>Systems, Huffman &amp; Gemini AI</h4>
+              <p>Low-level C (1337 Piscine), Go (Zone01), lossless compression algorithms, and Python Gemini AI integrations.</p>
+              <a href="https://github.com/mr-fall" target="_blank" rel="noopener" class="il-btn" data-cursor="GitHub">Explore GitHub</a>
+            </div>
+          </div>
+
+          <div class="cp-hud-track"><div class="cp-hud-bar" id="cpHudBar"></div></div>
+          <div class="cp-ticks" id="cpTicks">
+            <button class="cp-tick tabular" data-target="0" aria-current="true">01</button>
+            <button class="cp-tick tabular" data-target="1">02</button>
+            <button class="cp-tick tabular" data-target="2">03</button>
+            <button class="cp-tick tabular" data-target="3">04</button>
+            <button class="cp-tick tabular" data-target="4">05</button>
+            <button class="cp-tick tabular" data-target="5">06</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lower #work: Deep-Dive Showcases (matching Independent Redesigns architecture) -->
+    <div class="container-x redesigns-wrap">
+      <div class="redesigns-head">
+        <div class="redesigns-head-left">
+          <div class="t-label" style="color:var(--text-muted); margin-bottom:12px;">// DEEP DIVES &amp; BUILDS</div>
+          <h2 class="t-display">Flagship <span class="t-key">case builds</span></h2>
+        </div>
+        <div class="redesigns-head-right">
+          <div class="disclaimer-box">
+            PRODUCTION SYSTEMS &amp; SHIPPED PROTOTYPES ENGINEERED END-TO-END FOR TOURNAMENTS AND STUDIOS.
+          </div>
+        </div>
       </div>
 
-      <div class="cases" id="projectGrid">
-
-        <!-- 01 -->
-        <article class="case-row reveal" data-cat="esports">
-          <div class="case-info">
-            <div>
-              <div class="case-num">01</div>
-              <div class="case-cat">ESPORTS OPERATIONS · NATIONAL CIRCUITS</div>
-              <h3 class="case-title">Al Barid Bank EZY Cups &amp; Morocco Gaming Expo</h3>
-              <p class="case-desc">
-                Delivered online qualifiers and national LAN tournament execution for EZY eFootball Cup (30,000 MAD) and EZY National Cup 2026 (50,000 MAD), alongside operations, rulebook administration, and logistics at Morocco Gaming Expo 2025 &amp; 2026.
-              </p>
-              <div class="case-tags">
-                <span class="tag">TOURNAMENT OPS</span>
-                <span class="tag">LAN &amp; ONLINE</span>
-                <span class="tag">RULEBOOKS</span>
-                <span class="tag">REFEREEING</span>
+      <div class="showcase-list">
+        <!-- Showcase 01 with overlapping Mobile Frame -->
+        <article class="showcase-row">
+          <div class="showcase-media il-frame" data-cursor="GitHub">
+            <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+            <div class="showcase-desktop">
+              <div class="cp-browser-bar" style="margin:-24px -24px 0;">
+                <span class="cp-dots"><i></i><i></i><i></i></span>
+                <span>github.com/mr-fall/Rass-Derb-Cup-Discord-Bot</span>
+                <span>NODE.JS / TS</span>
+              </div>
+              <div style="margin:auto 0;">
+                <div class="t-label" style="color:var(--signal); margin-bottom:8px;">TOURNAMENT INFRASTRUCTURE · 30,000 DH</div>
+                <div class="t-h1" style="margin-bottom:12px;">Automated Qualifier &amp; Lobby Orchestration</div>
+                <p class="t-small" style="color:var(--text-muted); max-width:520px;">
+                  Real-time Discord slash commands, team verification rosters, automated room-credential dispatch, and support ticketing engineered for high-traffic PUBG Mobile brackets.
+                </p>
+              </div>
+              <div class="cp-tele-grid" style="max-width:540px;">
+                <div class="cp-tele"><span>Verification</span><strong>Privileged Intents Approved</strong></div>
+                <div class="cp-tele"><span>Runtime</span><strong>Discord.js v14 · TypeScript</strong></div>
               </div>
             </div>
-            <div class="case-actions">
-              <a href="https://www.start.gg/user/ae15e5a9" target="_blank" rel="noopener" class="btn red">Start.gg Profile ↗</a>
-              <a href="https://hitmarker.net/el-mehdi-hamte" target="_blank" rel="noopener" class="btn">Hitmarker CV ↗</a>
+            <div class="showcase-phone" data-phone>
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div>
+                  <div style="color:var(--signal); font-weight:600;">RASS DERB CUP</div>
+                  <div style="color:var(--text-muted); margin-top:4px;">LIVE QUALIFIERS</div>
+                </div>
+                <div style="border-top:1px dashed var(--line); padding-top:8px;">
+                  <div>✓ TEAM CHECK-IN</div>
+                  <div>✓ LOBBY DISPATCH</div>
+                  <div>✓ ADMIN TICKET</div>
+                </div>
+                <div style="color:var(--text-muted);">BOT ONLINE // UTC+1</div>
+              </div>
             </div>
           </div>
-          <div class="case-visual bracketed">
-            <span class="bracket-bl"></span><span class="bracket-br"></span>
-            <div class="win-bar"><span>OPS TELEMETRY // EZY &amp; MGE</span><span class="win-dots"><i></i><i></i><i></i></span></div>
-            <div class="telemetry-body">
-              <div class="tele-row"><span>EZY National Cup 2026</span><strong class="red">50,000 MAD</strong></div>
-              <div class="tele-row"><span>EZY eFootball Cup</span><strong>30,000 MAD</strong></div>
-              <div class="tele-row"><span>Morocco Gaming Expo</span><strong>2025 &amp; 2026</strong></div>
-              <div class="tele-row"><span>Scope</span><strong>Brackets · Fair-Play · On-Site LAN</strong></div>
+          <div class="showcase-aside">
+            <div class="outline-idx">01</div>
+            <div class="t-label" style="color:var(--signal); margin-bottom:8px;">BOT ENGINEERING · ESPORTS OPS</div>
+            <h3 class="t-h2" style="margin-bottom:14px;">Rass Derb Cup Engine</h3>
+            <p class="t-small" style="color:var(--text-muted); margin-bottom:18px;">
+              Built to remove manual spreadsheet friction across multi-group online qualifiers and Rabat offline finals. Handles concurrent player queues, conflict tickets, and verified Discord intents cleanly.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:22px;">
+              <span class="il-tag">TypeScript</span>
+              <span class="il-tag">discord.js</span>
+              <span class="il-tag">NYXOR Host</span>
+            </div>
+            <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+              <a href="https://github.com/mr-fall/Rass-Derb-Cup-Discord-Bot" target="_blank" rel="noopener" class="il-btn il-btn--red" data-cursor="GitHub">View source</a>
+              <a href="https://hitmarker.net/el-mehdi-hamte" target="_blank" rel="noopener" class="u-line t-small">Esports profile ↗</a>
             </div>
           </div>
         </article>
 
-        <!-- 02 -->
-        <article class="case-row reverse reveal" data-cat="engineering">
-          <div class="case-info">
-            <div>
-              <div class="case-num">02</div>
-              <div class="case-cat">AUTOMATION · OPEN SOURCE BOT</div>
-              <h3 class="case-title">Rass Derb Cup Discord Bot &amp; PUBG Mobile Ops</h3>
-              <p class="case-desc">
-                Architected and verified custom Discord tournament infrastructure for Rass Derb Cup (30,000 DH PUBG Mobile Flash circuit), automating team registration, lobby scheduling, ticket support, and multi-stage qualifier coordination across 10,000+ users.
-              </p>
-              <div class="case-tags">
-                <span class="tag">TYPESCRIPT</span>
-                <span class="tag">DISCORD.JS</span>
-                <span class="tag">NODE.JS</span>
-                <span class="tag">TOURNAMENT ADMIN</span>
+        <!-- Showcase 02 with overlapping Mobile Frame -->
+        <article class="showcase-row">
+          <div class="showcase-media il-frame" data-cursor="Play">
+            <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+            <div class="showcase-desktop">
+              <div class="cp-browser-bar" style="margin:-24px -24px 0;">
+                <span class="cp-dots"><i></i><i></i><i></i></span>
+                <span>mrfall1.itch.io · ashira-studio</span>
+                <span>UNITY / GODOT</span>
+              </div>
+              <div style="margin:auto 0;">
+                <div class="t-label" style="color:var(--signal); margin-bottom:8px;">RAPID GAME DEVELOPMENT · 2024 – 2026</div>
+                <div class="t-h1" style="margin-bottom:12px;">Rembo V, New Vision &amp; Jam Sprints</div>
+                <p class="t-small" style="color:var(--text-muted); max-width:520px;">
+                  Fast-paced 2D platformer combat inspired by Hollow Knight (Rembo V), Moroccan Game Jam action titles (New Vision, Rampopage), and Geeks Institute sprint VEGAS.
+                </p>
+              </div>
+              <div class="cp-tele-grid" style="max-width:540px;">
+                <div class="cp-tele"><span>Core Engines</span><strong>Unity C# · Godot GDScript</strong></div>
+                <div class="cp-tele"><span>Events</span><strong>GGJ 24–26 · Moroccan Game Jam</strong></div>
               </div>
             </div>
-            <div class="case-actions">
-              <a href="https://github.com/mr-fall/Rass-Derb-Cup-Discord-Bot" target="_blank" rel="noopener" class="btn red">Inspect Repository ↗</a>
+            <div class="showcase-phone" data-phone>
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div>
+                  <div style="color:var(--signal); font-weight:600;">ASHIRA STUDIO</div>
+                  <div style="color:var(--text-muted); margin-top:4px;">SHIPPED BUILDS</div>
+                </div>
+                <div style="border-top:1px dashed var(--line); padding-top:8px;">
+                  <div>• REMBO V (26)</div>
+                  <div>• VEGAS (26)</div>
+                  <div>• NEW VISION (25)</div>
+                  <div>• BUBBLE RUSH (24)</div>
+                </div>
+                <div style="color:var(--text-muted);">UNITY · GODOT · AR</div>
+              </div>
             </div>
           </div>
-          <div class="case-visual bracketed">
-            <span class="bracket-bl"></span><span class="bracket-br"></span>
-            <div class="win-bar"><span>GITHUB // RASS-DERB-CUP-DISCORD-BOT</span><span class="win-dots"><i></i><i></i><i></i></span></div>
-            <div class="telemetry-body">
-              <div class="tele-row"><span>Prize Pool Operated</span><strong class="red">30,000 DH (PUBG MOBILE)</strong></div>
-              <div class="tele-row"><span>Intent Status</span><strong>Privileged Intents Verified</strong></div>
-              <div class="tele-row"><span>Pipeline</span><strong>Teams · Check-In · Lobbies · Tickets</strong></div>
-              <div class="tele-row"><span>Schedule</span><strong>Dec 7–13 Online + Rabat LAN</strong></div>
+          <div class="showcase-aside">
+            <div class="outline-idx">02</div>
+            <div class="t-label" style="color:var(--signal); margin-bottom:8px;">GAMEPLAY ENGINEERING · ASHIRA STUDIO</div>
+            <h3 class="t-h2" style="margin-bottom:14px;">Shipped Playable Worlds</h3>
+            <p class="t-small" style="color:var(--text-muted); margin-bottom:18px;">
+              Co-Founder &amp; Lead Developer across 6+ shipped game jam builds spanning tight 2D combat feel, progressive arcade pacing, UI/UX flows, and Unity Mobile AR development.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:22px;">
+              <span class="il-tag">Unity C#</span>
+              <span class="il-tag">Godot</span>
+              <span class="il-tag">Mobile AR</span>
+            </div>
+            <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+              <a href="https://mrfall1.itch.io/" target="_blank" rel="noopener" class="il-btn il-btn--red" data-cursor="Play">Play on itch.io</a>
+              <a href="https://github.com/mr-fall/New-Vision-Game" target="_blank" rel="noopener" class="u-line t-small">GitHub repo ↗</a>
             </div>
           </div>
         </article>
-
-        <!-- 03 -->
-        <article class="case-row reveal" data-cat="esports">
-          <div class="case-info">
-            <div>
-              <div class="case-num">03</div>
-              <div class="case-cat">BROADCAST · FEDERATION · REFEREE</div>
-              <h3 class="case-title">FIFAe / eBOTOLA, BOM &amp; GEEK Maroc Operations</h3>
-              <p class="case-desc">
-                Worked inside FIFAe / eBOTOLA broadcast observer &amp; production workflows, officiated matches as Referee at BOM 2025–2026, and served as Head Admin across GEEK Maroc and Orange LAN competitive events.
-              </p>
-              <div class="case-tags">
-                <span class="tag">OBSERVER &amp; BROADCAST</span>
-                <span class="tag">HEAD ADMIN</span>
-                <span class="tag">FIFAE / EBOTOLA</span>
-              </div>
-            </div>
-            <div class="case-actions">
-              <a href="https://www.linkedin.com/in/mehdi-hamet" target="_blank" rel="noopener" class="btn">Experience on LinkedIn ↗</a>
-              <a href="https://www.faceit.com/en/players/MrFall1" target="_blank" rel="noopener" class="btn">FACEIT ↗</a>
-            </div>
-          </div>
-          <div class="case-visual bracketed">
-            <span class="bracket-bl"></span><span class="bracket-br"></span>
-            <div class="win-bar"><span>BROADCAST &amp; OFFICIATING</span><span class="win-dots"><i></i><i></i><i></i></span></div>
-            <div class="telemetry-body">
-              <div class="tele-row"><span>FIFAe / eBOTOLA</span><strong class="red">Observer &amp; Production</strong></div>
-              <div class="tele-row"><span>BOM 2025 – 2026</span><strong>Official Referee</strong></div>
-              <div class="tele-row"><span>GEEK Maroc &amp; Orange LAN</span><strong>Head Admin &amp; Fair Play</strong></div>
-              <div class="tele-row"><span>BACK2REVENGE (2019–Now)</span><strong>Founder &amp; Roster Ops</strong></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 04 -->
-        <article class="case-row reverse reveal" data-cat="gamedev">
-          <div class="case-info">
-            <div>
-              <div class="case-num">04</div>
-              <div class="case-cat">UNITY (C#) · GODOT (GDSCRIPT) · UNREAL</div>
-              <h3 class="case-title">Ashira Studio &amp; Shipped Game Jam Prototypes</h3>
-              <p class="case-desc">
-                Co-Founder &amp; Lead Game Developer at Ashira Studio. Designed and built playable 2D/3D builds across Global Game Jam &amp; Moroccan Game Jam sprints: Rembo V (Hollow Knight-inspired 2D platformer), VEGAS, What's Popping?, New Vision, Rampopage, and Bubble Rush.
-              </p>
-              <div class="case-tags">
-                <span class="tag">UNITY C#</span>
-                <span class="tag">GODOT GDSCRIPT</span>
-                <span class="tag">UNREAL BLUEPRINTS</span>
-                <span class="tag">MOBILE AR</span>
-              </div>
-            </div>
-            <div class="case-actions">
-              <a href="https://mrfall1.itch.io/" target="_blank" rel="noopener" class="btn red">Play on itch.io ↗</a>
-              <a href="https://github.com/mr-fall/New-Vision-Game" target="_blank" rel="noopener" class="btn">New Vision Repo ↗</a>
-            </div>
-          </div>
-          <div class="case-visual bracketed">
-            <span class="bracket-bl"></span><span class="bracket-br"></span>
-            <div class="win-bar"><span>ITCH.IO // MRFALL1 · GAME BUILDS</span><span class="win-dots"><i></i><i></i><i></i></span></div>
-            <div class="telemetry-body">
-              <div class="tele-row"><span>Rembo V (GGJ 2026)</span><strong class="red">2D Action Platformer</strong></div>
-              <div class="tele-row"><span>New Vision (MGJ 2025)</span><strong>Playable Prototype</strong></div>
-              <div class="tele-row"><span>VEGAS &amp; What's Popping?</span><strong>2025–2026 Jam Builds</strong></div>
-              <div class="tele-row"><span>Rampopage &amp; Bubble Rush</span><strong>Arcade Action Sprints</strong></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 05 -->
-        <article class="case-row reveal" data-cat="engineering">
-          <div class="case-info">
-            <div>
-              <div class="case-num">05</div>
-              <div class="case-cat">HIGH-SCALE ARCHITECTURE · 300+ BOTS</div>
-              <h3 class="case-title">KOD THE BEST &amp; Commercial Discord Infrastructure</h3>
-              <p class="case-desc">
-                Engineered 50+ flagship automation systems (onboarding verification, tickets, anti-raid moderation, virtual economies, auctions) at KOD THE BEST scaling to 556,887 community members and 159,450 concurrent users, plus 300+ commercial Discord bots delivered for clients.
-              </p>
-              <div class="case-tags">
-                <span class="tag">556,887 MEMBERS</span>
-                <span class="tag">NODE.JS / PYTHON</span>
-                <span class="tag">ANTI-RAID SECURITY</span>
-              </div>
-            </div>
-            <div class="case-actions">
-              <a href="https://stackoverflow.com/users/27289813/el-mehdi-hamte" target="_blank" rel="noopener" class="btn">Stack Overflow ↗</a>
-            </div>
-          </div>
-          <div class="case-visual bracketed">
-            <span class="bracket-bl"></span><span class="bracket-br"></span>
-            <div class="win-bar"><span>SYSTEM SCALE // KOD THE BEST</span><span class="win-dots"><i></i><i></i><i></i></span></div>
-            <div class="telemetry-body">
-              <div class="tele-row"><span>Peak Community Members</span><strong class="red">556,887</strong></div>
-              <div class="tele-row"><span>Concurrent Peak Users</span><strong>159,450</strong></div>
-              <div class="tele-row"><span>Bots Shipped Commercially</span><strong>300+ Custom Systems</strong></div>
-              <div class="tele-row"><span>Core Modules</span><strong>Economy · Auctions · Security</strong></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 06 -->
-        <article class="case-row reverse reveal" data-cat="engineering">
-          <div class="case-info">
-            <div>
-              <div class="case-num">06</div>
-              <div class="case-cat">C / GO / PYTHON · APPLIED AI</div>
-              <h3 class="case-title">Systems Programming, Huffman Compression &amp; tooba-bot AI</h3>
-              <p class="case-desc">
-                461+ annual GitHub contributions spanning 42 Network / 1337 Piscine (C systems programming), Zone01 (Go concurrency), UIR Huffman Compression engineering, OOP Programming Theory, and tooba-bot.v0.1 powered by Google Gemini AI &amp; Python.
-              </p>
-              <div class="case-tags">
-                <span class="tag">C / GO</span>
-                <span class="tag">PYTHON / GEMINI AI</span>
-                <span class="tag">ALGORITHMS</span>
-                <span class="tag">REACT / FASTAPI</span>
-              </div>
-            </div>
-            <div class="case-actions">
-              <a href="https://github.com/mr-fall/tooba-bot.v0.1" target="_blank" rel="noopener" class="btn red">tooba-bot.v0.1 ↗</a>
-              <a href="https://github.com/mr-fall/UIR-Projet_I-Huffman-Compression" target="_blank" rel="noopener" class="btn">Huffman Repo ↗</a>
-            </div>
-          </div>
-          <div class="case-visual bracketed">
-            <span class="bracket-bl"></span><span class="bracket-br"></span>
-            <div class="win-bar"><span>GITHUB.COM/MR-FALL // CORE REPOS</span><span class="win-dots"><i></i><i></i><i></i></span></div>
-            <div class="telemetry-body">
-              <div class="tele-row"><span>tooba-bot.v0.1</span><strong class="red">Google Gemini AI (Python)</strong></div>
-              <div class="tele-row"><span>UIR-Projet_I-Huffman</span><strong>Lossless Compression</strong></div>
-              <div class="tele-row"><span>1337-piscine.Backup</span><strong>42 C Systems Foundations</strong></div>
-              <div class="tele-row"><span>Annual GitHub Activity</span><strong>461+ Contributions</strong></div>
-            </div>
-          </div>
-        </article>
-
       </div>
+
+      <aside class="cta-strip">
+        <div>
+          <div class="t-label" style="color:var(--text-muted); margin-bottom:6px;">// READY FOR GCC, EUROPE, ASIA OR REMOTE</div>
+          <div class="t-h2">Need an esports lead or game engineer<span class="t-key">?</span></div>
+        </div>
+        <a href="#contact" class="il-btn" data-cursor="Email">Let's talk</a>
+      </aside>
     </div>
   </section>
 
   <!-- 03 / EXPERIENCE (PAPER) -->
-  <section class="paper-section sec-pad" id="experience">
-    <div class="wrap">
-      <div class="sec-kicker-row">
-        <span><span class="sec-num">03 /</span> EXPERIENCE</span>
+  <section class="theme-paper py-section" id="experience">
+    <div class="container-x">
+      <div class="sec-head t-label">
+        <span><strong style="color:var(--signal)">03 /</strong> EXPERIENCE</span>
         <span>// GIT LOG --AUTHOR=MRFALL</span>
       </div>
 
-      <h2 class="display-h2" style="margin-bottom:44px;">Where operations meet code<span class="dot">.</span></h2>
+      <h2 class="t-display" style="margin-bottom:56px;">Experience<span class="t-key">.</span></h2>
 
-      <div class="timeline reveal">
-        <div class="tl-item">
-          <div class="tl-date">2025 – 2026<small>National LAN &amp; Online</small></div>
-          <div class="tl-rail"><div class="tl-node"></div></div>
-          <div class="tl-body">
-            <h3>Tournament Organizer, Head Admin &amp; Observer</h3>
-            <div class="tl-org">Al Barid Bank EZY Cups · Morocco Gaming Expo · FIFAe/eBOTOLA · BOM · GEEK Maroc</div>
-            <ul class="tl-list">
-              <li>Directed end-to-end competitive logistics for EZY eFootball Cup (30,000 MAD) and EZY National Cup 2026 (50,000 MAD).</li>
-              <li>Operated online qualifiers, rulebook compliance, refereeing, and live LAN stage transitions at Morocco Gaming Expo 2025 &amp; 2026.</li>
-              <li>Supported FIFAe / eBOTOLA broadcast observer workflows, Rass Derb Cup (30,000 DH), and Orange LAN events.</li>
-            </ul>
-            <div class="paper-tags">
-              <span class="paper-tag">Tournament Admin</span>
-              <span class="paper-tag">Broadcast Observer</span>
-              <span class="paper-tag">Fair-Play Ops</span>
-            </div>
-          </div>
-        </div>
+      <ol class="rail-list" data-rail>
+        <div class="rail-track" aria-hidden="true"><div class="rail-fill" data-rail-fill></div></div>
 
-        <div class="tl-item">
-          <div class="tl-date">JUN 2024 – PRESENT<small>Active Studio</small></div>
-          <div class="tl-rail"><div class="tl-node"></div></div>
-          <div class="tl-body">
-            <h3>Co-Founder &amp; Lead Game Developer · Full-Stack Engineer</h3>
-            <div class="tl-org">Ashira Studio</div>
-            <ul class="tl-list">
-              <li>Architected core 2D/3D gameplay systems, mechanics, and sprint pipelines across Unity (C#), Godot (GDScript), and Unreal.</li>
-              <li>Built full-stack web features and shipped playable prototypes at Global Game Jam &amp; Moroccan Game Jam events.</li>
+        <li class="rail-row">
+          <div class="rail-date t-label">2025 – 2026<br /><span style="color:var(--line-strong)">LAN &amp; ONLINE</span></div>
+          <div class="rail-node" aria-hidden="true"></div>
+          <div class="rail-content">
+            <h3 class="t-h3">Tournament Organizer, Head Admin &amp; Broadcast Observer</h3>
+            <div class="rail-org">Al Barid Bank EZY Cups · Morocco Gaming Expo · FIFAe / eBOTOLA · BOM · GEEK Maroc</div>
+            <ul class="dash-list">
+              <li>Executed online qualifiers and LAN stage finals for EZY eFootball Cup (30,000 MAD) and EZY National Cup 2026 (50,000 MAD).</li>
+              <li>Operated tournament brackets, fair-play enforcement, refereeing at BOM 2025–2026, and Morocco Gaming Expo operations.</li>
+              <li>Delivered FIFAe / eBOTOLA observer/production workflows and Rass Derb Cup (30,000 DH) PUBG Mobile Flash circuits.</li>
             </ul>
-            <div class="paper-tags">
-              <span class="paper-tag">Unity C#</span>
-              <span class="paper-tag">Godot</span>
-              <span class="paper-tag">Game Design</span>
-              <span class="paper-tag">Full-Stack</span>
-            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;"><span class="il-tag">Tournament Ops</span><span class="il-tag">Observer</span><span class="il-tag">Rulebooks</span></div>
           </div>
-        </div>
+        </li>
 
-        <div class="tl-item">
-          <div class="tl-date">2019 – PRESENT<small>Morocco · Esports &amp; Dev</small></div>
-          <div class="tl-rail"><div class="tl-node"></div></div>
-          <div class="tl-body">
-            <h3>Founder &amp; CEO — Competitive Org &amp; Bot Engineering</h3>
-            <div class="tl-org">BACK2REVENGE Studio (B2R Esports &amp; Studio)</div>
-            <ul class="tl-list">
-              <li>Directed esports rosters, visual branding, custom tournament interfaces, and MENA community activations.</li>
-              <li>Engineered 300+ custom Discord bots and automated command backends for commercial organizations.</li>
-              <li>Led game development workshops, hackathons, and project juries.</li>
+        <li class="rail-row">
+          <div class="rail-date t-label">JUN 2024 – PRESENT<br /><span style="color:var(--line-strong)">REMOTE / STUDIO</span></div>
+          <div class="rail-node" aria-hidden="true"></div>
+          <div class="rail-content">
+            <h3 class="t-h3">Co-Founder &amp; Lead Game Developer · Full-Stack Engineer</h3>
+            <div class="rail-org">Ashira Studio</div>
+            <ul class="dash-list">
+              <li>Engineered core 2D/3D gameplay systems, player controllers, and sprint architectures in Unity (C#), Godot (GDScript), and Unreal.</li>
+              <li>Shipped playable jam titles across Global Game Jam &amp; Moroccan Game Jam alongside full-stack web tooling.</li>
             </ul>
-            <div class="paper-tags">
-              <span class="paper-tag">Leadership</span>
-              <span class="paper-tag">300+ Bots</span>
-              <span class="paper-tag">UI/UX &amp; Branding</span>
-            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;"><span class="il-tag">Unity C#</span><span class="il-tag">Godot</span><span class="il-tag">Full-Stack</span></div>
           </div>
-        </div>
+        </li>
 
-        <div class="tl-item">
-          <div class="tl-date">2018 – MAY 2025<small>Remote Studios</small></div>
-          <div class="tl-rail"><div class="tl-node"></div></div>
-          <div class="tl-body">
-            <h3>Game Designer, UI/UX &amp; Full-Stack Developer</h3>
-            <div class="tl-org">RAFIA Studio (2024–2025) &amp; Khayal Studio (2018–2025)</div>
-            <ul class="tl-list">
-              <li>Delivered player flows, visual systems, game concepts, and frontend/backend modules across digital &amp; game products.</li>
+        <li class="rail-row">
+          <div class="rail-date t-label">2019 – PRESENT<br /><span style="color:var(--line-strong)">MOROCCO</span></div>
+          <div class="rail-node" aria-hidden="true"></div>
+          <div class="rail-content">
+            <h3 class="t-h3">Founder &amp; CEO — Esports &amp; Commercial Bot Systems</h3>
+            <div class="rail-org">BACK2REVENGE Studio</div>
+            <ul class="dash-list">
+              <li>Directed competitive rosters, custom tournament UI/UX &amp; graphics, and MENA gaming community activations.</li>
+              <li>Built and delivered 300+ custom Discord bots and automated backend commands for organizations and events.</li>
             </ul>
-            <div class="paper-tags">
-              <span class="paper-tag">UI/UX Systems</span>
-              <span class="paper-tag">TypeScript / React</span>
-              <span class="paper-tag">Node.js</span>
-            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;"><span class="il-tag">300+ Bots</span><span class="il-tag">Leadership</span><span class="il-tag">UI/UX</span></div>
           </div>
-        </div>
+        </li>
 
-        <div class="tl-item">
-          <div class="tl-date">MAY 2017 – OCT 2021<small>International</small></div>
-          <div class="tl-rail"><div class="tl-node"></div></div>
-          <div class="tl-body">
-            <h3>Founder &amp; Software Architect</h3>
-            <div class="tl-org">KOD THE BEST</div>
-            <ul class="tl-list">
-              <li>Built 50+ flagship Discord bots (verification, ticketing, economies, auctions, anti-raid) scaling to 556,887 members &amp; 159,450 concurrent users.</li>
+        <li class="rail-row">
+          <div class="rail-date t-label">2018 – MAY 2025<br /><span style="color:var(--line-strong)">REMOTE</span></div>
+          <div class="rail-node" aria-hidden="true"></div>
+          <div class="rail-content">
+            <h3 class="t-h3">Game Designer, UI/UX &amp; Full-Stack Developer</h3>
+            <div class="rail-org">RAFIA Studio (2024–2025) &amp; Khayal Studio (2018–2025)</div>
+            <ul class="dash-list">
+              <li>Designed player flows, visual interfaces, and frontend/backend implementations across digital and game products.</li>
             </ul>
-            <div class="paper-tags">
-              <span class="paper-tag">556,887 Scale</span>
-              <span class="paper-tag">discord.js</span>
-              <span class="paper-tag">Automation</span>
-            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;"><span class="il-tag">React / TS</span><span class="il-tag">Node.js</span><span class="il-tag">Figma</span></div>
           </div>
-        </div>
-      </div>
+        </li>
+
+        <li class="rail-row">
+          <div class="rail-date t-label">MAY 2017 – OCT 2021<br /><span style="color:var(--line-strong)">INTERNATIONAL</span></div>
+          <div class="rail-node" aria-hidden="true"></div>
+          <div class="rail-content">
+            <h3 class="t-h3">Founder &amp; Software Architect</h3>
+            <div class="rail-org">KOD THE BEST</div>
+            <ul class="dash-list">
+              <li>Scaled 50+ flagship Discord bots (verification, ticketing, economies, auctions, anti-raid) to 556,887 members &amp; 159,450 concurrent users.</li>
+            </ul>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;"><span class="il-tag">556K Scale</span><span class="il-tag">discord.js</span><span class="il-tag">Security</span></div>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- 04 / STACK (INK) -->
-  <section class="ink-section sec-pad" id="stack">
-    <div class="wrap">
-      <div class="sec-kicker-row">
-        <span><span class="sec-num">04 /</span> TECHNICAL STACK</span>
+  <!-- 04 / STACK (INK): STICKY + CONTENT/SKILLS.TS W/ --brand:#HEX HOVER -->
+  <section class="theme-ink py-section" id="stack">
+    <div class="container-x">
+      <div class="sec-head t-label">
+        <span><strong style="color:var(--signal)">04 /</strong> TECHNICAL STACK</span>
         <span>// SKILLS.TS</span>
       </div>
 
-      <div class="stack-grid reveal">
-        <div class="stack-lead">
-          <h2 class="display-h2">Stack<span class="dot">.</span></h2>
-          <p>
-            Multidisciplinary toolkit spanning real-time game engines, low-level systems languages, full-stack web engineering, applied AI, and high-concurrency tournament automation.
+      <div class="stack-layout">
+        <div class="stack-sticky">
+          <h2 class="t-display">Stack<span class="t-key">.</span></h2>
+          <p class="t-small" style="color:var(--text-muted); margin-top:18px; max-width:340px;">
+            Real-time game engines, low-level systems code, full-stack platforms, and commercial tournament infrastructure — hover any module to inspect.
           </p>
         </div>
 
-        <div class="editor-win">
-          <div class="editor-head">
-            <span>content/skills.ts</span>
-            <span>TYPESCRIPT</span>
-          </div>
-          <div class="editor-body">
-            <div class="code-line"><span class="ln">01</span><span><span class="kw">export const</span> <span class="prop">skills</span> = {</span></div>
-
-            <div class="code-line"><span class="ln">02</span><span>&nbsp;&nbsp;<span class="prop">gameEngines</span>: [</span></div>
-            <div class="pill-array">
-              <span class="skill-pill">Unity (C#)</span>
-              <span class="skill-pill">Godot (GDScript)</span>
-              <span class="skill-pill">Unreal (Blueprints)</span>
-              <span class="skill-pill">Mobile AR</span>
-              <span class="skill-pill">Gameplay &amp; Level Design</span>
+        <div class="stack-editor-col">
+          <div class="editor t-code">
+            <div class="editor-topbar">
+              <span>content/skills.ts</span>
+              <span>TYPESCRIPT</span>
             </div>
-            <div class="code-line"><span class="ln">03</span><span>&nbsp;&nbsp;],</span></div>
 
-            <div class="code-line"><span class="ln">04</span><span>&nbsp;&nbsp;<span class="prop">languagesAndWeb</span>: [</span></div>
-            <div class="pill-array">
-              <span class="skill-pill">TypeScript</span>
-              <span class="skill-pill">JavaScript</span>
-              <span class="skill-pill">React.js</span>
-              <span class="skill-pill">Node.js</span>
-              <span class="skill-pill">Python</span>
-              <span class="skill-pill">C (42 / 1337)</span>
-              <span class="skill-pill">Go</span>
-              <span class="skill-pill">Java</span>
-              <span class="skill-pill">FastAPI / REST</span>
+            <div class="ed-row"><span class="ed-ln">01</span><span><span class="t-key">export const</span> skills = {</span></div>
+
+            <div class="ed-row"><span class="ed-ln">02</span><span>&nbsp;&nbsp;gameEngines: [</span></div>
+            <div class="ed-row"><span class="ed-ln">03</span>
+              <div class="ed-pills">
+                <span class="s-pill" style="--brand:#ffffff"><svg viewBox="0 0 24 24"><path d="M12 2L2 7.5v9L12 22l10-5.5v-9L12 2zm0 2.3l7.3 4L12 12.4 4.7 8.3 12 4.3z"/></svg>"Unity (C#)"</span>
+                <span class="s-pill" style="--brand:#478CBF"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>"Godot (GDScript)"</span>
+                <span class="s-pill" style="--brand:#0E1128"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5v10l-5-3v-4l5-3z"/></svg>"Unreal (Blueprints)"</span>
+                <span class="s-pill" style="--brand:#ef4b4f"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/></svg>"Mobile AR"</span>
+              </div>
             </div>
-            <div class="code-line"><span class="ln">05</span><span>&nbsp;&nbsp;],</span></div>
+            <div class="ed-row"><span class="ed-ln">04</span><span>&nbsp;&nbsp;],</span></div>
 
-            <div class="code-line"><span class="ln">06</span><span>&nbsp;&nbsp;<span class="prop">esportsAndAutomation</span>: [</span></div>
-            <div class="pill-array">
-              <span class="skill-pill">discord.js (300+ Bots)</span>
-              <span class="skill-pill">Tournament Rulebooks</span>
-              <span class="skill-pill">LAN &amp; Online Ops</span>
-              <span class="skill-pill">Observer / Broadcast</span>
-              <span class="skill-pill">Anti-Raid Security</span>
+            <div class="ed-row"><span class="ed-ln">05</span><span>&nbsp;&nbsp;languagesAndWeb: [</span></div>
+            <div class="ed-row"><span class="ed-ln">06</span>
+              <div class="ed-pills">
+                <span class="s-pill" style="--brand:#3178C6"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/></svg>"TypeScript"</span>
+                <span class="s-pill" style="--brand:#F7DF1E"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/></svg>"JavaScript"</span>
+                <span class="s-pill" style="--brand:#61DAFB"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></svg>"React.js"</span>
+                <span class="s-pill" style="--brand:#339933"><svg viewBox="0 0 24 24"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/></svg>"Node.js"</span>
+                <span class="s-pill" style="--brand:#3776AB"><svg viewBox="0 0 24 24"><path d="M12 2c-3 0-5 1.5-5 4v3h5v1H5c-2 0-3 1.8-3 4s1 4 3 4h2v-2.5c0-2 1.6-3.5 3.5-3.5h5c1.7 0 3-1.3 3-3V6c0-2.5-2-4-6.5-4z"/></svg>"Python"</span>
+                <span class="s-pill" style="--brand:#A8B9CC"><svg viewBox="0 0 24 24"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/></svg>"C (42 / 1337)"</span>
+                <span class="s-pill" style="--brand:#00ADD8"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>"Go"</span>
+                <span class="s-pill" style="--brand:#ED8B00"><svg viewBox="0 0 24 24"><path d="M7 18h10M8 14h8M12 4v8"/></svg>"Java"</span>
+              </div>
             </div>
-            <div class="code-line"><span class="ln">07</span><span>&nbsp;&nbsp;],</span></div>
+            <div class="ed-row"><span class="ed-ln">07</span><span>&nbsp;&nbsp;],</span></div>
 
-            <div class="code-line"><span class="ln">08</span><span>&nbsp;&nbsp;<span class="prop">cloudDesignAndOps</span>: [</span></div>
-            <div class="pill-array">
-              <span class="skill-pill">Azure AI</span>
-              <span class="skill-pill">Gemini AI Workflows</span>
-              <span class="skill-pill">Git &amp; CI/CD</span>
-              <span class="skill-pill">Figma &amp; Miro</span>
-              <span class="skill-pill">Agile / PMI</span>
+            <div class="ed-row"><span class="ed-ln">08</span><span>&nbsp;&nbsp;esportsAndAutomation: [</span></div>
+            <div class="ed-row"><span class="ed-ln">09</span>
+              <div class="ed-pills">
+                <span class="s-pill" style="--brand:#5865F2"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/></svg>"discord.js (300+)"</span>
+                <span class="s-pill" style="--brand:#ef4b4f"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>"Rulebooks &amp; Ops"</span>
+                <span class="s-pill" style="--brand:#22c55e"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg>"Broadcast Observer"</span>
+                <span class="s-pill" style="--brand:#f59e0b"><svg viewBox="0 0 24 24"><polygon points="12,3 21,20 3,20"/></svg>"LAN &amp; Online Admin"</span>
+              </div>
             </div>
-            <div class="code-line"><span class="ln">09</span><span>&nbsp;&nbsp;],</span></div>
+            <div class="ed-row"><span class="ed-ln">10</span><span>&nbsp;&nbsp;],</span></div>
 
-            <div class="code-line"><span class="ln">10</span><span>}; <span class="cm">// EN C1 (85/100) · AR Native · FR B2</span></span></div>
+            <div class="ed-row"><span class="ed-ln">11</span><span>&nbsp;&nbsp;cloudAiAndTools: [</span></div>
+            <div class="ed-row"><span class="ed-ln">12</span>
+              <div class="ed-pills">
+                <span class="s-pill" style="--brand:#0078D4"><svg viewBox="0 0 24 24"><polygon points="12,3 22,19 2,19"/></svg>"Azure AI"</span>
+                <span class="s-pill" style="--brand:#4285F4"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>"Gemini AI"</span>
+                <span class="s-pill" style="--brand:#F05032"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9 9l6 6"/></svg>"Git &amp; CI/CD"</span>
+                <span class="s-pill" style="--brand:#F24E1E"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16"/></svg>"Figma &amp; Miro"</span>
+                <span class="s-pill" style="--brand:#ef4b4f"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/></svg>"PMI / Agile"</span>
+              </div>
+            </div>
+            <div class="ed-row"><span class="ed-ln">13</span><span>&nbsp;&nbsp;]</span></div>
+            <div class="ed-row"><span class="ed-ln">14</span><span>}; <span style="color:var(--text-muted)">// EN C1 (85/100) · AR Native · FR B2</span></span></div>
           </div>
         </div>
       </div>
@@ -1410,215 +1707,522 @@
   </section>
 
   <!-- 05 & 06 / LEADERSHIP & CREDENTIALS (PAPER) -->
-  <section class="paper-section sec-pad" id="credentials">
-    <div class="wrap">
-      <div class="sec-kicker-row">
-        <span><span class="sec-num">05 /</span> COMMUNITY &amp; CERTIFICATIONS</span>
-        <span>// VERIFIED CREDENTIALS</span>
+  <section class="theme-paper py-section" id="leadership">
+    <div class="container-x">
+      <div class="sec-head t-label">
+        <span><strong style="color:var(--signal)">05 /</strong> LEADERSHIP &amp; TRAINING</span>
+        <span>// COMMUNITY &amp; CREDENTIALS</span>
       </div>
 
-      <div class="lead-cards reveal">
-        <div class="lead-card">
-          <div class="case-num">01</div>
-          <h3>Esports Community &amp; Workshop Leadership</h3>
-          <p>
-            Scaled competitive &amp; developer communities across Morocco and MENA (PUBG Mobile Morocco, GEEK Maroc, BACK2REVENGE, KOD THE BEST) while mentoring and judging local game jams, hackathons, and rapid-prototyping workshops.
-          </p>
-        </div>
-        <div class="lead-card">
-          <div class="case-num">02</div>
-          <h3>Coding Pools, Labs &amp; Competitive Cybersecurity</h3>
-          <p>
-            Completed intensive peer-to-peer C systems training at 1337 Coding School (42 Network Piscine) and Zone01 (Go), AUB SAIL Gaming Academy Summer Program (2025), and TryHackMe Advent of Cyber 2025 — Silver League Rank #1 (906 pts).
-          </p>
+      <h2 class="t-display" style="margin-bottom:32px;">Community &amp; labs<span class="t-key">.</span></h2>
+
+      <div class="lead-row">
+        <div class="lead-num t-label">01 // ESPORTS &amp; JAMS</div>
+        <h3 class="lead-title t-h2">Community &amp; Hackathon Lead</h3>
+        <div class="lead-desc">
+          <ul class="dash-list" style="margin-bottom:0">
+            <li>Scaled competitive ecosystems across PUBG Mobile Morocco, GEEK Maroc, BACK2REVENGE, and KOD THE BEST.</li>
+            <li>Organized and judged game development workshops, rapid-prototyping jams, and esports events.</li>
+          </ul>
         </div>
       </div>
 
-      <h2 class="display-h2" style="font-size:clamp(24px,3vw,36px); margin-bottom:24px;">Verified credentials<span class="dot">.</span></h2>
-
-      <div class="certs-grid reveal">
-        <div class="cert-card">
-          <div>
-            <h3>PMI Project Management for Entrepreneurs</h3>
-            <div class="cert-meta">Project Management Institute · Oct 2026</div>
-          </div>
-          <a href="https://www.credly.com/badges/ecfcf3c4-3528-471c-b978-cd0f202f24e8" target="_blank" rel="noopener" class="cert-link">Verify on Credly ↗</a>
-        </div>
-        <div class="cert-card">
-          <div>
-            <h3>Microsoft Certified: Azure AI Fundamentals</h3>
-            <div class="cert-meta">Microsoft · Dec 2025</div>
-          </div>
-          <a href="https://www.credly.com/badges/4d69ecf8-d5c9-4b80-afe9-59a247c7833b" target="_blank" rel="noopener" class="cert-link">Verify on Credly ↗</a>
-        </div>
-        <div class="cert-card">
-          <div>
-            <h3>Unity Junior Programmer &amp; Mobile AR Dev</h3>
-            <div class="cert-meta">Unity Technologies · 2024 – Dec 2025</div>
-          </div>
-          <a href="https://www.credly.com/badges/7cfa2fac-09ac-4adb-b153-5767371eef40" target="_blank" rel="noopener" class="cert-link">Verify on Credly ↗</a>
-        </div>
-        <div class="cert-card">
-          <div>
-            <h3>HP/edX Esports Management · Foundational C# · Python 3</h3>
-            <div class="cert-meta">HP/edX (2026) · Microsoft · UMich</div>
-          </div>
-          <a href="https://www.credly.com/users/el-mehdi-hamte" target="_blank" rel="noopener" class="cert-link">All Credly Badges ↗</a>
+      <div class="lead-row">
+        <div class="lead-num t-label">02 // CODING &amp; SECURITY</div>
+        <h3 class="lead-title t-h2">Peer Coding Pools &amp; Labs</h3>
+        <div class="lead-desc">
+          <ul class="dash-list" style="margin-bottom:0">
+            <li>Trained in peer-to-peer C systems at 1337 Coding School (42 Network Piscine) and Go engineering at Zone01.</li>
+            <li>TryHackMe Advent of Cyber 2025 — Silver League Rank #1 (906 pts) &amp; AUB SAIL Gaming Academy (2025).</li>
+          </ul>
         </div>
       </div>
+
+      <div class="sec-head t-label" style="margin-top:24px;">
+        <span><strong style="color:var(--signal)">06 /</strong> CERTIFICATIONS</span>
+        <span>// VERIFIED CREDLY BADGES</span>
+      </div>
+
+      <ol class="rail-list" data-rail>
+        <div class="rail-track" aria-hidden="true"><div class="rail-fill" data-rail-fill></div></div>
+
+        <li class="rail-row">
+          <div class="rail-date t-label">OCT 2026</div>
+          <div class="rail-node" aria-hidden="true"></div>
+          <div class="rail-content" style="padding-bottom:10px;">
+            <h3 class="t-h3">PMI Foundations: Project Management for Entrepreneurs</h3>
+            <div class="rail-org">Project Management Institute</div>
+            <a href="https://www.credly.com/badges/ecfcf3c4-3528-471c-b978-cd0f202f24e8" target="_blank" rel="noopener" class="u-line t-small">Verify credential on Credly ↗</a>
+          </div>
+        </li>
+
+        <li class="rail-row">
+          <div class="rail-date t-label">DEC 2025</div>
+          <div class="rail-node" aria-hidden="true"></div>
+          <div class="rail-content" style="padding-bottom:10px;">
+            <h3 class="t-h3">Microsoft Certified: Azure AI Fundamentals</h3>
+            <div class="rail-org">Microsoft</div>
+            <a href="https://www.credly.com/badges/4d69ecf8-d5c9-4b80-afe9-59a247c7833b" target="_blank" rel="noopener" class="u-line t-small">Verify credential on Credly ↗</a>
+          </div>
+        </li>
+
+        <li class="rail-row">
+          <div class="rail-date t-label">2024 – DEC 2025</div>
+          <div class="rail-node" aria-hidden="true"></div>
+          <div class="rail-content" style="padding-bottom:10px;">
+            <h3 class="t-h3">Unity Mobile AR Development &amp; Junior Programmer</h3>
+            <div class="rail-org">Unity Technologies</div>
+            <a href="https://www.credly.com/badges/7cfa2fac-09ac-4adb-b153-5767371eef40" target="_blank" rel="noopener" class="u-line t-small">Verify credential on Credly ↗</a>
+          </div>
+        </li>
+
+        <li class="rail-row">
+          <div class="rail-date t-label">2023 – 2026</div>
+          <div class="rail-node" aria-hidden="true"></div>
+          <div class="rail-content">
+            <h3 class="t-h3">HP/edX Esports Management · Foundational C# · Python 3</h3>
+            <div class="rail-org">HP/edX · Microsoft / freeCodeCamp · University of Michigan</div>
+            <a href="https://www.credly.com/users/el-mehdi-hamte" target="_blank" rel="noopener" class="u-line t-small">View all Credly badges ↗</a>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- CONTACT & FOOTER (INK) -->
-  <footer class="ink-section sec-pad" id="contact" style="padding-bottom: 0;">
-    <div class="wrap">
-      <div class="sec-kicker-row">
-        <span><span class="sec-num">06 /</span> CONTACT</span>
-        <span>// OPEN FOR ROLES &amp; COLLABORATION</span>
+  <!-- 07 / CONTACT & FOOTER (INK) -->
+  <footer class="theme-ink py-section" id="contact" style="padding-bottom:0;">
+    <div class="container-x">
+      <div class="sec-head t-label">
+        <span><strong style="color:var(--signal)">07 /</strong> CONTACT</span>
+        <span>// LET'S BUILD OR OPERATE TOGETHER</span>
       </div>
 
-      <div class="contact-grid reveal">
-        <div>
-          <h2 class="contact-h2">Let's talk<span class="dot">.</span></h2>
-          <div class="contact-block-label">DIRECT EMAIL &amp; PHONE</div>
-          <div class="email-row">
-            <span class="email-val">agadirmahdi07@gmail.com</span>
-            <button class="btn" id="copyEmailBtn" type="button">Copy email <span class="sq"></span></button>
-            <a class="btn red" href="mailto:agadirmahdi07@gmail.com">Send email ↗</a>
+      <div class="talk-word" id="talkWord" aria-label="Let's talk."></div>
+
+      <div class="contact-split">
+        <div class="contact-left">
+          <div class="t-label" style="color:var(--text-muted); margin-bottom:10px;">EMAIL</div>
+          <div style="font-family:var(--font-display); font-size:clamp(20px,2.2vw,28px); margin-bottom:16px;">agadirmahdi07@gmail.com</div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+            <button class="il-btn" id="copyEmailBtn" type="button" data-cursor="Copy">Copy email</button>
+            <a href="mailto:agadirmahdi07@gmail.com" class="il-btn il-btn--red" data-cursor="Email">Send email</a>
           </div>
-          <div style="font-size:12px; color:var(--ink-muted);">Phone / WhatsApp: +212 621-627147 · Morocco (UTC+1)</div>
+          <div id="copyStatus" class="t-small" style="color:var(--signal); margin-top:10px; min-height:20px;"></div>
+          <div class="t-small" style="color:var(--text-muted); margin-top:6px;">Phone / WhatsApp: +212 621-627147 · Morocco (UTC+1)</div>
         </div>
 
-        <div>
-          <div class="contact-block-label">ELSEWHERE</div>
-          <div class="elsewhere-grid">
-            <a class="ext-btn" href="https://www.linkedin.com/in/mehdi-hamet" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
-            <a class="ext-btn" href="https://github.com/mr-fall" target="_blank" rel="noopener">GitHub <span>↗</span></a>
-            <a class="ext-btn" href="https://hitmarker.net/el-mehdi-hamte" target="_blank" rel="noopener">Hitmarker <span>↗</span></a>
-            <a class="ext-btn" href="https://www.credly.com/users/el-mehdi-hamte" target="_blank" rel="noopener">Credly <span>↗</span></a>
-            <a class="ext-btn" href="https://mrfall1.itch.io/" target="_blank" rel="noopener">itch.io <span>↗</span></a>
-            <a class="ext-btn" href="https://stackoverflow.com/users/27289813/el-mehdi-hamte" target="_blank" rel="noopener">Stack Overflow <span>↗</span></a>
-            <a class="ext-btn" href="https://www.start.gg/user/ae15e5a9" target="_blank" rel="noopener">Start.gg <span>↗</span></a>
-            <a class="ext-btn" href="https://www.faceit.com/en/players/MrFall1" target="_blank" rel="noopener">FACEIT <span>↗</span></a>
+        <div class="contact-right">
+          <div class="t-label" style="color:var(--text-muted);">ELSEWHERE</div>
+          <div class="else-grid">
+            <a class="else-btn" href="https://www.linkedin.com/in/mehdi-hamet" target="_blank" rel="noopener" data-cursor="Open">LinkedIn <span>↗</span></a>
+            <a class="else-btn" href="https://github.com/mr-fall" target="_blank" rel="noopener" data-cursor="GitHub">GitHub <span>↗</span></a>
+            <a class="else-btn" href="https://hitmarker.net/el-mehdi-hamte" target="_blank" rel="noopener" data-cursor="Open">Hitmarker <span>↗</span></a>
+            <a class="else-btn" href="https://www.credly.com/users/el-mehdi-hamte" target="_blank" rel="noopener" data-cursor="Verify">Credly <span>↗</span></a>
+            <a class="else-btn" href="https://mrfall1.itch.io/" target="_blank" rel="noopener" data-cursor="Play">itch.io <span>↗</span></a>
+            <a class="else-btn" href="https://stackoverflow.com/users/27289813/el-mehdi-hamte" target="_blank" rel="noopener" data-cursor="Stack">Stack Overflow <span>↗</span></a>
+            <a class="else-btn" href="https://www.start.gg/user/ae15e5a9" target="_blank" rel="noopener" data-cursor="Open">Start.gg <span>↗</span></a>
+            <a class="else-btn" href="https://www.faceit.com/en/players/MrFall1" target="_blank" rel="noopener" data-cursor="Open">FACEIT <span>↗</span></a>
           </div>
         </div>
       </div>
 
-      <div class="footer-bar">
-        <div>© 2026 <strong>EL MEHDI HAMTE (MRFALL)</strong> · MOROCCO</div>
-        <div id="liveClock">LOCAL TIME · MOROCCO · --:--:-- UTC+1</div>
-        <div><a href="#top" style="color:var(--paper);">BACK TO TOP ↑</a></div>
+      <div class="footer-grid">
+        <div style="grid-column: span 4;">
+          <div style="display:inline-flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:18px; font-weight:700;">
+            <svg viewBox="0 0 84 40" width="34" height="16" aria-hidden="true">
+              <path d="M4 34V6h8l10 14L32 6h8v28h-7V18L22 32 11 18v16H4zm44 0V6h24v7H55v5h14v6H55v10h-7z" fill="#f4f0e8"/>
+              <rect x="74" y="2" width="8" height="8" fill="#ef4b4f"/>
+            </svg>
+            mrfall
+          </div>
+        </div>
+        <div style="grid-column: span 4;" class="t-label tabular" id="liveClock">LOCAL TIME · MOROCCO · --:--:-- UTC+1</div>
+        <div style="grid-column: span 4; display:flex; justify-content:flex-end;">
+          <button class="il-btn" id="backToTop" type="button" data-cursor="Top">Back to top</button>
+        </div>
+      </div>
+
+      <div class="colophon">
+        <span>© 2026 EL MEHDI HAMTE (MRFALL) · MOROCCO</span>
+        <span>BUILT WITH GSAP, SCROLLTRIGGER, LENIS · TEKTUR &amp; IBM PLEX MONO</span>
       </div>
     </div>
   </footer>
 
+  <!-- Real GSAP + ScrollTrigger + Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
   <script>
-    // 1. Subtle load scramble on hero role bar
-    (function scrambleIntro() {
-      const el = document.getElementById('scrambleRole');
-      if (!el) return;
-      const target = el.textContent;
-      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·/';
-      let step = 0;
-      const iv = setInterval(() => {
-        el.textContent = target.split('').map((ch, idx) => {
-          if (ch === ' ' || ch === '·' || idx < step) return ch;
-          return chars[Math.floor(Math.random() * chars.length)];
-        }).join('');
-        step += 2;
-        if (step > target.length) {
-          el.textContent = target;
-          clearInterval(iv);
-        }
-      }, 24);
-    })();
+    (function () {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 2. Hero floating project switcher (01 / 05)
-    const slides = [
-      { kicker: 'ESPORTS OPS · 2025 – 2026', title: 'Al Barid Bank EZY Cups & Morocco Gaming Expo', ml: '50,000 MAD PRIZE POOL', mr: 'LAN + QUALIFIERS', cat: 'ESPORTS PRODUCTION' },
-      { kicker: 'DISCORD AUTOMATION · GITHUB', title: 'Rass Derb Cup Bot & PUBG Mobile Circuit', ml: '30,000 DH CIRCUIT', mr: 'INTENTS VERIFIED', cat: 'TOURNAMENT BOT' },
-      { kicker: 'SYSTEM SCALE · 300+ BOTS', title: 'KOD THE BEST Community Infrastructure', ml: '556,887 MEMBERS', mr: '159,450 CONCURRENT', cat: 'INFRASTRUCTURE' },
-      { kicker: 'ASHIRA STUDIO · ITCH.IO', title: 'Rembo V, New Vision, VEGAS & Jam Games', ml: 'UNITY C# / GODOT', mr: 'SHIPPED PROTOTYPES', cat: 'GAME DEVELOPMENT' },
-      { kicker: 'BROADCAST & ADMIN · 2025+', title: 'FIFAe / eBOTOLA Observer & BOM Referee', ml: 'GEEK MAROC HEAD ADMIN', mr: '9+ YRS EXPERIENCE', cat: 'OFFICIATING & OPS' }
-    ];
-    let curSlide = 0;
-    function renderSlide(idx) {
-      curSlide = (idx + slides.length) % slides.length;
-      const s = slides[curSlide];
-      document.getElementById('swKicker').textContent = s.kicker;
-      document.getElementById('swTitle').textContent = s.title;
-      document.getElementById('swMetricL').textContent = s.ml;
-      document.getElementById('swMetricR').textContent = s.mr;
-      document.getElementById('swCat').textContent = s.cat;
-      document.getElementById('swCounter').textContent = `0${curSlide + 1} / 0${slides.length}`;
-    }
-    document.getElementById('swPrev').addEventListener('click', () => renderSlide(curSlide - 1));
-    document.getElementById('swNext').addEventListener('click', () => renderSlide(curSlide + 1));
-    setInterval(() => renderSlide(curSlide + 1), 4800);
-
-    // 3. Navbar scroll state + active section link
-    const nav = document.getElementById('navbar');
-    const navAnchors = document.querySelectorAll('#navLinks a');
-    const sections = ['work', 'about', 'stack', 'contact'].map(id => document.getElementById(id));
-    function onScroll() {
-      nav.classList.toggle('scrolled', window.scrollY > 30);
-      let activeId = '';
-      const pos = window.scrollY + 140;
-      sections.forEach(sec => {
-        if (sec && sec.offsetTop <= pos) activeId = sec.id;
-      });
-      navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`));
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    // 4. Filter project cards
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const caseRows = document.querySelectorAll('#projectGrid .case-row');
-    const visCount = document.getElementById('visibleCount');
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        let shown = 0;
-        caseRows.forEach(row => {
-          const match = f === 'all' || row.dataset.cat === f;
-          row.classList.toggle('hidden', !match);
-          if (match) shown++;
+      // 1. Roll-text splitter on navbar links (.roll__char)
+      document.querySelectorAll('.roll-word').forEach(el => {
+        const txt = el.textContent;
+        el.textContent = '';
+        txt.split('').forEach((ch, i) => {
+          const span = document.createElement('span');
+          span.className = 'roll__char';
+          span.style.setProperty('--i', i);
+          span.dataset.ch = ch;
+          span.textContent = ch === ' ' ? '\u00A0' : ch;
+          el.appendChild(span);
         });
-        visCount.textContent = shown < 10 ? `0${shown}` : `${shown}`;
       });
-    });
 
-    // 5. Scroll reveals
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+      // 2. Hero per-character staggered rise (name-rise)
+      const h1 = document.getElementById('heroH1');
+      if (h1) {
+        const words = ['el', 'mehdi', 'hamte'];
+        let charIdx = 0;
+        words.forEach((w, wi) => {
+          const mask = document.createElement('span');
+          mask.className = 'name-mask';
+          if (wi < words.length - 1) mask.style.marginRight = '0.24em';
+          w.split('').forEach(ch => {
+            const s = document.createElement('span');
+            s.className = 'name-char';
+            s.style.setProperty('--i', charIdx++);
+            s.textContent = ch;
+            mask.appendChild(s);
+          });
+          h1.appendChild(mask);
+        });
+      }
 
-    // 6. Copy email feedback
-    const copyBtn = document.getElementById('copyEmailBtn');
-    copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText('agadirmahdi07@gmail.com').then(() => {
-        const prev = copyBtn.innerHTML;
-        copyBtn.innerHTML = 'Copied ✓ <span class="sq"></span>';
-        setTimeout(() => { copyBtn.innerHTML = prev; }, 2200);
+      // 3. Hero role glyph scramble
+      const scrambleEl = document.getElementById('heroScramble');
+      if (scrambleEl && !reduced) {
+        const finalTxt = scrambleEl.textContent;
+        const pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789%};[<';
+        let step = 0;
+        const timer = setInterval(() => {
+          scrambleEl.textContent = finalTxt.split('').map((c, idx) => {
+            if (c === ' ' || c === '·' || idx < step) return c;
+            return pool[Math.floor(Math.random() * pool.length)];
+          }).join('');
+          step += 2;
+          if (step > finalTxt.length) {
+            scrambleEl.textContent = finalTxt;
+            clearInterval(timer);
+          }
+        }, 28);
+      }
+
+      // 4. 01 / ABOUT outline -> fill words
+      const fillWrap = document.getElementById('fillStatement');
+      if (fillWrap) {
+        const statement = [
+          { text: 'Esports' }, { text: 'operator,' },
+          { text: 'game' }, { text: '&' }, { text: 'systems' },
+          { text: 'engineer.', accent: true }
+        ];
+        statement.forEach(item => {
+          const outer = document.createElement('span');
+          outer.className = 'fill-word';
+          const ghost = document.createElement('span');
+          ghost.className = 'fill-word__ghost';
+          ghost.textContent = item.text;
+          const fill = document.createElement('span');
+          fill.className = 'fill-word__fill' + (item.accent ? ' is-accent' : '');
+          fill.textContent = item.text;
+          outer.appendChild(ghost);
+          outer.appendChild(fill);
+          fillWrap.appendChild(outer);
+        });
+      }
+
+      // 5. Let's talk. per-char clip reveal builder
+      const talkWord = document.getElementById('talkWord');
+      if (talkWord) {
+        "Let's talk.".split('').forEach((ch, i) => {
+          const s = document.createElement('span');
+          s.className = 'talk-char' + (ch === '.' ? ' t-key' : '');
+          s.style.setProperty('--i', i);
+          s.textContent = ch === ' ' ? '\u00A0' : ch;
+          talkWord.appendChild(s);
+        });
+      }
+
+      // 6. Hero clip-path reel (01 / 05)
+      const reelItems = Array.from(document.querySelectorAll('#heroReel .reel-item'));
+      const reelLabel = document.getElementById('reelLabel');
+      const reelCount = document.getElementById('reelCount');
+      let reelIdx = 0;
+      function setReel(next) {
+        if (!reelItems.length) return;
+        const prevIdx = reelIdx;
+        reelIdx = (next + reelItems.length) % reelItems.length;
+        reelItems.forEach((el, i) => {
+          el.classList.remove('is-active', 'is-prev');
+          if (i === prevIdx) el.classList.add('is-prev');
+          if (i === reelIdx) el.classList.add('is-active');
+        });
+        reelLabel.textContent = `${reelItems[reelIdx].dataset.title} · ${reelItems[reelIdx].dataset.sub}`;
+        reelCount.textContent = `0${reelIdx + 1} / 0${reelItems.length}`;
+      }
+      document.getElementById('reelPrev').addEventListener('click', () => setReel(reelIdx - 1));
+      document.getElementById('reelNext').addEventListener('click', () => setReel(reelIdx + 1));
+      if (!reduced) setInterval(() => setReel(reelIdx + 1), 4600);
+
+      // 7. Custom inverted pointer cursor (desktop hover only)
+      const cursorEl = document.getElementById('ilCursor');
+      const pillEl = document.getElementById('ilCursorPill');
+      if (cursorEl && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
+        document.documentElement.classList.add('has-cursor');
+        let mx = -100, my = -100, cx = -100, cy = -100;
+        window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+        function tickCursor() {
+          cx += (mx - cx) * 0.22;
+          cy += (my - cy) * 0.22;
+          cursorEl.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+          requestAnimationFrame(tickCursor);
+        }
+        requestAnimationFrame(tickCursor);
+
+        document.addEventListener('mouseover', e => {
+          const hit = e.target.closest('[data-cursor], a, button');
+          if (hit) {
+            const label = hit.getAttribute('data-cursor');
+            cursorEl.classList.add('is-active');
+            if (label) {
+              cursorEl.classList.add('is-label');
+              pillEl.textContent = label;
+            } else {
+              cursorEl.classList.remove('is-label');
+              pillEl.textContent = '';
+            }
+          } else {
+            cursorEl.classList.remove('is-active', 'is-label');
+            pillEl.textContent = '';
+          }
+        });
+      }
+
+      // 8. Lenis Smooth Scroll + GSAP ScrollTrigger Animations
+      let lenis = null;
+      if (typeof Lenis !== 'undefined' && !reduced) {
+        lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+      }
+
+      function scrollToTarget(y) {
+        if (lenis) lenis.scrollTo(y, { duration: 1.1 });
+        else window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const id = a.getAttribute('href').slice(1);
+          const el = id ? document.getElementById(id) : null;
+          if (el) {
+            e.preventDefault();
+            scrollToTarget(el.offsetTop);
+          }
+        });
       });
-    });
+      document.getElementById('backToTop').addEventListener('click', () => scrollToTarget(0));
 
-    // 7. Live Morocco local time
-    function updateClock() {
-      try {
-        const str = new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Africa/Casablanca',
-          hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-        }).format(new Date());
-        document.getElementById('liveClock').textContent = `LOCAL TIME · MOROCCO · ${str} UTC+1`;
-      } catch (e) {}
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
+      // Header scroll state + active link spy
+      const header = document.getElementById('siteHeader');
+      const navLinks = document.querySelectorAll('.roll-link');
+      const spyTargets = ['work', 'about', 'stack', 'contact'].map(id => document.getElementById(id));
+      function updateHeader() {
+        const y = window.scrollY;
+        header.setAttribute('data-scrolled', y > 32 ? 'true' : 'false');
+        let active = '';
+        spyTargets.forEach(s => { if (s && s.offsetTop - 160 <= y) active = s.id; });
+        navLinks.forEach(l => l.classList.toggle('active', l.dataset.nav === active));
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+
+      // 9. GSAP + ScrollTrigger Engine
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        if (lenis) {
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add(time => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        }
+
+        // Hero name subtle scroll parallax
+        if (!reduced) {
+          gsap.to('#heroNameWrap', {
+            yPercent: -22,
+            ease: 'none',
+            scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true }
+          });
+        }
+
+        // 01 / ABOUT scroll-scrubbed fill-word sweep
+        const fills = gsap.utils.toArray('.fill-word__fill');
+        if (fills.length && !reduced) {
+          fills.forEach(el => el.style.setProperty('--fill', '0%'));
+          gsap.to({}, {
+            duration: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#fillStatement',
+              start: 'top 82%',
+              end: 'top 28%',
+              scrub: true,
+              onUpdate: self => {
+                const p = self.progress;
+                const n = fills.length;
+                fills.forEach((el, idx) => {
+                  const local = Math.max(0, Math.min(1, (p * n) - idx * 0.72));
+                  el.style.setProperty('--fill', `${(local * 100).toFixed(1)}%`);
+                });
+              }
+            }
+          });
+        }
+
+        // 02 / WORK: PINNED CAMERA.Z 3D Z-TUNNEL (1100px spacing per project)
+        const cpWrap = document.getElementById('cpWrap');
+        const cpStage = document.getElementById('cpStage');
+        const frames = Array.from(document.querySelectorAll('.cp-frame'));
+        const detailBlocks = Array.from(document.querySelectorAll('.cp-details'));
+        const tickBtns = Array.from(document.querySelectorAll('.cp-tick'));
+        const camZEl = document.getElementById('cpCamZ');
+        const hudIndexEl = document.getElementById('cpHudIndex');
+        const hudBarEl = document.getElementById('cpHudBar');
+        const ghostTitleEl = document.getElementById('cpGhostTitle');
+        const ghostTitles = ['EZY CUPS', 'RASS DERB', 'FIFAE · BOM', 'KOD 556K', 'ASHIRA DEV', '1337 · AI'];
+        const presets = [
+          { x: 0, y: 0, rot: 0 },
+          { x: -34, y: 6, rot: 1.8 },
+          { x: 30, y: -28, rot: -8.5 },
+          { x: -24, y: 24, rot: 9.2 },
+          { x: 26, y: 18, rot: -5.4 },
+          { x: -18, y: -20, rot: 6.4 }
+        ];
+        const Z_STEP = 1100;
+        const maxZ = (frames.length - 1) * Z_STEP;
+
+        function renderTunnel(progress) {
+          const camZ = progress * maxZ;
+          if (camZEl) camZEl.textContent = `${Math.round(-camZ)}px`;
+          if (hudBarEl) hudBarEl.style.transform = `scaleX(${progress.toFixed(4)})`;
+
+          const activeIdx = Math.min(frames.length - 1, Math.max(0, Math.round(camZ / Z_STEP)));
+          if (hudIndexEl) hudIndexEl.textContent = `0${activeIdx + 1}`;
+          if (ghostTitleEl) ghostTitleEl.textContent = ghostTitles[activeIdx];
+          detailBlocks.forEach((d, i) => d.setAttribute('data-active', i === activeIdx ? 'true' : 'false'));
+          tickBtns.forEach((t, i) => t.setAttribute('aria-current', i === activeIdx ? 'true' : 'false'));
+
+          frames.forEach((card, i) => {
+            const relZ = -(i * Z_STEP) + camZ; // 0 when centered
+            const factor = Math.max(-1, Math.min(1, relZ / Z_STEP)); // -1 deep in tunnel, 0 active, +1 past camera
+            const p = presets[i] || { x: 0, y: 0, rot: 0 };
+            const spread = -factor; // 0 when active, +1/-1 away
+            const tx = p.x * Math.abs(spread);
+            const ty = p.y * Math.abs(spread);
+            const rot = p.rot * spread;
+
+            let opacity = 1;
+            if (relZ > 0) opacity = Math.max(0, 1 - (relZ / 520));
+            else opacity = Math.max(0, 1 + (relZ / 4200));
+
+            card.style.opacity = opacity.toFixed(3);
+            card.style.pointerEvents = opacity > 0.45 && Math.abs(relZ) < 480 ? 'auto' : 'none';
+            card.style.transform = `translate(-50%, -50%) translate3d(${tx.toFixed(2)}%, ${ty.toFixed(2)}%, ${relZ.toFixed(1)}px) rotateZ(${rot.toFixed(2)}deg)`;
+          });
+        }
+
+        if (cpWrap && cpStage && frames.length) {
+          renderTunnel(0);
+          ScrollTrigger.create({
+            trigger: cpWrap,
+            start: 'top top',
+            end: 'bottom bottom',
+            pin: cpStage,
+            scrub: 0.65,
+            onUpdate: self => renderTunnel(self.progress)
+          });
+
+          tickBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+              const targetIdx = Number(btn.dataset.target);
+              const targetProg = targetIdx / (frames.length - 1);
+              const totalScroll = cpWrap.offsetHeight - window.innerHeight;
+              const destY = cpWrap.offsetTop + targetProg * totalScroll;
+              scrollToTarget(destY);
+            });
+          });
+        }
+
+        // Overlapping mobile frames parallax ([data-phone])
+        if (!reduced) {
+          gsap.utils.toArray('[data-phone]').forEach(phone => {
+            gsap.to(phone, {
+              yPercent: -18,
+              ease: 'none',
+              scrollTrigger: { trigger: phone.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
+            });
+          });
+        }
+
+        // Scroll-scrubbed Timeline Rails (Experience & Certifications)
+        gsap.utils.toArray('[data-rail]').forEach(rail => {
+          const fill = rail.querySelector('[data-rail-fill]');
+          const rows = Array.from(rail.querySelectorAll('.rail-row'));
+          if (!fill) return;
+          ScrollTrigger.create({
+            trigger: rail,
+            start: 'top 65%',
+            end: 'bottom 65%',
+            scrub: true,
+            onUpdate: self => {
+              fill.style.transform = `scaleY(${self.progress.toFixed(4)})`;
+              rows.forEach((row, i) => {
+                const threshold = rows.length <= 1 ? 0 : i / (rows.length - 0.5);
+                row.classList.toggle('is-lit', self.progress >= threshold);
+              });
+            }
+          });
+        });
+
+        // Contact "Let's talk." clip reveal
+        ScrollTrigger.create({
+          trigger: '#talkWord',
+          start: 'top 85%',
+          once: true,
+          onEnter: () => talkWord && talkWord.classList.add('is-in')
+        });
+      } else {
+        // Fallback if offline/CDN blocked
+        if (talkWord) talkWord.classList.add('is-in');
+      }
+
+      // 10. Copy email feedback + live Casablanca clock
+      const copyBtn = document.getElementById('copyEmailBtn');
+      const copyStatus = document.getElementById('copyStatus');
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText('agadirmahdi07@gmail.com').then(() => {
+          copyBtn.textContent = 'Copied ✓';
+          copyStatus.textContent = 'Email address copied to your clipboard.';
+          setTimeout(() => {
+            copyBtn.textContent = 'Copy email';
+            copyStatus.textContent = '';
+          }, 2600);
+        });
+      });
+
+      function tickClock() {
+        try {
+          const t = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Africa/Casablanca',
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+          }).format(new Date());
+          document.getElementById('liveClock').textContent = `LOCAL TIME · MOROCCO · ${t} UTC+1`;
+        } catch (e) {}
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+    })();
   </script>
 </body>
-                                                                </html>
+                      </html>

@@ -478,9 +478,11 @@
       flex-direction: column;
       justify-content: space-between;
       padding: 14px 16px;
-      clip-path: inset(0 0 100% 0);
-      transition: clip-path .75s var(--ease-in-out-quart);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .45s ease;
       z-index: 1;
+      background: #141311;
     }
     .reel-item img.reel-bg {
       position: absolute;
@@ -489,19 +491,45 @@
       height: 100%;
       object-fit: cover;
       z-index: 0;
-      filter: contrast(1.06) brightness(0.76);
+      filter: contrast(1.05) brightness(0.8);
     }
     .reel-item::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(14,13,12,.38) 0%, rgba(14,13,12,.22) 38%, rgba(14,13,12,.94) 84%, rgba(14,13,12,.98) 100%);
+      background: linear-gradient(180deg, rgba(14,13,12,.16) 0%, rgba(14,13,12,.12) 45%, rgba(14,13,12,.92) 82%, rgba(14,13,12,.98) 100%);
       z-index: 1;
     }
     .reel-item > *:not(.reel-bg) { position: relative; z-index: 2; }
-    .reel-item.is-active { clip-path: inset(0 0 0 0); z-index: 3; }
-    .reel-item.is-prev { clip-path: inset(0 0 0 0); z-index: 2; }
-    .reel-top { display: flex; justify-content: space-between; font-size: 10px; color: var(--signal); letter-spacing: .1em; text-transform: uppercase; background: rgba(14,13,12,.78); padding: 4px 8px; border: 1px solid rgba(255,255,255,.08); }
+    .reel-item.is-active { opacity: 1; pointer-events: auto; z-index: 3; }
+    .reel-item--discord { background: #1a1b1e; }
+    .reel-item--discord img.reel-bg {
+      left: auto;
+      right: 12px;
+      top: 10px;
+      bottom: 10px;
+      width: 44%;
+      height: calc(100% - 20px);
+      object-fit: contain;
+      filter: none;
+    }
+    .reel-item--discord::after {
+      background: linear-gradient(90deg, rgba(18,17,16,.96) 0%, rgba(18,17,16,.88) 54%, rgba(26,27,30,.12) 100%);
+    }
+    .reel-top {
+      display: inline-flex;
+      width: fit-content;
+      max-width: 100%;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      color: var(--signal);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      background: rgba(14,13,12,.82);
+      padding: 4px 9px;
+      border: 1px solid rgba(255,255,255,.1);
+    }
     .reel-title { font-family: var(--font-display); font-size: clamp(16px, 1.5vw, 21px); font-weight: 700; line-height: 1.12; color: #f4f0e8; text-shadow: 0 2px 14px rgba(0,0,0,.95); }
     .reel-bottom {
       display: flex;
@@ -686,7 +714,7 @@
 
     .cp-screen {
       aspect-ratio: 16 / 10;
-      padding: clamp(16px, 2.2vw, 26px);
+      padding: clamp(16px, 2.2vw, 24px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -694,6 +722,33 @@
       position: relative;
       overflow: hidden;
     }
+    .cp-screen--dock {
+      padding: 0;
+      justify-content: flex-start;
+    }
+    .cp-screen--dock::after { display: none; }
+    .cp-visual-stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      background: #0a0908;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cp-visual-stage img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+    .cp-visual-stage--contain { background: #08111b; padding: 18px 24px; }
+    .cp-visual-stage--contain img { object-fit: contain; object-position: center; }
+    .cp-visual-stage--discord { background: #1a1b1e; padding: 10px 14px; justify-content: space-between; gap: 14px; }
+    .cp-info-dock {
+      background: #121110;
+      border-top: 1px solid var(--line);
+      padding: 14px 18px;
+      position: relative;
+      z-index: 2;
+    }
+    .cp-info-dock h3 { font-size: clamp(18px, 1.9vw, 25px) !important; margin-bottom: 8px !important; }
     .cp-bg-img {
       position: absolute;
       inset: 0;
@@ -760,7 +815,6 @@
     }
     .showcase-aside { grid-column: 9 / span 4; position: sticky; top: calc(var(--nav-h) + 28px); }
     .showcase-desktop {
-      aspect-ratio: 16 / 10;
       background: #141311;
       border: 1px solid var(--line);
       display: flex;
@@ -770,33 +824,50 @@
       transition: transform .5s var(--ease-out-expo);
     }
     .showcase-media:hover .showcase-desktop { transform: scale(1.012); }
-    .showcase-desktop-body .t-h1 { font-size: clamp(24px, 2.8vw, 38px); line-height: 1.04; }
-    .showcase-desktop-body {
-      flex: 1;
+    .showcase-stage-banner {
+      height: 196px;
       position: relative;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: #0c0b0a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
     }
-    .showcase-desktop-body img.desk-bg {
+    .showcase-stage-banner img.stage-photo {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.62) contrast(1.06);
+      filter: brightness(0.84) contrast(1.04);
       z-index: 0;
     }
-    .showcase-desktop-body::after {
+    .showcase-stage-banner::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(14,13,12,.35) 0%, rgba(14,13,12,.88) 100%);
+      background: linear-gradient(180deg, rgba(14,13,12,.18) 0%, rgba(14,13,12,.58) 100%);
       z-index: 1;
     }
-    .showcase-desktop-body > *:not(.desk-bg) { position: relative; z-index: 2; }
+    .showcase-stage-banner > *:not(.stage-photo) { position: relative; z-index: 2; }
+    .showcase-stage-banner--brand {
+      background: #08111b;
+    }
+    .showcase-stage-banner--brand::after { display: none; }
+    .showcase-desktop-body {
+      flex: 1;
+      position: relative;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: #141311;
+    }
+    .showcase-desktop-body .t-h1 { font-size: clamp(22px, 2.3vw, 31px); line-height: 1.08; }
+    .showcase-desktop-body::after { display: none; }
     .showcase-phone {
       position: relative;
       width: 100%;
@@ -813,11 +884,32 @@
     .phone-screen {
       flex: 1;
       border: 1px solid var(--line);
-      background: #0e0d0c;
+      background: #11100f;
       overflow: hidden;
       position: relative;
+      display: flex;
+      flex-direction: column;
     }
-    .phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .phone-screen img {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      object-fit: contain;
+      object-position: center;
+      padding: 6px;
+      background: #141210;
+    }
+    .phone-screen--discord img { background: #1a1b1e; padding: 4px; }
+    .phone-foot-cap {
+      padding: 7px 8px;
+      border-top: 1px solid var(--line);
+      background: #0e0d0c;
+      font-size: 9px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+    }
     .outline-idx { font-family: var(--font-display); font-size: clamp(44px, 5vw, 72px); line-height: .9; color: transparent; -webkit-text-stroke: 1px var(--line-strong); margin-bottom: 12px; user-select: none; }
 
     .cta-strip { margin-top: 72px; padding-top: 36px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
@@ -870,10 +962,11 @@
       margin: 12px 0 14px;
     }
     .unity-badge-card {
-      width: 118px;
-      border: 1px solid var(--line);
-      background: #0e0d0c;
-      padding: 10px 8px;
+      width: 122px;
+      border: 1px solid #000000;
+      border-bottom: 3px solid var(--signal);
+      background: #000000;
+      padding: 12px 10px 10px;
       text-align: center;
       transition: border-color .2s ease, transform .25s var(--ease-out-expo);
     }
@@ -925,16 +1018,10 @@
     }
     .brand-tile:hover { border-color: var(--signal); background: var(--surface-300); }
     .brand-tile img { max-height: 46px; width: auto; object-fit: contain; }
-    .brand-tile--hive img { max-height: 58px; }
-    .brand-tile--cyan .brand-cyan-box {
-      background: #08111b;
-      border: 1px solid #16283e;
-      padding: 7px 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .brand-tile--cyan img { max-height: 30px; }
+    .brand-tile--hive { background: #090312; }
+    .brand-tile--hive img { max-height: 60px; border-radius: 10px; }
+    .brand-tile--cyan { background: #08111b; }
+    .brand-tile--cyan img { max-height: 44px; width: auto; }
     .brand-tile span { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); text-align: center; }
 
     .talk-word { font-family: var(--font-display); font-size: clamp(54px, 14.5vw, 224px); line-height: .86; font-weight: 700; letter-spacing: -.02em; margin-bottom: 36px; overflow: hidden; }
@@ -1024,7 +1111,7 @@
         <span class="brand-icon-wrap">
           <img src="assets/mrfall-f-transparent.png" alt="MrFall F Monogram" width="22" height="22" />
         </span>
-        <span>el mehdi hamte</span>
+        <span>mr.fall</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#about" class="roll-link" data-nav="about"><span class="num">01</span><span class="roll-word">About</span></a>
@@ -1120,57 +1207,57 @@
           <div class="il-frame" data-cursor="Cycle">
             <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
             <div class="reel-stage" id="heroReel">
-              <div class="reel-item is-active" data-title="MGE MAIN STAGE" data-sub="ESPORTS PRODUCTION · 1M+ MAD">
+              <div class="reel-item is-active" data-title="MGE MAIN STAGE" data-sub="1M+ MAD CIRCUIT">
                 <img class="reel-bg" src="assets/mge-main-stage.jpg" alt="Morocco Gaming Expo Main Stage" />
-                <div class="reel-top"><span>NATIONAL CIRCUIT // 2025–2026</span><span>[01]</span></div>
+                <div class="reel-top"><span>NATIONAL CIRCUIT · 2025–2026</span><span>[01]</span></div>
                 <div>
                   <div class="reel-title">Morocco Gaming Expo &amp; National Cups</div>
                   <div class="reel-bottom"><span>QUALIFIERS + LIVE STAGE</span><span>1M+ MAD PRIZES</span></div>
                 </div>
               </div>
-              <div class="reel-item" data-title="E-DAWRY FINALS · B2R" data-sub="PRIZE CHECKS · TROPHIES">
-                <img class="reel-bg" src="assets/e-dawry-b2r-victory.jpg" alt="El Mehdi Hamte with E-Dawry Finals Checks and B2R Flag" style="object-position: center 22%;" />
-                <div class="reel-top"><span>BACK2REVENGE ESPORTS // MOROCCO</span><span>[02]</span></div>
+              <div class="reel-item" data-title="E-DAWRY FINALS" data-sub="CHAMPIONSHIP PODIUMS">
+                <img class="reel-bg" src="assets/e-dawry-b2r-victory.jpg" alt="El Mehdi Hamte with E-Dawry Finals Checks and B2R Flag" style="object-position: center 14%;" />
+                <div class="reel-top"><span>BACK2REVENGE · MOROCCO</span><span>[02]</span></div>
                 <div>
                   <div class="reel-title">Competitive Championships &amp; Roster Ops</div>
                   <div class="reel-bottom"><span>10K / 5K / 3K / 2K MAD</span><span>MULTI-TITLE WINS</span></div>
                 </div>
               </div>
-              <div class="reel-item" data-title="THE HIVE#2816 ✓ APP" data-sub="RASS DERB CUP &amp; B2R BOTS">
-                <img class="reel-bg" src="assets/the-hive-discord.png" alt="The Hive Verified Discord Bot Profile" style="object-position: center 6%;" />
-                <div class="reel-top"><span>VERIFIED DISCORD BOT // 300+ SYSTEMS</span><span>[03]</span></div>
-                <div>
-                  <div class="reel-title">The Hive — Tournament &amp; Automation Engine</div>
-                  <div class="reel-bottom"><span>RASS DERB CUP (30K DH)</span><span>PRIVILEGED INTENTS</span></div>
+              <div class="reel-item reel-item--discord" data-title="THE HIVE#2816 ✓ APP" data-sub="300+ DISCORD BOTS">
+                <img class="reel-bg" src="assets/the-hive-discord.png" alt="The Hive Verified Discord Bot Profile" />
+                <div class="reel-top"><span>VERIFIED APP · [03]</span></div>
+                <div style="max-width:54%;">
+                  <div class="reel-title">The Hive — Tournament Engine</div>
+                  <div class="reel-bottom" style="flex-direction:column; gap:2px;"><span>RASS DERB CUP (30K DH)</span><span>300+ CUSTOM BOTS</span></div>
                 </div>
               </div>
-              <div class="reel-item" data-title="RADIO MARS · GAMING" data-sub="MEDIA &amp; BROADCAST FEATURE">
-                <img class="reel-bg" src="assets/radiomars-interview-1.jpg" alt="El Mehdi Hamte on Radio Mars Makayne Ghir Gaming" />
-                <div class="reel-top"><span>MEDIA APPEARANCE // MAKAYNE GHIR GAMING</span><span>[04]</span></div>
+              <div class="reel-item" data-title="RADIO MARS · GAMING" data-sub="LIVE BROADCAST GUEST">
+                <img class="reel-bg" src="assets/radiomars-interview-1.jpg" alt="El Mehdi Hamte on Radio Mars Makayne Ghir Gaming" style="object-position: center 22%;" />
+                <div class="reel-top"><span>RADIO MARS · MAKAYNE GHIR GAMING</span><span>[04]</span></div>
                 <div>
-                  <div class="reel-title">Radio Mars Esports &amp; Game Industry Guest</div>
-                  <div class="reel-bottom"><span>MOROCCO ESPORTS VOICE</span><span>LIVE RADIO</span></div>
+                  <div class="reel-title">Esports &amp; Game Industry Guest</div>
+                  <div class="reel-bottom"><span>NATIONAL MEDIA VOICE</span><span>LIVE RADIO</span></div>
                 </div>
               </div>
               <div class="reel-item" data-title="MGI DOCUMENTARY" data-sub="MOROCCO GAMING INDUSTRY">
-                <img class="reel-bg" src="assets/mgi-documentary-interview.jpg" alt="Morocco Gaming Industry Video Interview" style="object-position: center top;" />
-                <div class="reel-top"><span>GAME DEVELOPMENT // MGI FEATURE</span><span>[05]</span></div>
+                <img class="reel-bg" src="assets/mgi-documentary-interview.jpg" alt="Morocco Gaming Industry Video Interview" style="object-position: 62% 18%;" />
+                <div class="reel-top"><span>GAME DEV FEATURE · MGI</span><span>[05]</span></div>
                 <div>
-                  <div class="reel-title">Moroccan Cultural Elements &amp; Indie Games</div>
+                  <div class="reel-title">Moroccan Heritage &amp; Indie Games</div>
                   <div class="reel-bottom"><span>UNITY · GODOT · ASHIRA</span><span>REVENGE STUDIO</span></div>
                 </div>
               </div>
-              <div class="reel-item" data-title="MGE LIVE ARENA 5V5" data-sub="COMPETITIVE STAGE MATCH">
-                <img class="reel-bg" src="assets/mge-stage-match-action.jpg" alt="Morocco Gaming Expo 5v5 Live Stage Match" />
-                <div class="reel-top"><span>LIVE TOURNAMENT STAGE // MGE</span><span>[06]</span></div>
+              <div class="reel-item" data-title="MGE 5V5 STAGE" data-sub="LIVE ARENA OPS">
+                <img class="reel-bg" src="assets/mge-stage-match-action.jpg" alt="Morocco Gaming Expo 5v5 Live Stage Match" style="object-position: center 35%;" />
+                <div class="reel-top"><span>LIVE LAN STAGE · MGE</span><span>[06]</span></div>
                 <div>
-                  <div class="reel-title">5v5 Main-Stage LAN Match Operations</div>
-                  <div class="reel-bottom"><span>STAGE REFEREE · OPS</span><span>ON-STAGE PRODUCTION</span></div>
+                  <div class="reel-title">Main-Stage 5v5 Match Operations</div>
+                  <div class="reel-bottom"><span>REFEREE &amp; STAGE OPS</span><span>ARENA PRODUCTION</span></div>
                 </div>
               </div>
             </div>
             <div class="reel-caption">
-              <span id="reelLabel">MGE MAIN STAGE · ESPORTS PRODUCTION · 1M+ MAD</span>
+              <span id="reelLabel">MGE MAIN STAGE · 1M+ MAD CIRCUIT</span>
               <div class="reel-nav">
                 <button class="reel-btn" id="reelPrev" aria-label="Previous highlight">←</button>
                 <span class="tabular" id="reelCount">01 / 06</span>
@@ -1200,8 +1287,8 @@
             <div class="about-portrait-box">
               <img src="assets/radiomars-portrait.jpg" alt="El Mehdi Hamte in B2R jersey at Radio Mars" />
               <div class="about-portrait-cap">
-                <span>EL MEHDI HAMTE · B2R</span>
-                <span>RADIO MARS STUDIO</span>
+                <span>RADIO MARS · B2R</span>
+                <span>100% GAMING</span>
               </div>
             </div>
           </div>
@@ -1209,10 +1296,10 @@
 
         <div class="about-bio t-body-lg">
           <p>
-            I'm <strong>El Mehdi Hamte (MrFall)</strong> — an Esports Operations Lead, Tournament Organizer, Unity &amp; Godot Game Developer, and Full-Stack Engineer from Morocco with <strong>9+ years of hands-on delivery</strong> across arena tournaments, commercial Discord automation, and playable game builds.
+            An Esports Operations Director, Tournament Organizer, Unity &amp; Godot Game Developer, and Full-Stack Engineer from Morocco with <strong>9+ years of hands-on delivery</strong> across arena tournaments, commercial Discord automation, and <strong>7 published game builds</strong>.
           </p>
           <p>
-            From leading national stage operations across <strong>1M+ MAD in cumulative tournament prize pools</strong> — including <strong>Morocco Gaming Expo (2025 &amp; 2026)</strong>, <strong>Al Barid Bank EZY Cups</strong>, <strong>FIFAe / eBOTOLA</strong> &amp; <strong>BOM</strong>, and winning multi-title checks with <strong>BACK2REVENGE</strong> — to building <strong>The Hive</strong> and <strong>300+ custom Discord bots</strong> scaling <strong>556,887 community members</strong>, I bridge live esports precision with real software execution.
+            From leading national stage operations across <strong>1M+ MAD in cumulative tournament prize pools</strong> (including <strong>MGE 2025 500K / MGE 2026 300K</strong>, <strong>Al Barid Bank EZY Cups — 1,733 players</strong>, <strong>FIFAe / eBOTOLA</strong> &amp; <strong>BOM — 1,455 players</strong>) to building <strong>The Hive✓</strong> and <strong>300+ custom bots</strong> scaling a flagship <strong>556,887-member hub</strong> (<strong>850K+ total community reach</strong>), I bridge competitive execution with turnkey software engineering.
           </p>
         </div>
       </div>
@@ -1299,13 +1386,16 @@
                   <span>the-hive#2816 · rass-derb-cup-bot</span>
                   <span class="tabular">02</span>
                 </div>
-                <div class="cp-screen">
-                  <img class="cp-bg-img" src="assets/the-hive-discord.png" alt="The Hive Verified Discord App" style="object-position: center 8%; transform: scale(1.06);" />
-                  <div class="cp-screen-top">
-                    <span class="cp-badge">The Hive ✓ APP · Verified</span>
-                    <img class="cp-logo-chip" src="assets/the-hive-logo.webp" alt="The Hive Logo" />
+                <div class="cp-screen cp-screen--dock">
+                  <div class="cp-visual-stage cp-visual-stage--discord">
+                    <div style="display:flex; flex-direction:column; gap:10px; max-width:52%;">
+                      <img src="assets/the-hive-logo.webp" alt="The Hive Logo" style="width:54px; height:54px; border-radius:10px;" />
+                      <span class="cp-badge" style="width:fit-content;">The Hive ✓ APP</span>
+                      <div class="t-small" style="color:#d6cfc2; font-size:11.5px;">Privileged Intents · Rass Derb Cup (30,000 DH) &amp; ★ | B2R BOTS</div>
+                    </div>
+                    <img src="assets/the-hive-discord.png" alt="The Hive Verified Discord App" style="height:100%; width:auto; max-width:46%; object-fit:contain;" />
                   </div>
-                  <div>
+                  <div class="cp-info-dock">
                     <h3>The Hive Bot · Rass Derb Cup (30,000 DH)</h3>
                     <div class="cp-tele-grid">
                       <div class="cp-tele"><span>Active Roles</span><strong>★ | B2R BOTS · RASS DERB</strong></div>
@@ -1328,7 +1418,7 @@
                   <span class="tabular">03</span>
                 </div>
                 <div class="cp-screen">
-                  <img class="cp-bg-img" src="assets/e-dawry-b2r-victory.jpg" alt="El Mehdi Hamte with B2R Flag and E-Dawry Prize Checks" />
+                  <img class="cp-bg-img" src="assets/e-dawry-b2r-victory.jpg" alt="El Mehdi Hamte with B2R Flag and E-Dawry Prize Checks" style="object-position: center 12%;" />
                   <div class="cp-screen-top">
                     <span class="cp-badge">Founder &amp; CEO · Championships</span>
                     <img class="cp-logo-chip" src="assets/b2r-bull-shield-emblem.png" alt="B2R Bull Shield Emblem" />
@@ -1383,16 +1473,15 @@
                   <span>revenge-studio · ashira · mrfall1.itch.io</span>
                   <span class="tabular">05</span>
                 </div>
-                <div class="cp-screen">
-                  <img class="cp-bg-img" src="assets/b2r-studio-3d-pedestal.jpg" alt="BACK 2 REVENGE STUDIO Holographic Emblem" />
-                  <div class="cp-screen-top">
-                    <span class="cp-badge">BACK 2 REVENGE STUDIO · Unity &amp; Godot</span>
-                    <img class="cp-logo-chip" src="assets/b2r-shield-white-emblem.png" alt="B2R Studio Shield Emblem" />
+                <div class="cp-screen cp-screen--dock">
+                  <div class="cp-visual-stage">
+                    <img src="assets/b2r-studio-3d-pedestal.jpg" alt="BACK 2 REVENGE STUDIO Holographic Emblem" style="object-position: center 35%;" />
+                    <img class="cp-logo-chip" src="assets/b2r-shield-white-emblem.png" alt="B2R Studio Shield Emblem" style="position:absolute; top:12px; right:12px; width:auto;" />
                   </div>
-                  <div>
+                  <div class="cp-info-dock">
                     <h3>REVENGE / Ashira Studio &amp; MGI Game Dev</h3>
                     <div class="cp-tele-grid">
-                      <div class="cp-tele"><span>Shipped Prototypes</span><strong>Rembo V · New Vision · VEGAS</strong></div>
+                      <div class="cp-tele"><span>7 Shipped Games</span><strong>What's Popping? · New Vision · VEGAS</strong></div>
                       <div class="cp-tele"><span>Cultural Vision</span><strong>Moroccan Heritage Games</strong></div>
                     </div>
                   </div>
@@ -1411,17 +1500,16 @@
                   <span>github.com/mr-fall · 1337 · zone01 · ai</span>
                   <span class="tabular">06</span>
                 </div>
-                <div class="cp-screen">
-                  <img class="cp-bg-img" src="assets/mrfall-wordmark-cyan-wide.jpg" alt="MR.FALL Cyan Wordmark" style="object-fit: cover; filter: brightness(0.92);" />
-                  <div class="cp-screen-top">
-                    <span class="cp-badge">Systems · C / Go / Gemini AI</span>
-                    <img class="cp-logo-chip" src="assets/mrfall-f-cyan-icon.jpg" alt="MR.FALL Cyan F Emblem" style="padding: 2px;" />
+                <div class="cp-screen cp-screen--dock">
+                  <div class="cp-visual-stage cp-visual-stage--contain">
+                    <img src="assets/mrfall-wordmark-cyan-wide.jpg" alt="MR.FALL Cyan Wordmark" />
+                    <img class="cp-logo-chip" src="assets/mrfall-f-cyan-icon.jpg" alt="MR.FALL Cyan F Emblem" style="position:absolute; top:12px; right:12px; width:auto; padding:2px;" />
                   </div>
-                  <div>
+                  <div class="cp-info-dock">
                     <h3>Huffman Compression, 1337 Piscine &amp; tooba-bot AI</h3>
                     <div class="cp-tele-grid">
-                      <div class="cp-tele"><span>tooba-bot.v0.1</span><strong>Google Gemini AI (Python)</strong></div>
-                      <div class="cp-tele"><span>UIR &amp; 42 Training</span><strong>Huffman · C · Go · FastAPI</strong></div>
+                      <div class="cp-tele"><span>GitHub (14 Repos)</span><strong>Zone01 Go · 1337 C · Unity C#</strong></div>
+                      <div class="cp-tele"><span>tooba-bot &amp; AI-900</span><strong>Google Gemini AI · 933/1000</strong></div>
                     </div>
                   </div>
                 </div>
@@ -1434,8 +1522,8 @@
           <div class="cp-details-wrap" id="cpDetailsWrap">
             <div class="cp-details" data-active="true">
               <h4>EZY Cups &amp; Morocco Gaming Expo</h4>
-              <p>1M+ MAD in cumulative national LAN &amp; online tournament delivery, including Morocco Gaming Expo 2025–2026 &amp; Al Barid Bank EZY Cups.</p>
-              <a href="https://www.start.gg/user/ae15e5a9" target="_blank" rel="noopener" class="il-btn" data-cursor="Open">Start.gg Profile</a>
+              <p>1M+ MAD in cumulative national LAN &amp; online tournament delivery (MGE 2025 500K / 2026 300K &amp; Al Barid Bank EZY 1,733 players).</p>
+              <a href="https://www.linkedin.com/in/mehdi-hamet/details/featured/" target="_blank" rel="noopener" class="il-btn" data-cursor="LinkedIn">MGE &amp; EZY Credits ↗</a>
             </div>
             <div class="cp-details" data-active="false">
               <h4>The Hive#2816 ✓ APP · Rass Derb Cup</h4>
@@ -1444,13 +1532,13 @@
             </div>
             <div class="cp-details" data-active="false">
               <h4>BACK2REVENGE &amp; E-Dawry Finals</h4>
-              <p>Multi-title trophy &amp; prize-check runs alongside FIFAe observer workflows, BOM refereeing, and GEEK Maroc ops.</p>
+              <p>Lgaming #1 Team in Morocco (2024), E-Dawry podiums, FIFAe Africa Observer, and INWI BOM Referee (1,455 players).</p>
               <a href="https://www.linkedin.com/in/mehdi-hamet" target="_blank" rel="noopener" class="il-btn" data-cursor="LinkedIn">LinkedIn Experience</a>
             </div>
             <div class="cp-details" data-active="false">
               <h4>Arena Production &amp; Radio Mars</h4>
-              <p>Scaled KOD THE BEST to 556,887 members (159,450 concurrent) and featured live on Radio Mars Makayne Ghir Gaming.</p>
-              <a href="https://stackoverflow.com/users/27289813/el-mehdi-hamte" target="_blank" rel="noopener" class="il-btn" data-cursor="Stack">Developer Profile</a>
+              <p>Scaled flagship community to 556,887 members (850K+ total reach) and featured live on Radio Mars Makayne Ghir Gaming.</p>
+              <a href="https://github.com/mr-fall" target="_blank" rel="noopener" class="il-btn" data-cursor="GitHub">GitHub (14 Repos) ↗</a>
             </div>
             <div class="cp-details" data-active="false">
               <h4>REVENGE / Ashira Studio &amp; MGI</h4>
@@ -1502,28 +1590,31 @@
                 <span>The Hive#2816 {/} · Verified Discord App</span>
                 <span>B2R BOTS</span>
               </div>
-              <div class="showcase-desktop-body">
-                <img class="desk-bg" src="assets/mrfall-wordmark.png" alt="MR.FALL Banner" style="filter: brightness(0.45);" />
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
-                  <img src="assets/the-hive-logo.webp" alt="The Hive Logo" style="width:74px; height:74px; border:1px solid var(--line-strong);" />
-                  <span class="cp-badge">✓ APP · VERIFIED INTENTS</span>
+              <div class="showcase-stage-banner showcase-stage-banner--brand">
+                <img src="assets/mrfall-wordmark.png" alt="MR.FALL Banner" style="height:56px; width:auto; object-fit:contain;" />
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <img src="assets/the-hive-logo.webp" alt="The Hive Logo" style="width:60px; height:60px; border-radius:10px; border:1px solid var(--line-strong);" />
+                  <span class="cp-badge">✓ APP VERIFIED</span>
                 </div>
-                <div style="margin:auto 0; padding:14px 0;">
+              </div>
+              <div class="showcase-desktop-body">
+                <div>
                   <div class="t-h1" style="margin-bottom:8px;">The Hive &amp; Rass Derb Cup Bot</div>
-                  <p class="t-small" style="color:#d6cfc2; max-width:500px;">
-                    Command center &amp; verified bot engine (`The Hive#2816 {/}`) powering ★ | B2R BOTS, 300+ custom client systems, and 30,000 DH Rass Derb Cup lobbies.
+                  <p class="t-small" style="color:#d6cfc2;">
+                    Verified Discord bot engine (<code>The Hive#2816 {/}</code>) powering ★ | B2R BOTS, 300+ custom client automation systems, and 30,000 DH Rass Derb Cup qualifiers.
                   </p>
                 </div>
-                <div class="cp-tele-grid" style="max-width:520px;">
-                  <div class="cp-tele"><span>Discord Badge</span><strong>✓ APP · {/} Commands</strong></div>
-                  <div class="cp-tele"><span>Peak Ecosystem</span><strong>556,887 Members</strong></div>
+                <div class="cp-tele-grid">
+                  <div class="cp-tele"><span>Discord Status</span><strong>✓ APP · Privileged Intents</strong></div>
+                  <div class="cp-tele"><span>Peak Flagship Scale</span><strong>556,887 Members</strong></div>
                 </div>
               </div>
             </div>
             <div class="showcase-phone" data-phone>
               <div class="phone-notch"></div>
-              <div class="phone-screen">
-                <img src="assets/the-hive-discord.png" alt="The Hive Verified Discord Bot Card" style="object-position: center 12%;" />
+              <div class="phone-screen phone-screen--discord">
+                <img src="assets/the-hive-discord.png" alt="The Hive Verified Discord Bot Card" />
+                <div class="phone-foot-cap">The Hive#2816 · VERIFIED APP</div>
               </div>
             </div>
           </div>
@@ -1541,7 +1632,7 @@
             </div>
             <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
               <a href="https://github.com/mr-fall/Rass-Derb-Cup-Discord-Bot" target="_blank" rel="noopener" class="il-btn il-btn--red" data-cursor="GitHub">View source</a>
-              <a href="https://hitmarker.net/el-mehdi-hamte" target="_blank" rel="noopener" class="u-line t-small">Hitmarker CV ↗</a>
+              <a href="https://hitmarker.net/el-mehdi-hamte" target="_blank" rel="noopener" class="u-line t-small">Hitmarker ↗</a>
             </div>
           </div>
         </article>
@@ -1556,20 +1647,20 @@
                 <span>national-lan-stages · radio-mars-broadcast</span>
                 <span>MOROCCO ESPORTS</span>
               </div>
+              <div class="showcase-stage-banner">
+                <img class="stage-photo" src="assets/arena-esports-stage.jpg" alt="Esports Arena Stage" />
+                <img src="assets/back2revenge-logo.png" alt="BACK2REVENGE Logo" style="height:38px; width:auto;" />
+                <span class="cp-badge">STAGE + BROADCAST</span>
+              </div>
               <div class="showcase-desktop-body">
-                <img class="desk-bg" src="assets/arena-esports-stage.jpg" alt="Esports Arena Stage" />
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
-                  <img src="assets/back2revenge-logo.png" alt="BACK2REVENGE Logo" style="height:42px; width:auto;" />
-                  <span class="cp-badge">STAGE + BROADCAST</span>
-                </div>
-                <div style="margin:auto 0;">
+                <div>
                   <div class="t-h1" style="margin-bottom:8px;">Arenas, Stage Ops &amp; Radio Mars</div>
-                  <p class="t-small" style="color:#d6cfc2; max-width:500px;">
-                    From packed LAN finals at Morocco Gaming Expo and NBS arenas to live broadcast guest commentary on Radio Mars (Makayne Ghir Gaming).
+                  <p class="t-small" style="color:#d6cfc2;">
+                    National LAN execution at Morocco Gaming Expo (500K / 300K MAD), Al Barid Bank EZY Cups (1,733 players), FIFAe Africa Observer, and live Radio Mars commentary.
                   </p>
                 </div>
-                <div class="cp-tele-grid" style="max-width:520px;">
-                  <div class="cp-tele"><span>National Circuits</span><strong>EZY Cups · MGE · BOM</strong></div>
+                <div class="cp-tele-grid">
+                  <div class="cp-tele"><span>National Circuits</span><strong>MGE · EZY · BOM (1M+ MAD)</strong></div>
                   <div class="cp-tele"><span>Broadcast Media</span><strong>Radio Mars 100% Gaming</strong></div>
                 </div>
               </div>
@@ -1577,7 +1668,8 @@
             <div class="showcase-phone" data-phone>
               <div class="phone-notch"></div>
               <div class="phone-screen">
-                <img src="assets/radiomars-interview-2.jpg" alt="El Mehdi Hamte live on Radio Mars studio" style="object-position: 28% 18%;" />
+                <img src="assets/radiomars-interview-2.jpg" alt="El Mehdi Hamte live on Radio Mars studio" />
+                <div class="phone-foot-cap">RADIO MARS · LIVE STUDIO</div>
               </div>
             </div>
           </div>
@@ -1586,7 +1678,7 @@
             <div class="t-label" style="color:var(--signal); margin-bottom:8px;">ESPORTS STAGE &amp; MEDIA</div>
             <h3 class="t-h2" style="margin-bottom:14px;">Live LANs &amp; Radio Mars</h3>
             <p class="t-small" style="color:var(--text-muted); margin-bottom:18px;">
-              Bridging competitive tournament operations (FIFAe / eBOTOLA, Al Barid Bank EZY, GEEK Maroc) with player leadership at BACK2REVENGE and national gaming radio interviews.
+              Bridging competitive tournament operations (FIFAe / eBOTOLA, Al Barid Bank EZY, BOM Referee, GEEK Maroc) with BACK2REVENGE leadership and national gaming radio interviews.
             </p>
             <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:22px;">
               <span class="il-tag">LAN Production</span>
@@ -1594,7 +1686,7 @@
               <span class="il-tag">Radio Mars</span>
             </div>
             <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
-              <a href="https://www.start.gg/user/ae15e5a9" target="_blank" rel="noopener" class="il-btn il-btn--red" data-cursor="Open">Start.gg Profile</a>
+              <a href="https://www.linkedin.com/in/mehdi-hamet/details/featured/" target="_blank" rel="noopener" class="il-btn il-btn--red" data-cursor="LinkedIn">Event Proof ↗</a>
               <a href="https://www.faceit.com/en/players/MrFall1" target="_blank" rel="noopener" class="u-line t-small">FACEIT ↗</a>
             </div>
           </div>
@@ -1610,28 +1702,29 @@
                 <span>revenge-studio · ashira · moroccogamingindustry.ma</span>
                 <span>GAME DEV</span>
               </div>
+              <div class="showcase-stage-banner">
+                <img class="stage-photo" src="assets/mgi-documentary-interview.jpg" alt="MGI Documentary Interview" style="object-position: 62% 20%;" />
+                <img src="assets/revenge-studio-logo.png" alt="REVENGE STUDIO Logo" style="height:36px; width:auto;" />
+                <span class="cp-badge">MGI FEATURE · 7 GAMES</span>
+              </div>
               <div class="showcase-desktop-body">
-                <img class="desk-bg" src="assets/mgi-documentary-interview.jpg" alt="MGI Documentary Interview" style="object-position: center top;" />
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
-                  <img src="assets/revenge-studio-logo.png" alt="REVENGE STUDIO Logo" style="height:40px; width:auto;" />
-                  <span class="cp-badge">MGI FEATURE · JAM BUILDS</span>
-                </div>
-                <div style="margin:auto 0;">
+                <div>
                   <div class="t-h1" style="margin-bottom:8px;">REVENGE &amp; Ashira Game Studio</div>
-                  <p class="t-small" style="color:#d6cfc2; max-width:500px;">
-                    Featured on Morocco Gaming Industry speaking on integrating Moroccan cultural elements into games, backed by 6+ shipped jam builds (Rembo V, New Vision, VEGAS).
+                  <p class="t-small" style="color:#d6cfc2;">
+                    Featured on Morocco Gaming Industry on cultural heritage in games, backed by 7 published jam builds (What's Popping? GGJ '25, New Vision, Bubble Rush, VEGAS, RemboV).
                   </p>
                 </div>
-                <div class="cp-tele-grid" style="max-width:520px;">
+                <div class="cp-tele-grid">
                   <div class="cp-tele"><span>Engines</span><strong>Unity C# · Godot · Unreal</strong></div>
-                  <div class="cp-tele"><span>E-Dawry Trophies</span><strong>20,000+ MAD Combined</strong></div>
+                  <div class="cp-tele"><span>E-Dawry Trophies</span><strong>10K / 5K / 3K / 2K MAD</strong></div>
                 </div>
               </div>
             </div>
             <div class="showcase-phone" data-phone>
               <div class="phone-notch"></div>
               <div class="phone-screen">
-                <img src="assets/e-dawry-b2r-victory.jpg" alt="B2R Flag and E-Dawry Checks" style="object-position: center center;" />
+                <img src="assets/e-dawry-b2r-victory.jpg" alt="B2R Flag and E-Dawry Checks" />
+                <div class="phone-foot-cap">E-DAWRY FINALS PODIUMS</div>
               </div>
             </div>
           </div>
@@ -1640,15 +1733,15 @@
             <div class="t-label" style="color:var(--signal); margin-bottom:8px;">GAME DEV · MGI · B2R</div>
             <h3 class="t-h2" style="margin-bottom:14px;">Studios, Jams &amp; Podiums</h3>
             <p class="t-small" style="color:var(--text-muted); margin-bottom:18px;">
-              Co-Founder at Ashira Studio &amp; Founder at BACK2REVENGE / REVENGE STUDIO — uniting Moroccan competitive rosters, E-Dawry podiums, and playable indie builds on itch.io.
+              Co-Founder at Ashira Studio &amp; Founder at BACK2REVENGE / REVENGE STUDIO (voted Lgaming #1 Best Esports Team in Morocco 2024) — uniting competitive rosters and 7 indie builds on itch.io.
             </p>
             <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:22px;">
               <span class="il-tag">Unity C#</span>
               <span class="il-tag">Godot</span>
-              <span class="il-tag">itch.io</span>
+              <span class="il-tag">7 itch.io Games</span>
             </div>
             <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
-              <a href="https://mrfall1.itch.io/" target="_blank" rel="noopener" class="il-btn il-btn--red" data-cursor="Play">Play on itch.io</a>
+              <a href="https://mrfall1.itch.io/" target="_blank" rel="noopener" class="il-btn il-btn--red" data-cursor="Play">Play 7 Games ↗</a>
               <a href="https://github.com/mr-fall/New-Vision-Game" target="_blank" rel="noopener" class="u-line t-small">New Vision Repo ↗</a>
             </div>
           </div>
@@ -1954,9 +2047,9 @@
           <div class="rail-date t-label">2023 – 2026</div>
           <div class="rail-node" aria-hidden="true"></div>
           <div class="rail-content">
-            <h3 class="t-h3">HP/edX Esports Management · Foundational C# · Python 3</h3>
-            <div class="rail-org">HP/edX · Microsoft / freeCodeCamp · University of Michigan</div>
-            <a href="https://www.credly.com/users/el-mehdi-hamte" target="_blank" rel="noopener" class="u-line t-small">View all Credly badges ↗</a>
+            <h3 class="t-h3">HP/edX Esports Management · Foundational C# · Python 3 · UIR &amp; AUB SAIL</h3>
+            <div class="rail-org">HP/edX · Microsoft / freeCodeCamp · University of Michigan · Columbia / AUB</div>
+            <div class="t-small" style="color:var(--text-muted);">Also speaker/jury at DevFest El Jadida 2025, World of Game Design (UIR), Campfire Hackathon &amp; Akira Insights. <a href="https://www.credly.com/users/el-mehdi-hamte" target="_blank" rel="noopener" class="u-line" style="color:var(--text);">Verify 5 PMI/MS/Unity Badges on Credly ↗</a></div>
           </div>
         </li>
       </ol>
@@ -1982,8 +2075,8 @@
           <span>BACK2REVENGE ESPORTS</span>
         </div>
         <div class="brand-tile">
-          <img src="assets/b2r-studio-3d-pedestal.jpg" alt="BACK 2 REVENGE STUDIO 3D Pedestal" style="max-height: 54px; border: 1px solid var(--line);" />
-          <span>BACK 2 REVENGE STUDIO 3D</span>
+          <img src="assets/b2r-studio-wide-white.png" alt="BACK 2 REVENGE STUDIO" />
+          <span>BACK 2 REVENGE STUDIO</span>
         </div>
         <div class="brand-tile">
           <img src="assets/revenge-studio-logo.png" alt="REVENGE STUDIO" />
@@ -1994,9 +2087,7 @@
           <span>THE HIVE ✓ BOT ENGINE</span>
         </div>
         <div class="brand-tile brand-tile--cyan">
-          <div class="brand-cyan-box">
-            <img src="assets/mrfall-wordmark-cyan.png" alt="MR.FALL Cyan Wordmark" />
-          </div>
+          <img src="assets/mrfall-wordmark-cyan.png" alt="MR.FALL Cyan Wordmark" />
           <span>MR.FALL PERSONAL BRAND</span>
         </div>
       </div>
@@ -2020,13 +2111,13 @@
           <div class="t-label" style="color:var(--text-muted);">ELSEWHERE</div>
           <div class="else-grid">
             <a class="else-btn" href="https://www.linkedin.com/in/mehdi-hamet" target="_blank" rel="noopener" data-cursor="Open">LinkedIn <span>↗</span></a>
-            <a class="else-btn" href="https://github.com/mr-fall" target="_blank" rel="noopener" data-cursor="GitHub">GitHub <span>↗</span></a>
+            <a class="else-btn" href="https://github.com/mr-fall" target="_blank" rel="noopener" data-cursor="GitHub">GitHub (14 Repos) <span>↗</span></a>
+            <a class="else-btn" href="https://mrfall1.itch.io/" target="_blank" rel="noopener" data-cursor="Play">itch.io (7 Games) <span>↗</span></a>
+            <a class="else-btn" href="https://www.credly.com/users/el-mehdi-hamte" target="_blank" rel="noopener" data-cursor="Verify">Credly (5 Badges) <span>↗</span></a>
             <a class="else-btn" href="https://hitmarker.net/el-mehdi-hamte" target="_blank" rel="noopener" data-cursor="Open">Hitmarker <span>↗</span></a>
-            <a class="else-btn" href="https://www.credly.com/users/el-mehdi-hamte" target="_blank" rel="noopener" data-cursor="Verify">Credly <span>↗</span></a>
-            <a class="else-btn" href="https://mrfall1.itch.io/" target="_blank" rel="noopener" data-cursor="Play">itch.io <span>↗</span></a>
-            <a class="else-btn" href="https://stackoverflow.com/users/27289813/el-mehdi-hamte" target="_blank" rel="noopener" data-cursor="Stack">Stack Overflow <span>↗</span></a>
-            <a class="else-btn" href="https://www.start.gg/user/ae15e5a9" target="_blank" rel="noopener" data-cursor="Open">Start.gg <span>↗</span></a>
+            <a class="else-btn" href="https://x.com/1Mrfall" target="_blank" rel="noopener" data-cursor="Open">X (@1Mrfall) <span>↗</span></a>
             <a class="else-btn" href="https://www.faceit.com/en/players/MrFall1" target="_blank" rel="noopener" data-cursor="Open">FACEIT <span>↗</span></a>
+            <a class="else-btn" href="https://stackoverflow.com/users/27289813/el-mehdi-hamte" target="_blank" rel="noopener" data-cursor="Stack">Stack Overflow <span>↗</span></a>
           </div>
         </div>
       </div>
@@ -2180,19 +2271,16 @@
       if (closeCvBtn && cvModal) closeCvBtn.addEventListener('click', () => cvModal.close());
       if (cvModal) cvModal.addEventListener('click', e => { if (e.target === cvModal) cvModal.close(); });
 
-      // 6. Hero Clip-Path Reel
+      // 6. Hero Crossfade Reel (clean opacity swap, zero mid-wipe bleed)
       const reelItems = Array.from(document.querySelectorAll('#heroReel .reel-item'));
       const reelLabel = document.getElementById('reelLabel');
       const reelCount = document.getElementById('reelCount');
       let reelIdx = 0;
       function setReel(next) {
         if (!reelItems.length) return;
-        const prevIdx = reelIdx;
         reelIdx = (next + reelItems.length) % reelItems.length;
         reelItems.forEach((el, i) => {
-          el.classList.remove('is-active', 'is-prev');
-          if (i === prevIdx) el.classList.add('is-prev');
-          if (i === reelIdx) el.classList.add('is-active');
+          el.classList.toggle('is-active', i === reelIdx);
         });
         reelLabel.textContent = `${reelItems[reelIdx].dataset.title} · ${reelItems[reelIdx].dataset.sub}`;
         reelCount.textContent = `0${reelIdx + 1} / 0${reelItems.length}`;

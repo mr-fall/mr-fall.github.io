@@ -514,7 +514,7 @@
       filter: none;
     }
     .reel-item--discord::after {
-      background: linear-gradient(90deg, rgba(18,17,16,.96) 0%, rgba(18,17,16,.88) 54%, rgba(26,27,30,.12) 100%);
+      background: linear-gradient(90deg, rgba(18,17,16,.96) 0%, rgba(18,17,16,.86) 50%, rgba(26,27,30,0) 64%);
     }
     .reel-top {
       display: inline-flex;
@@ -737,9 +737,9 @@
       align-items: center;
       justify-content: center;
     }
-    .cp-visual-stage img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
-    .cp-visual-stage--contain { background: #08111b; padding: 18px 24px; }
-    .cp-visual-stage--contain img { object-fit: contain; object-position: center; }
+    .cp-visual-stage > img:not(.cp-logo-chip) { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+    .cp-visual-stage--contain { background: #0b1828; padding: 18px 24px; }
+    .cp-visual-stage--contain > img:not(.cp-logo-chip) { object-fit: contain; object-position: center; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%); }
     .cp-visual-stage--discord { background: #1a1b1e; padding: 10px 14px; justify-content: space-between; gap: 14px; }
     .cp-info-dock {
       background: #121110;
@@ -1020,7 +1020,7 @@
     .brand-tile img { max-height: 46px; width: auto; object-fit: contain; }
     .brand-tile--hive { background: #090312; }
     .brand-tile--hive img { max-height: 60px; border-radius: 10px; }
-    .brand-tile--cyan { background: #08111b; }
+    .brand-tile--cyan { background: #0b1828; }
     .brand-tile--cyan img { max-height: 44px; width: auto; }
     .brand-tile span { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); text-align: center; }
 
@@ -1548,7 +1548,7 @@
             <div class="cp-details" data-active="false">
               <h4>MR.FALL · Systems &amp; Gemini AI</h4>
               <p>C systems (1337 Piscine), Go (Zone01), UIR Huffman Compression, and Google Gemini AI workflows in Python.</p>
-              <a href="https://github.com/mr-fall" target="_blank" rel="noopener" class="il-btn" data-cursor="GitHub">Explore GitHub</a>
+              <a href="https://github.com/mr-fall" target="_blank" rel="noopener" class="il-btn" data-cursor="GitHub">GitHub (14 Repos) ↗</a>
             </div>
           </div>
 
@@ -2078,9 +2078,9 @@
           <img src="assets/b2r-studio-wide-white.png" alt="BACK 2 REVENGE STUDIO" />
           <span>BACK 2 REVENGE STUDIO</span>
         </div>
-        <div class="brand-tile">
-          <img src="assets/revenge-studio-logo.png" alt="REVENGE STUDIO" />
-          <span>REVENGE GAME STUDIO</span>
+        <div class="brand-tile brand-tile--cyan">
+          <img src="assets/mrfall-f-cyan-icon.jpg" alt="MR.FALL Cyan Monogram" style="max-height: 54px; border-radius: 10px;" />
+          <span>MR.FALL EMBLEM</span>
         </div>
         <div class="brand-tile brand-tile--hive">
           <img src="assets/the-hive-logo.webp" alt="The Hive App" />

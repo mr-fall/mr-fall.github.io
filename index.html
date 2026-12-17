@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>el mehdi hamte (mrfall) — esports ops lead &amp; game / full-stack engineer</title>
-  <meta name="description" content="El Mehdi Hamte (MrFall): Esports Operations Lead, Unity &amp; Godot Game Developer, and Discord/Full-Stack Engineer (The Hive, BACK2REVENGE, REVENGE STUDIO, Ashira Studio). 9+ years, 556,887 community scale, 300+ custom bots." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>el mehdi hamte (mrfall) — head of esports, ops director &amp; game / full-stack engineer</title>
+  <meta name="description" content="El Mehdi Hamte (MrFall): Head of Esports, Operations Director, Unity &amp; Godot Game Developer, and Discord/Full-Stack Engineer (1M+ MAD Prize Pools, The Hive, 556K+ Scale, 300+ Bots)." />
   <meta name="author" content="El Mehdi Hamte" />
   <link rel="canonical" href="https://mr-fall.github.io/" />
   <link rel="icon" type="image/png" href="assets/mrfall-f-icon.png" />
@@ -88,7 +88,7 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     ::selection { background: var(--color-brand-red); color: var(--color-on-signal); }
-    html { background: #0e0d0c; scroll-behavior: auto; }
+    html { background: #0e0d0c; scroll-behavior: auto; scroll-padding-top: calc(var(--nav-h) + 12px); }
     html.lenis, html.lenis body { height: auto; }
     .lenis.lenis-smooth { scroll-behavior: auto !important; }
     body {
@@ -98,11 +98,17 @@
       background: #0e0d0c;
       color: #f4f0e8;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      overflow-x: clip;
     }
     img { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+    :focus { outline: none; }
+    :focus-visible { outline: 2px solid var(--color-brand-red); outline-offset: 3px; }
 
     /* Custom inverted pointer cursor */
     @media (hover: hover) and (pointer: fine) {
@@ -309,11 +315,97 @@
       height: 5px;
       background: var(--signal);
     }
-    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 34px); }
+    .nav-links { display: flex; align-items: center; gap: clamp(12px, 1.8vw, 28px); }
+    .nav-cv-btn {
+      padding: 7px 13px;
+      border: 1px solid var(--color-brand-red);
+      background: rgba(193, 39, 45, .14);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background-color .2s ease, transform .2s var(--ease-out-expo);
+    }
+    .nav-cv-btn:hover { background: var(--color-brand-red); color: var(--color-on-signal); transform: translateY(-1px); }
+    .nav-mobile-actions { display: none; align-items: center; gap: 8px; }
+    .nav-burger {
+      width: 38px; height: 34px;
+      border: 1px solid var(--line);
+      background: var(--surface-200);
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    }
+    .nav-burger span { width: 16px; height: 1.5px; background: var(--text); transition: transform .25s ease, opacity .25s ease; }
+    .mobile-drawer {
+      position: fixed;
+      inset: var(--nav-h) 0 0 0;
+      z-index: 95;
+      background: rgba(14, 13, 12, .98);
+      backdrop-filter: blur(12px);
+      padding: 28px var(--gutter) calc(28px + env(safe-area-inset-bottom, 0px));
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+      opacity: 0; pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity .25s ease, transform .25s var(--ease-out-expo);
+    }
+    .mobile-drawer.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .mobile-drawer-links { display: flex; flex-direction: column; }
+    .mobile-drawer-link {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 4px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .mobile-drawer-link span { font-family: var(--font-mono); font-size: 12px; color: var(--signal); }
+
+    /* Executive CV Dialog Modal */
+    dialog.cv-dialog {
+      margin: auto;
+      width: min(94vw, 960px);
+      max-height: 92dvh;
+      background: #141311;
+      color: #f4f0e8;
+      border: 1px solid #3c3832;
+      padding: 0;
+      box-shadow: 0 32px 96px rgba(0, 0, 0, .82);
+    }
+    dialog.cv-dialog::backdrop {
+      background: rgba(8, 8, 7, .78);
+      backdrop-filter: blur(6px);
+    }
+    .cv-modal-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #2e2b27;
+      background: #181715;
+    }
+    .cv-modal-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .cv-modal-frame-wrap {
+      height: min(74dvh, 720px);
+      background: #0e0d0c;
+      position: relative;
+      display: flex; flex-direction: column;
+    }
+    .cv-modal-frame-wrap iframe { width: 100%; height: 100%; border: none; background: #fff; flex: 1; }
+    .cv-mobile-summary {
+      display: none;
+      padding: 20px;
+      overflow-y: auto;
+      gap: 12px;
+      flex-direction: column;
+    }
+    @media (max-width: 768px) {
+      .cv-modal-frame-wrap iframe { display: none; }
+      .cv-mobile-summary { display: flex; }
+    }
 
     /* HERO */
     .hero {
       min-height: 100svh;
+      min-height: 100dvh;
       padding-top: var(--nav-h);
       display: flex;
       flex-direction: column;
@@ -325,37 +417,53 @@
     .hero-meta-bar {
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      padding: 15px 0;
+      padding: 12px 0;
       color: var(--text-muted);
+      position: relative;
+      z-index: 2;
     }
-    .hero-meta-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .hero-meta-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
     .hero-grid-bg {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background-image: linear-gradient(to right, rgba(46, 43, 39, .24) 1px, transparent 1px);
-      background-size: 25% 100%;
+      background-image:
+        radial-gradient(58% 54% at 78% 46%, rgba(193, 39, 45, .13), transparent 70%),
+        radial-gradient(42% 45% at 20% 60%, rgba(244, 240, 232, .035), transparent 70%),
+        linear-gradient(to right, rgba(46, 43, 39, .24) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 25% 100%;
     }
     .hero-body {
       flex: 1;
       display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 36px 0 clamp(28px, 4.5vh, 48px);
-      gap: 24px;
+      align-items: center;
+      padding: clamp(24px, 4vh, 48px) 0;
       position: relative;
       z-index: 2;
     }
 
-    /* Hero floating clip-path reel with real photography */
-    .hero-reel-row {
+    /* Hero 12-Col Balanced Editorial Split */
+    .hero-main-grid {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 24px;
-      align-items: end;
-      margin-top: auto;
+      gap: 28px clamp(20px, 2.5vw, 36px);
+      align-items: center;
     }
-    .hero-reel-wrap { grid-column: 8 / span 5; }
+    .hero-left-col { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .hero-reel-wrap { grid-column: 8 / span 5; min-width: 0; }
+    .hero-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-kpi strong { display: block; font-family: var(--font-display); font-size: clamp(18px, 1.8vw, 24px); line-height: 1.05; color: var(--text); }
+    .hero-kpi strong em { font-style: normal; color: var(--signal); }
+    .hero-kpi span { display: block; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); margin-top: 2px; }
+    .hero-cta-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .reel-stage {
       position: relative;
       aspect-ratio: 16 / 10;
@@ -387,14 +495,14 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(14,13,12,.35) 0%, rgba(14,13,12,.22) 45%, rgba(14,13,12,.92) 100%);
+      background: linear-gradient(180deg, rgba(14,13,12,.38) 0%, rgba(14,13,12,.22) 38%, rgba(14,13,12,.94) 84%, rgba(14,13,12,.98) 100%);
       z-index: 1;
     }
     .reel-item > *:not(.reel-bg) { position: relative; z-index: 2; }
     .reel-item.is-active { clip-path: inset(0 0 0 0); z-index: 3; }
     .reel-item.is-prev { clip-path: inset(0 0 0 0); z-index: 2; }
-    .reel-top { display: flex; justify-content: space-between; font-size: 10px; color: var(--signal); letter-spacing: .1em; text-transform: uppercase; background: rgba(14,13,12,.72); padding: 4px 8px; border: 1px solid rgba(255,255,255,.08); }
-    .reel-title { font-family: var(--font-display); font-size: clamp(17px, 1.6vw, 22px); font-weight: 700; line-height: 1.12; color: #f4f0e8; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+    .reel-top { display: flex; justify-content: space-between; font-size: 10px; color: var(--signal); letter-spacing: .1em; text-transform: uppercase; background: rgba(14,13,12,.78); padding: 4px 8px; border: 1px solid rgba(255,255,255,.08); }
+    .reel-title { font-family: var(--font-display); font-size: clamp(16px, 1.5vw, 21px); font-weight: 700; line-height: 1.12; color: #f4f0e8; text-shadow: 0 2px 14px rgba(0,0,0,.95); }
     .reel-bottom {
       display: flex;
       justify-content: space-between;
@@ -408,15 +516,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding-top: 10px;
       font-size: 11px;
       letter-spacing: .07em;
       color: var(--text-muted);
       text-transform: uppercase;
     }
-    .reel-nav { display: inline-flex; align-items: center; gap: 6px; }
+    .reel-caption > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .reel-nav { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; white-space: nowrap; }
     .reel-btn {
-      width: 24px; height: 24px;
+      width: 26px; height: 26px;
       border: 1px solid var(--line);
       display: inline-flex; align-items: center; justify-content: center;
       font-size: 11px; color: var(--text-muted);
@@ -424,15 +534,14 @@
     }
     .reel-btn:hover { border-color: var(--signal); color: var(--text); }
 
-    .hero-name-col { grid-column: 1 / span 12; }
     .code-badge {
       display: inline-block;
+      width: fit-content;
       background: var(--surface-200);
       border: 1px solid var(--line);
       color: var(--text-muted);
       font-size: 11px;
       padding: 4px 10px;
-      margin-bottom: 10px;
     }
     .name-mask { overflow: hidden; display: inline-block; vertical-align: bottom; }
     @keyframes name-rise { from { transform: translateY(108%); } to { transform: translateY(0%); } }
@@ -442,9 +551,6 @@
       animation: name-rise 1.05s var(--ease-out-expo) forwards;
       animation-delay: calc(var(--i) * 28ms + 80ms);
     }
-    .hero-bottom-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: end; }
-    .hero-sub-col { grid-column: 1 / span 7; }
-    .hero-cta-col { grid-column: 8 / span 5; display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
 
     /* Section Header Bar */
     .sec-head {
@@ -458,7 +564,7 @@
     }
 
     /* 01 / ABOUT (Paper) */
-    .fill-statement { margin-bottom: 48px; }
+    .fill-statement { margin-bottom: 32px; }
     .fill-word { position: relative; display: inline-block; white-space: nowrap; margin-right: .22em; }
     .fill-word__ghost { color: transparent; -webkit-text-stroke: 1px var(--line-strong); user-select: none; }
     .fill-word__fill { position: absolute; inset: 0; color: var(--text); clip-path: inset(0 calc(100% - var(--fill, 100%)) 0 0); will-change: clip-path; }
@@ -560,10 +666,10 @@
     .cp-cam-readout { text-align: right; font-size: 12px; letter-spacing: .08em; color: var(--text-muted); }
     .cp-cam-readout strong { display: block; color: var(--signal); font-size: 15px; min-width: 11ch; }
 
-    .cp-layers { position: absolute; inset: 0; perspective: 1000px; perspective-origin: 64% 52%; pointer-events: none; }
+    .cp-layers { position: absolute; inset: 0; perspective: 1000px; perspective-origin: 60% 50%; pointer-events: none; }
     .cp-layer { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
-    .cp-frame { position: absolute; top: 50%; left: 64%; width: min(50vw, 780px, 78svh); transform-style: preserve-3d; will-change: transform, opacity; pointer-events: auto; }
-    .cp-card-chrome { background: var(--surface-200); border: 1px solid var(--line); }
+    .cp-frame { position: absolute; top: 50%; left: 60%; width: min(49vw, 720px, 66dvh); transform-style: preserve-3d; will-change: transform, opacity; pointer-events: auto; }
+    .cp-card-chrome { background: #121110; border: 1px solid var(--line); box-shadow: 0 28px 64px rgba(0, 0, 0, .72); }
     .cp-browser-bar {
       display: flex;
       justify-content: space-between;
@@ -642,9 +748,16 @@
     .redesigns-head-right { grid-column: 8 / span 5; }
     .disclaimer-box { padding: 14px 16px; border: 1px solid var(--line); background: var(--surface-200); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
 
-    .showcase-list { display: flex; flex-direction: column; gap: 92px; }
+    .showcase-list { display: flex; flex-direction: column; gap: 84px; }
     .showcase-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px 24px; align-items: start; }
-    .showcase-media { grid-column: 1 / span 8; position: relative; }
+    .showcase-media {
+      grid-column: 1 / span 8;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 188px;
+      gap: 16px;
+      align-items: stretch;
+    }
     .showcase-aside { grid-column: 9 / span 4; position: sticky; top: calc(var(--nav-h) + 28px); }
     .showcase-desktop {
       aspect-ratio: 16 / 10;
@@ -656,7 +769,8 @@
       position: relative;
       transition: transform .5s var(--ease-out-expo);
     }
-    .showcase-media:hover .showcase-desktop { transform: scale(1.015); }
+    .showcase-media:hover .showcase-desktop { transform: scale(1.012); }
+    .showcase-desktop-body .t-h1 { font-size: clamp(24px, 2.8vw, 38px); line-height: 1.04; }
     .showcase-desktop-body {
       flex: 1;
       position: relative;
@@ -684,20 +798,16 @@
     }
     .showcase-desktop-body > *:not(.desk-bg) { position: relative; z-index: 2; }
     .showcase-phone {
-      position: absolute;
-      bottom: -26px;
-      right: 28px;
-      width: 24%;
-      min-width: 132px;
-      aspect-ratio: 390 / 844;
+      position: relative;
+      width: 100%;
       border: 1px solid var(--line-strong);
       background: #141210;
       padding: 8px;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, .65);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, .55);
       will-change: transform;
-      z-index: 5;
+      z-index: 2;
     }
     .phone-notch { width: 34%; height: 4px; background: var(--line-strong); margin: 0 auto 6px; }
     .phone-screen {
@@ -736,8 +846,8 @@
       background: var(--surface-200);
       overflow: hidden;
     }
-    .cert-thumb img { width: 100%; height: auto; transition: transform .4s var(--ease-out-expo); }
-    .cert-thumb:hover img { transform: scale(1.02); }
+    .cert-thumb img { width: 100%; height: auto; transform: scale(1.04); transition: transform .4s var(--ease-out-expo); }
+    .cert-thumb:hover img { transform: scale(1.06); }
     .score-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -814,8 +924,18 @@
       transition: border-color .2s ease, background-color .2s ease;
     }
     .brand-tile:hover { border-color: var(--signal); background: var(--surface-300); }
-    .brand-tile img { max-height: 44px; width: auto; object-fit: contain; }
-    .brand-tile span { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+    .brand-tile img { max-height: 46px; width: auto; object-fit: contain; }
+    .brand-tile--hive img { max-height: 58px; }
+    .brand-tile--cyan .brand-cyan-box {
+      background: #08111b;
+      border: 1px solid #16283e;
+      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-tile--cyan img { max-height: 30px; }
+    .brand-tile span { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); text-align: center; }
 
     .talk-word { font-family: var(--font-display); font-size: clamp(54px, 14.5vw, 224px); line-height: .86; font-weight: 700; letter-spacing: -.02em; margin-bottom: 36px; overflow: hidden; }
     .talk-char { display: inline-block; clip-path: inset(0 0 100% 0); transform: translateY(20%); transition: clip-path .7s var(--ease-out-expo), transform .7s var(--ease-out-expo); transition-delay: calc(var(--i) * 35ms); }
@@ -833,29 +953,56 @@
     .colophon { padding: 18px 0 36px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 11px; letter-spacing: .06em; color: var(--text-muted); text-transform: uppercase; }
 
     @media (max-width: 1023px) {
-      .hero-reel-wrap, .hero-sub-col, .hero-cta-col,
+      .hero-left-col, .hero-reel-wrap,
       .about-portrait-col, .about-bio, .redesigns-head-left, .redesigns-head-right,
       .showcase-media, .showcase-aside, .stack-sticky, .stack-editor-col,
       .contact-left, .contact-right { grid-column: 1 / -1; position: static; }
-      .hero-cta-col { justify-content: flex-start; }
+      .hero-body { align-items: flex-start; padding-top: 24px; padding-bottom: 32px; }
+      .hero-kpi-strip { grid-template-columns: repeat(2, 1fr); }
       .facts-grid, .brands-strip { grid-template-columns: repeat(2, 1fr); }
-      .cp-layers { perspective-origin: 50% 34%; }
-      .cp-frame { left: 50%; top: 44%; width: min(88vw, 540px); }
+      .cp-wrap { height: auto !important; padding: 56px 0 40px; }
+      .cp-stage { height: auto !important; overflow: visible; gap: 28px; }
+      .cp-top-hud { padding-top: 0; }
+      .cp-cam-readout, .cp-bottom-hud, .cp-ghost-title { display: none !important; }
+      .cp-layers {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        perspective: none;
+        pointer-events: auto;
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 var(--gutter);
+      }
+      .cp-layer { position: static; transform-style: flat; pointer-events: auto; }
+      .cp-frame {
+        position: static !important;
+        width: 100% !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        pointer-events: auto !important;
+      }
       .rail-track { left: 5px; }
       .rail-node { left: 0; }
       .rail-row { grid-template-columns: 1fr; padding-left: 26px; }
       .rail-content { grid-column: 1; padding-left: 0; margin-top: 8px; }
       .lead-num, .lead-title, .lead-desc { grid-column: 1 / -1; }
       .footer-grid > div { grid-column: 1 / -1 !important; }
-      .showcase-phone { width: 118px; right: 12px; bottom: -16px; }
     }
-    @media (max-width: 600px) {
-      .nav-brand { font-size: 13px; white-space: nowrap; gap: 6px; }
-      .nav-links { gap: 6px; font-size: 10px; }
-      .nav-links .num { display: none; }
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .nav-mobile-actions { display: inline-flex; }
+    }
+    @media (max-width: 767px) {
+      .cp-layers { grid-template-columns: 1fr; }
+      .showcase-media { grid-template-columns: 1fr; }
+      .showcase-phone { width: min(230px, 68vw); aspect-ratio: 390 / 700; margin: 0 auto; }
       .facts-grid, .brands-strip { grid-template-columns: 1fr; }
       .fact-cell { border-right: none; border-bottom: 1px solid var(--line); }
-      .showcase-phone { position: static; width: min(210px, 64vw); margin: 14px auto 0; }
+      .hero-meta-inner { font-size: 10.5px; }
+      .il-btn { padding: 11px 15px; font-size: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .name-char { animation: none !important; transform: none !important; }
@@ -880,13 +1027,59 @@
         <span>el mehdi hamte</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#work" class="roll-link" data-nav="work"><span class="num">01</span><span class="roll-word">Work</span></a>
-        <a href="#about" class="roll-link" data-nav="about"><span class="num">02</span><span class="roll-word">About</span></a>
-        <a href="#stack" class="roll-link" data-nav="stack"><span class="num">03</span><span class="roll-word">Stack</span></a>
-        <a href="#contact" class="roll-link" data-nav="contact"><span class="num">04</span><span class="roll-word">Contact</span></a>
+        <a href="#about" class="roll-link" data-nav="about"><span class="num">01</span><span class="roll-word">About</span></a>
+        <a href="#work" class="roll-link" data-nav="work"><span class="num">02</span><span class="roll-word">Work</span></a>
+        <a href="#experience" class="roll-link" data-nav="experience"><span class="num">03</span><span class="roll-word">Exp</span></a>
+        <a href="#stack" class="roll-link" data-nav="stack"><span class="num">04</span><span class="roll-word">Stack</span></a>
+        <a href="#contact" class="roll-link" data-nav="contact"><span class="num">05</span><span class="roll-word">Contact</span></a>
+        <button type="button" class="nav-cv-btn" data-open-cv data-cursor="CV PDF">CV PDF</button>
       </nav>
+      <div class="nav-mobile-actions">
+        <button type="button" class="nav-cv-btn" data-open-cv>CV</button>
+        <button type="button" class="nav-burger" id="navBurger" aria-label="Open navigation menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
+
+  <!-- MOBILE / TABLET DRAWER -->
+  <div class="mobile-drawer theme-ink" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
+      <a href="#about" class="mobile-drawer-link">About <span>01</span></a>
+      <a href="#work" class="mobile-drawer-link">Selected Work <span>02</span></a>
+      <a href="#experience" class="mobile-drawer-link">Experience <span>03</span></a>
+      <a href="#stack" class="mobile-drawer-link">Tech Stack <span>04</span></a>
+      <a href="#contact" class="mobile-drawer-link">Contact <span>05</span></a>
+    </nav>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <button type="button" class="il-btn il-btn--red" data-open-cv style="justify-content:space-between; width:100%;">Open Executive CV (PDF)</button>
+      <div class="t-label" style="color:var(--text-muted);">Morocco (UTC+1) · Europe · NA · MENA</div>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE CV MODAL VIEWER -->
+  <dialog class="cv-dialog" id="cvModal" aria-labelledby="cvModalTitle">
+    <div class="cv-modal-bar">
+      <div>
+        <div id="cvModalTitle" class="t-label" style="color:var(--text);">EL MEHDI HAMTE · EXECUTIVE DIRECTOR &amp; PARTNER CV</div>
+        <div style="font-size:11px; color:var(--text-muted);">Head of Esports · Operations Director · Game &amp; Full-Stack Systems</div>
+      </div>
+      <div class="cv-modal-actions">
+        <a href="assets/CV_El_Mehdi_Hamte_Esports_Director_Partner_EN.pdf" target="_blank" rel="noopener" class="il-btn" style="padding:8px 12px; font-size:11.5px;">Open Tab ↗</a>
+        <a href="assets/CV_El_Mehdi_Hamte_Esports_Director_Partner_EN.pdf" download="CV_El_Mehdi_Hamte_Esports_Director_Partner_EN.pdf" class="il-btn il-btn--red" style="padding:8px 12px; font-size:11.5px;">Download PDF</a>
+        <button type="button" class="il-btn" id="closeCvBtn" style="padding:8px 12px; font-size:11.5px;">Close ×</button>
+      </div>
+    </div>
+    <div class="cv-modal-frame-wrap">
+      <iframe title="El Mehdi Hamte Executive CV PDF" id="cvPdfFrame" src="about:blank"></iframe>
+      <div class="cv-mobile-summary">
+        <div class="t-h3" style="color:var(--text);">El Mehdi Hamte (MrFall)</div>
+        <p class="t-small" style="color:var(--text-muted);">1M+ MAD cumulative tournament prize pools · 556,887 community scale · 300+ bots (The Hive ✓ APP) · Unity C# / Godot / TypeScript / Python / Go / Microsoft AI-900 (933/1000).</p>
+        <a href="assets/CV_El_Mehdi_Hamte_Esports_Director_Partner_EN.pdf" target="_blank" rel="noopener" class="il-btn il-btn--red" style="width:fit-content;">View Full PDF Resume ↗</a>
+      </div>
+    </div>
+  </dialog>
 
   <!-- HERO (INK) -->
   <section class="hero theme-ink" id="top">
@@ -894,13 +1087,35 @@
 
     <div class="hero-meta-bar">
       <div class="container-x hero-meta-inner t-label">
-        <div id="heroScramble">ESPORTS OPS LEAD · UNITY/GODOT GAME &amp; FULL-STACK ENGINEER</div>
-        <div>// BASED IN MOROCCO · UTC+1</div>
+        <div id="heroScramble">HEAD OF ESPORTS · OPS DIRECTOR · GAME &amp; FULL-STACK ENGINEER</div>
+        <div>// MOROCCO · EUROPE · NA · MENA (UTC+1)</div>
       </div>
     </div>
 
     <div class="container-x hero-body">
-      <div class="hero-reel-row">
+      <div class="hero-main-grid">
+        <div class="hero-left-col" id="heroNameWrap">
+          <div class="code-badge">mrfall · executive leadership &amp; engineering</div>
+          <div class="il-frame" style="width: fit-content; max-width: 100%;">
+            <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+            <h1 class="t-display-xl" id="heroH1" style="text-transform:lowercase; padding: 4px 8px; font-size: clamp(38px, 6.2vw, 94px);"></h1>
+          </div>
+          <p class="t-h2" style="font-size: clamp(20px, 2.2vw, 32px); max-width: 680px;">
+            Building championship esports orgs, 1M+ MAD stages &amp; scalable <span class="t-key">club tech</span>.
+          </p>
+          <div class="hero-kpi-strip" style="max-width: 680px;">
+            <div class="hero-kpi"><strong>1M<em>+</em> MAD</strong><span>Prize Pools Run</span></div>
+            <div class="hero-kpi"><strong>556<em>K+</em></strong><span>Community Scale</span></div>
+            <div class="hero-kpi"><strong>300<em>+</em></strong><span>Commercial Bots</span></div>
+            <div class="hero-kpi"><strong>9<em>+ Yrs</em></strong><span>Ops &amp; Dev Lead</span></div>
+          </div>
+          <div class="hero-cta-row">
+            <button type="button" class="il-btn il-btn--red" data-open-cv data-cursor="CV PDF">View Executive CV</button>
+            <a href="#work" class="il-btn" data-cursor="Work">See my work</a>
+            <a href="#contact" class="il-btn" data-cursor="Email">Let's talk</a>
+          </div>
+        </div>
+
         <div class="hero-reel-wrap">
           <div class="il-frame" data-cursor="Cycle">
             <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
@@ -914,7 +1129,7 @@
                 </div>
               </div>
               <div class="reel-item" data-title="E-DAWRY FINALS · B2R" data-sub="PRIZE CHECKS · TROPHIES">
-                <img class="reel-bg" src="assets/e-dawry-b2r-victory.jpg" alt="El Mehdi Hamte with E-Dawry Finals Checks and B2R Flag" />
+                <img class="reel-bg" src="assets/e-dawry-b2r-victory.jpg" alt="El Mehdi Hamte with E-Dawry Finals Checks and B2R Flag" style="object-position: center 22%;" />
                 <div class="reel-top"><span>BACK2REVENGE ESPORTS // MOROCCO</span><span>[02]</span></div>
                 <div>
                   <div class="reel-title">Competitive Championships &amp; Roster Ops</div>
@@ -922,7 +1137,7 @@
                 </div>
               </div>
               <div class="reel-item" data-title="THE HIVE#2816 ✓ APP" data-sub="RASS DERB CUP &amp; B2R BOTS">
-                <img class="reel-bg" src="assets/the-hive-discord.png" alt="The Hive Verified Discord Bot Profile" />
+                <img class="reel-bg" src="assets/the-hive-discord.png" alt="The Hive Verified Discord Bot Profile" style="object-position: center 6%;" />
                 <div class="reel-top"><span>VERIFIED DISCORD BOT // 300+ SYSTEMS</span><span>[03]</span></div>
                 <div>
                   <div class="reel-title">The Hive — Tournament &amp; Automation Engine</div>
@@ -938,7 +1153,7 @@
                 </div>
               </div>
               <div class="reel-item" data-title="MGI DOCUMENTARY" data-sub="MOROCCO GAMING INDUSTRY">
-                <img class="reel-bg" src="assets/mgi-documentary-interview.jpg" alt="Morocco Gaming Industry Video Interview" />
+                <img class="reel-bg" src="assets/mgi-documentary-interview.jpg" alt="Morocco Gaming Industry Video Interview" style="object-position: center top;" />
                 <div class="reel-top"><span>GAME DEVELOPMENT // MGI FEATURE</span><span>[05]</span></div>
                 <div>
                   <div class="reel-title">Moroccan Cultural Elements &amp; Indie Games</div>
@@ -963,26 +1178,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      <div class="hero-name-col" id="heroNameWrap">
-        <div class="code-badge">h1 · el mehdi hamte (mrfall)</div>
-        <div class="il-frame" style="width: fit-content; max-width: 100%; margin-bottom: 18px;">
-          <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
-          <h1 class="t-display-xl" id="heroH1" style="text-transform:lowercase; padding: 6px 10px;"></h1>
-        </div>
-      </div>
-
-      <div class="hero-bottom-grid">
-        <div class="hero-sub-col">
-          <p class="t-h2">
-            Esports ops &amp; game engineer building scalable <span class="t-key">systems</span>
-          </p>
-        </div>
-        <div class="hero-cta-col">
-          <a href="#work" class="il-btn" data-cursor="Work">See my work</a>
-          <a href="#contact" class="il-btn il-btn--red" data-cursor="Email">Let's talk</a>
         </div>
       </div>
     </div>
@@ -1328,7 +1523,7 @@
             <div class="showcase-phone" data-phone>
               <div class="phone-notch"></div>
               <div class="phone-screen">
-                <img src="assets/the-hive-discord.png" alt="The Hive Verified Discord Bot Card" />
+                <img src="assets/the-hive-discord.png" alt="The Hive Verified Discord Bot Card" style="object-position: center 12%;" />
               </div>
             </div>
           </div>
@@ -1382,7 +1577,7 @@
             <div class="showcase-phone" data-phone>
               <div class="phone-notch"></div>
               <div class="phone-screen">
-                <img src="assets/radiomars-interview-2.jpg" alt="El Mehdi Hamte live on Radio Mars studio" />
+                <img src="assets/radiomars-interview-2.jpg" alt="El Mehdi Hamte live on Radio Mars studio" style="object-position: 28% 18%;" />
               </div>
             </div>
           </div>
@@ -1787,19 +1982,21 @@
           <span>BACK2REVENGE ESPORTS</span>
         </div>
         <div class="brand-tile">
-          <img src="assets/b2r-studio-wide-white.png" alt="BACK 2 REVENGE STUDIO" />
-          <span>BACK 2 REVENGE STUDIO</span>
+          <img src="assets/b2r-studio-3d-pedestal.jpg" alt="BACK 2 REVENGE STUDIO 3D Pedestal" style="max-height: 54px; border: 1px solid var(--line);" />
+          <span>BACK 2 REVENGE STUDIO 3D</span>
         </div>
         <div class="brand-tile">
           <img src="assets/revenge-studio-logo.png" alt="REVENGE STUDIO" />
           <span>REVENGE GAME STUDIO</span>
         </div>
-        <div class="brand-tile">
+        <div class="brand-tile brand-tile--hive">
           <img src="assets/the-hive-logo.webp" alt="The Hive App" />
           <span>THE HIVE ✓ BOT ENGINE</span>
         </div>
-        <div class="brand-tile">
-          <img src="assets/mrfall-wordmark-cyan.png" alt="MR.FALL Cyan Wordmark" />
+        <div class="brand-tile brand-tile--cyan">
+          <div class="brand-cyan-box">
+            <img src="assets/mrfall-wordmark-cyan.png" alt="MR.FALL Cyan Wordmark" />
+          </div>
           <span>MR.FALL PERSONAL BRAND</span>
         </div>
       </div>
@@ -1808,11 +2005,12 @@
 
       <div class="contact-split">
         <div class="contact-left">
-          <div class="t-label" style="color:var(--text-muted); margin-bottom:10px;">EMAIL</div>
+          <div class="t-label" style="color:var(--text-muted); margin-bottom:10px;">EMAIL &amp; EXECUTIVE RESUME</div>
           <div style="font-family:var(--font-display); font-size:clamp(20px,2.2vw,28px); margin-bottom:16px;">agadirmahdi07@gmail.com</div>
-          <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
             <button class="il-btn" id="copyEmailBtn" type="button" data-cursor="Copy">Copy email</button>
             <a href="mailto:agadirmahdi07@gmail.com" class="il-btn il-btn--red" data-cursor="Email">Send email</a>
+            <button class="il-btn" type="button" data-open-cv data-cursor="CV PDF">Executive CV (PDF)</button>
           </div>
           <div id="copyStatus" class="t-small" style="color:var(--signal); margin-top:10px; min-height:20px;"></div>
           <div class="t-small" style="color:var(--text-muted); margin-top:6px;">Phone / WhatsApp: +212 621-627147 · Morocco (UTC+1)</div>
@@ -1925,11 +2123,14 @@
         statement.forEach(item => {
           const outer = document.createElement('span');
           outer.className = 'fill-word';
+          outer.setAttribute('aria-label', item.text);
           const ghost = document.createElement('span');
           ghost.className = 'fill-word__ghost';
+          ghost.setAttribute('aria-hidden', 'true');
           ghost.textContent = item.text;
           const fill = document.createElement('span');
           fill.className = 'fill-word__fill' + (item.accent ? ' is-accent' : '');
+          fill.setAttribute('aria-hidden', 'true');
           fill.textContent = item.text;
           outer.appendChild(ghost);
           outer.appendChild(fill);
@@ -1943,11 +2144,41 @@
         "Let's talk.".split('').forEach((ch, i) => {
           const s = document.createElement('span');
           s.className = 'talk-char' + (ch === '.' ? ' t-key' : '');
+          s.setAttribute('aria-hidden', 'true');
           s.style.setProperty('--i', i);
           s.textContent = ch === ' ' ? '\u00A0' : ch;
           talkWord.appendChild(s);
         });
       }
+
+      // 5b. Mobile / Tablet Drawer & Executive CV Dialog Modal
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const navBurger = document.getElementById('navBurger');
+      function setDrawer(open) {
+        if (!mobileDrawer || !navBurger) return;
+        mobileDrawer.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        navBurger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      if (navBurger) navBurger.addEventListener('click', () => setDrawer(!mobileDrawer.classList.contains('is-open')));
+      document.querySelectorAll('.mobile-drawer-link').forEach(link => {
+        link.addEventListener('click', () => setDrawer(false));
+      });
+
+      const cvModal = document.getElementById('cvModal');
+      const cvPdfFrame = document.getElementById('cvPdfFrame');
+      const closeCvBtn = document.getElementById('closeCvBtn');
+      function openCvModal() {
+        setDrawer(false);
+        if (!cvModal) return;
+        if (cvPdfFrame && cvPdfFrame.getAttribute('src') === 'about:blank' && window.innerWidth > 768) {
+          cvPdfFrame.setAttribute('src', 'assets/CV_El_Mehdi_Hamte_Esports_Director_Partner_EN.pdf#view=FitH');
+        }
+        cvModal.showModal();
+      }
+      document.querySelectorAll('[data-open-cv]').forEach(btn => btn.addEventListener('click', openCvModal));
+      if (closeCvBtn && cvModal) closeCvBtn.addEventListener('click', () => cvModal.close());
+      if (cvModal) cvModal.addEventListener('click', e => { if (e.target === cvModal) cvModal.close(); });
 
       // 6. Hero Clip-Path Reel
       const reelItems = Array.from(document.querySelectorAll('#heroReel .reel-item'));
@@ -1997,32 +2228,33 @@
         });
       }
 
-      // 8. Lenis + GSAP
+      // 8. Lenis (Desktop fine-pointer only; native Safari/mobile momentum scroll on touch) + GSAP
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       let lenis = null;
-      if (typeof Lenis !== 'undefined' && !reduced) {
-        lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+      if (typeof Lenis !== 'undefined' && !reduced && isFinePointer) {
+        lenis = new Lenis({ duration: 1.05, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
       }
       function scrollToTarget(y) {
-        if (lenis) lenis.scrollTo(y, { duration: 1.1 });
+        if (lenis) lenis.scrollTo(y, { duration: 1.0 });
         else window.scrollTo({ top: y, behavior: 'smooth' });
       }
       document.querySelectorAll('a[href^="#"]').forEach(a => {
         a.addEventListener('click', e => {
           const id = a.getAttribute('href').slice(1);
           const el = id ? document.getElementById(id) : null;
-          if (el) { e.preventDefault(); scrollToTarget(el.offsetTop); }
+          if (el) { e.preventDefault(); scrollToTarget(Math.max(0, el.offsetTop - 72)); }
         });
       });
       document.getElementById('backToTop').addEventListener('click', () => scrollToTarget(0));
 
       const header = document.getElementById('siteHeader');
       const navLinks = document.querySelectorAll('.roll-link');
-      const spyTargets = ['work', 'about', 'stack', 'contact'].map(id => document.getElementById(id));
+      const spyTargets = ['about', 'work', 'experience', 'stack', 'contact'].map(id => document.getElementById(id));
       function updateHeader() {
         const y = window.scrollY;
         header.setAttribute('data-scrolled', y > 32 ? 'true' : 'false');
         let active = '';
-        spyTargets.forEach(s => { if (s && s.offsetTop - 160 <= y) active = s.id; });
+        spyTargets.forEach(s => { if (s && s.offsetTop - 220 <= y) active = s.id; });
         navLinks.forEach(l => l.classList.toggle('active', l.dataset.nav === active));
       }
       window.addEventListener('scroll', updateHeader, { passive: true });
@@ -2036,20 +2268,13 @@
           gsap.ticker.lagSmoothing(0);
         }
 
-        if (!reduced) {
-          gsap.to('#heroNameWrap', {
-            yPercent: -22, ease: 'none',
-            scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true }
-          });
-        }
-
         const fills = gsap.utils.toArray('.fill-word__fill');
         if (fills.length && !reduced) {
           fills.forEach(el => el.style.setProperty('--fill', '0%'));
           gsap.to({}, {
             duration: 1, ease: 'none',
             scrollTrigger: {
-              trigger: '#fillStatement', start: 'top 82%', end: 'top 28%', scrub: true,
+              trigger: '#fillStatement', start: 'top 84%', end: 'top 30%', scrub: true,
               onUpdate: self => {
                 const p = self.progress, n = fills.length;
                 fills.forEach((el, idx) => {
@@ -2061,7 +2286,7 @@
           });
         }
 
-        // Pinned CAMERA.Z 3D Z-Tunnel
+        // Pinned CAMERA.Z 3D Z-Tunnel on Desktop (>=1024px) via gsap.matchMedia (zero mobile pin bugs!)
         const cpWrap = document.getElementById('cpWrap');
         const cpStage = document.getElementById('cpStage');
         const frames = Array.from(document.querySelectorAll('.cp-frame'));
@@ -2074,11 +2299,11 @@
         const ghostTitles = ['MGE STAGE', 'THE HIVE', 'E-DAWRY', 'ARENA OPS', 'REVENGE DEV', 'MR.FALL AI'];
         const presets = [
           { x: 0, y: 0, rot: 0 },
-          { x: -34, y: 6, rot: 1.8 },
-          { x: 30, y: -28, rot: -8.5 },
-          { x: -24, y: 24, rot: 9.2 },
-          { x: 26, y: 18, rot: -5.4 },
-          { x: -18, y: -20, rot: 6.4 }
+          { x: -18, y: 4, rot: 1.5 },
+          { x: 18, y: -16, rot: -5.5 },
+          { x: -14, y: 14, rot: 6.2 },
+          { x: 16, y: 10, rot: -4.2 },
+          { x: -10, y: -12, rot: 4.4 }
         ];
         const Z_STEP = 1100;
         const maxZ = (frames.length - 1) * Z_STEP;
@@ -2102,36 +2327,50 @@
             const tx = p.x * Math.abs(spread);
             const ty = p.y * Math.abs(spread);
             const rot = p.rot * spread;
-            let opacity = relZ > 0 ? Math.max(0, 1 - (relZ / 520)) : Math.max(0, 1 + (relZ / 4200));
+            // Tighter opacity falloff prevents background cards bleeding through the active opaque card
+            let opacity = relZ > 0 ? Math.max(0, 1 - (relZ / 420)) : Math.max(0, 1 + (relZ / 920));
             card.style.opacity = opacity.toFixed(3);
-            card.style.pointerEvents = opacity > 0.45 && Math.abs(relZ) < 480 ? 'auto' : 'none';
+            card.style.visibility = opacity < 0.02 ? 'hidden' : 'visible';
+            card.style.pointerEvents = opacity > 0.55 && Math.abs(relZ) < 420 ? 'auto' : 'none';
             card.style.transform = `translate(-50%, -50%) translate3d(${tx.toFixed(2)}%, ${ty.toFixed(2)}%, ${relZ.toFixed(1)}px) rotateZ(${rot.toFixed(2)}deg)`;
           });
         }
 
-        if (cpWrap && cpStage && frames.length) {
-          renderTunnel(0);
-          ScrollTrigger.create({
-            trigger: cpWrap, start: 'top top', end: 'bottom bottom', pin: cpStage, scrub: 0.65,
-            onUpdate: self => renderTunnel(self.progress)
-          });
-          tickBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-              const targetProg = Number(btn.dataset.target) / (frames.length - 1);
-              const totalScroll = cpWrap.offsetHeight - window.innerHeight;
-              scrollToTarget(cpWrap.offsetTop + targetProg * totalScroll);
+        const mm = gsap.matchMedia();
+        mm.add('(min-width: 1024px)', () => {
+          if (cpWrap && cpStage && frames.length) {
+            renderTunnel(0);
+            ScrollTrigger.create({
+              trigger: cpWrap, start: 'top top', end: 'bottom bottom', pin: cpStage, scrub: 0.55,
+              onUpdate: self => renderTunnel(self.progress)
             });
-          });
-        }
+            tickBtns.forEach(btn => {
+              btn.addEventListener('click', () => {
+                const targetProg = Number(btn.dataset.target) / (frames.length - 1);
+                const totalScroll = cpWrap.offsetHeight - window.innerHeight;
+                scrollToTarget(cpWrap.offsetTop + targetProg * totalScroll);
+              });
+            });
+          }
 
-        if (!reduced) {
-          gsap.utils.toArray('[data-phone]').forEach(phone => {
-            gsap.to(phone, {
-              yPercent: -18, ease: 'none',
-              scrollTrigger: { trigger: phone.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
+          if (!reduced) {
+            gsap.utils.toArray('[data-phone]').forEach(phone => {
+              gsap.to(phone, {
+                yPercent: -10, ease: 'none',
+                scrollTrigger: { trigger: phone.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
+              });
             });
+          }
+        });
+
+        mm.add('(max-width: 1023px)', () => {
+          frames.forEach(card => {
+            card.style.opacity = '1';
+            card.style.visibility = 'visible';
+            card.style.pointerEvents = 'auto';
+            card.style.transform = 'none';
           });
-        }
+        });
 
         // Fixed Rail Fill Scrub (scaleY + .is-lit nodes)
         gsap.utils.toArray('[data-rail]').forEach(rail => {

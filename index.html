@@ -1039,7 +1039,91 @@
     .footer-grid { padding: 32px 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; align-items: center; border-bottom: 1px solid var(--line); }
     .colophon { padding: 18px 0 36px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 11px; letter-spacing: .06em; color: var(--text-muted); text-transform: uppercase; }
 
+    /* 0 DH -> 1M+ MAD PROGRESSION & TOURNAMENT LEDGER */
+    .ledger-wrap { margin-top: 84px; padding-top: 64px; border-top: 1px solid var(--line); }
+    .ledger-stages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 28px 0 34px;
+    }
+    .ledger-stage-card {
+      border: 1px solid var(--line);
+      background: #141311;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+    .ledger-stage-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--line-strong);
+    }
+    .ledger-stage-card.is-peak::before { background: var(--color-brand-red); }
+    .ledger-stage-tag { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--signal); }
+    .ledger-stage-val { font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 30px); font-weight: 700; color: var(--text); line-height: 1.05; }
+    .ledger-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .ledger-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ledger-filter-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      background: var(--surface-200);
+      font-size: 11px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+    }
+    .ledger-filter-btn:hover { border-color: var(--line-strong); color: var(--text); }
+    .ledger-filter-btn.is-active { background: var(--color-brand-red); border-color: var(--color-brand-red); color: var(--color-on-signal); }
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ledger-card {
+      border: 1px solid var(--line);
+      background: #141311;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color .2s ease, transform .25s var(--ease-out-expo);
+    }
+    .ledger-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+    .ledger-card.is-major { border-left: 3px solid var(--color-brand-red); }
+    .ledger-card.is-hidden { display: none; }
+    .ledger-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .ledger-meta { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+    .ledger-prize {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border: 1px solid var(--signal);
+      color: var(--signal);
+      background: rgba(193, 39, 45, .1);
+      white-space: nowrap;
+    }
+    .ledger-card h4 { font-family: var(--font-display); font-size: 19px; line-height: 1.12; color: var(--text); margin-bottom: 4px; }
+    .ledger-role { font-size: 11px; font-weight: 600; color: #dfd7ca; margin-bottom: 6px; }
+    .ledger-desc { font-size: 12px; line-height: 1.5; color: var(--text-muted); }
+
     @media (max-width: 1023px) {
+      .ledger-stages { grid-template-columns: 1fr; }
+      .ledger-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hero-left-col, .hero-reel-wrap,
       .about-portrait-col, .about-bio, .redesigns-head-left, .redesigns-head-right,
       .showcase-media, .showcase-aside, .stack-sticky, .stack-editor-col,
@@ -1084,6 +1168,7 @@
     }
     @media (max-width: 767px) {
       .cp-layers { grid-template-columns: 1fr; }
+      .ledger-grid { grid-template-columns: 1fr; }
       .showcase-media { grid-template-columns: 1fr; }
       .showcase-phone { width: min(230px, 68vw); aspect-ratio: 390 / 700; margin: 0 auto; }
       .facts-grid, .brands-strip { grid-template-columns: 1fr; }
@@ -1746,6 +1831,195 @@
             </div>
           </div>
         </article>
+      </div>
+
+      <!-- Interactive 0 DH -> 1,034,000+ MAD Esports & Project Proof Ledger -->
+      <div class="ledger-wrap" id="ledger">
+        <div class="redesigns-head" style="margin-bottom:28px;">
+          <div class="redesigns-head-left">
+            <div class="t-label" style="color:var(--text-muted); margin-bottom:10px;">// FROM 0 DH TO 1,034,000+ MAD</div>
+            <h2 class="t-display" style="font-size:clamp(34px,5.2vw,68px);">Tournament &amp; project <span class="t-key">ledger</span></h2>
+          </div>
+          <div class="redesigns-head-right">
+            <div class="disclaimer-box">
+              TRANSPARENT BREAKDOWN OF EVERY EVENT, EXACT ROLE HELD, PRIZE POOL &amp; SYSTEM DELIVERED.
+            </div>
+          </div>
+        </div>
+
+        <div class="ledger-stages">
+          <div class="ledger-stage-card">
+            <div class="ledger-stage-tag">STAGE 01 · 2017 – 2021</div>
+            <div class="ledger-stage-val">0 DH <span style="color:var(--text-muted); font-size:16px;">→ 556,887</span></div>
+            <p class="t-small" style="color:var(--text-muted);">Started at 0 DH budget building KOD THE BEST (556,887 Discord members, 159,450 concurrent, 50+ bots) &amp; launching BACK2REVENGE grassroots esports.</p>
+          </div>
+          <div class="ledger-stage-card">
+            <div class="ledger-stage-tag">STAGE 02 · 2024 – 2026</div>
+            <div class="ledger-stage-val">20K – 124K <span style="color:var(--text-muted); font-size:16px;">MAD CUPS</span></div>
+            <p class="t-small" style="color:var(--text-muted);">Captured E-Dawry Finals podiums (20K+ MAD checks) &amp; Lgaming #1 Team '24, then directed Rass Derb Cup (30K), WiGAME (60K), and EZY Cups (124K total · 1,733 players).</p>
+          </div>
+          <div class="ledger-stage-card is-peak">
+            <div class="ledger-stage-tag">STAGE 03 · 2025 – 2026</div>
+            <div class="ledger-stage-val">1,034,000<span style="color:var(--signal);">+ MAD</span></div>
+            <p class="t-small" style="color:var(--text-muted);">Coordinated Morocco Gaming Expo '25 (500K MAD · 10K+ players) &amp; '26 (300K MAD), FIFAe Africa broadcast observing &amp; INWI BOM refereeing (1,455 pro players).</p>
+          </div>
+        </div>
+
+        <div class="ledger-bar-row">
+          <div class="ledger-filters" role="tablist" aria-label="Filter tournament and project ledger">
+            <button type="button" class="ledger-filter-btn is-active" data-ledger-filter="all">All Proof (12)</button>
+            <button type="button" class="ledger-filter-btn" data-ledger-filter="tourney">Tournaments &amp; Stages (9)</button>
+            <button type="button" class="ledger-filter-btn" data-ledger-filter="tech">Bot Tech &amp; Orgs (2)</button>
+            <button type="button" class="ledger-filter-btn" data-ledger-filter="games">Game Studio (1)</button>
+          </div>
+          <div class="t-label tabular" id="ledgerStatus" style="color:var(--text-muted);">SHOWING 12 / 12 VERIFIED DELIVERABLES</div>
+        </div>
+
+        <div class="ledger-grid" id="ledgerGrid">
+          <article class="ledger-card is-major" data-cat="tourney">
+            <div class="ledger-card-top">
+              <span class="ledger-meta">2025 · RABAT LAN</span>
+              <span class="ledger-prize tabular">500,000 MAD</span>
+            </div>
+            <div>
+              <h4>Morocco Gaming Expo (MGE 2025)</h4>
+              <div class="ledger-role">Role: Tournament Organizer &amp; Online/Offline Coordinator</div>
+              <p class="ledger-desc">Supervised multi-title qualifiers &amp; Stade Moulay Abdellah arena ops for 10,000+ players across 100+ livestream hours, schedules, Discord workflows &amp; pro teams.</p>
+            </div>
+          </article>
+
+          <article class="ledger-card is-major" data-cat="tourney">
+            <div class="ledger-card-top">
+              <span class="ledger-meta">2026 · RABAT LAN</span>
+              <span class="ledger-prize tabular">300,000 MAD</span>
+            </div>
+            <div>
+              <h4>Morocco Gaming Expo (MGE 2026)</h4>
+              <div class="ledger-role">Role: Tournament Organizer &amp; Online/Offline Coordinator</div>
+              <p class="ledger-desc">Executed national online qualifiers and live main-stage finals coordination, check-ins, rulebook enforcement &amp; on-site production handoffs.</p>
+            </div>
+          </article>
+
+          <article class="ledger-card is-major" data-cat="tourney">
+            <div class="ledger-card-top">
+              <span class="ledger-meta">2025–2026 · 3 CUPS</span>
+              <span class="ledger-prize tabular">124,000 MAD</span>
+            </div>
+            <div>
+              <h4>Al Barid Bank · EZY Cups (30K / 44K / 50K)</h4>
+              <div class="ledger-role">Role: Lead Tournament Organizer (1,733 Pro Players)</div>
+              <p class="ledger-desc">End-to-end delivery across EZY eFootball MGE (30K), EZY Cup (44K), and EZY National Cup '26 (50K): registrations, Discord ticketing, UID checks &amp; sponsor reporting.</p>
+            </div>
+          </article>
+
+          <article class="ledger-card is-major" data-cat="tourney">
+            <div class="ledger-card-top">
+              <span class="ledger-meta">2025–2026 · MOROCCO</span>
+              <span class="ledger-prize tabular">60,000 MAD</span>
+            </div>
+            <div>
+              <h4>WiGAME by MSE</h4>
+              <div class="ledger-role">Role: Head Admin &amp; Tournament Organizer</div>
+              <p class="ledger-desc">Led bracket operations, admin team coordination, anti-cheat / rulebook enforcement &amp; live dispute arbitration across multi-round competitive stages.</p>
+            </div>
+          </article>
+
+          <article class="ledger-card is-major" data-cat="tourney">
+            <div class="ledger-card-top">
+              <span class="ledger-meta">DEC 2026 · RABAT</span>
+              <span class="ledger-prize tabular">30,000 MAD</span>
+            </div>
+            <div>
+              <h4>PUBG MOBILE · Rass Derb Cup</h4>
+              <div class="ledger-role">Role: Head Admin, Organizer &amp; Bot Lead (The Hive✓)</div>
+              <p class="ledger-desc">Built custom Discord bot automation (The Hive✓) &amp; ran 50-duo Erangel qualifiers (15K / 10K / 5K split), Lgame.GG UID locks, mobile-only enforcement &amp; Rabat Play-Ins.</p>
+            </div>
+          </article>
+
+          <article class="ledger-card is-major" data-cat="tourney">
+            <div class="ledger-card-top">
+              <span class="ledger-meta">2024–2026 · B2R</span>
+              <span class="ledger-prize tabular">20,000+ MAD</span>
+            </div>
+            <div>
+              <h4>E-Dawry Finals &amp; BACK2REVENGE Rosters</h4>
+              <div class="ledger-role">Role: Founder, CEO &amp; Competitive Team Manager/Coach</div>
+              <p class="ledger-desc">Led Lgaming #1 Best Esports Team in Morocco '24 (783 votes) capturing 10K / 5K / 3K / 2K MAD checks, trophies, medals &amp; EDAWRI MLBB 3rd-place podium.</p>
+            </div>
+          </article>
+
+          <article class="ledger-card" data-cat="tourney">
+            <div class="ledger-card-top">
+              <span class="ledger-meta">2025–2026 · INWI</span>
+              <span class="ledger-prize tabular">1,455 PLAYERS</span>
+            </div>
+            <div>
+              <h4>INWI Battle of Morocco (BOM)</h4>
+              <div class="ledger-role">Role: Official Tournament Referee</div>
+              <p class="ledger-desc">Enforced official competition integrity, device/account verification, match timing &amp; sanction rulings across 1,455 registered competitive players.</p>
+            </div>
+          </article>
+
+          <article class="ledger-card" data-cat="tourney">
+            <div class="ledger-card-top">
+              <span class="ledger-meta">2025–2026 · BROADCAST</span>
+              <span class="ledger-prize tabular">CONTINENTAL</span>
+            </div>
+            <div>
+              <h4>FIFAe Continental Africa &amp; eBOTOLA</h4>
+              <div class="ledger-role">Role: Broadcast Observer &amp; Production Staff</div>
+              <p class="ledger-desc">Operated in-game broadcast camera observation, live match production cues &amp; replay coordination for continental &amp; national football esports.</p>
+            </div>
+          </article>
+
+          <article class="ledger-card" data-cat="tourney">
+            <div class="ledger-card-top">
+              <span class="ledger-meta">2025–2026 · NATIONAL</span>
+              <span class="ledger-prize tabular">191 PROS + GEEK</span>
+            </div>
+            <div>
+              <h4>Orange Esport Talents &amp; GEEK Maroc</h4>
+              <div class="ledger-role">Role: Head Admin &amp; League Organizer</div>
+              <p class="ledger-desc">Ran 191-player Orange LAN brackets alongside ongoing seasonal league admin, Discord scheduling &amp; community operations at GEEK Maroc.</p>
+            </div>
+          </article>
+
+          <article class="ledger-card is-major" data-cat="tech">
+            <div class="ledger-card-top">
+              <span class="ledger-meta">2017–2021 · ORIGIN</span>
+              <span class="ledger-prize tabular">0 DH → 556,887</span>
+            </div>
+            <div>
+              <h4>KOD THE BEST Community Network</h4>
+              <div class="ledger-role">Role: Founder &amp; Software Architect (850K+ Reach)</div>
+              <p class="ledger-desc">Bootstrapped from 0 DH to 556,887 Discord members (159,450 concurrent) with 50+ proprietary economy, verification, auction &amp; anti-raid bots and staff teams.</p>
+            </div>
+          </article>
+
+          <article class="ledger-card is-major" data-cat="tech">
+            <div class="ledger-card-top">
+              <span class="ledger-meta">ONGOING · AGENCY</span>
+              <span class="ledger-prize tabular">300+ BOTS</span>
+            </div>
+            <div>
+              <h4>The Hive#2816 ✓ APP &amp; Client Systems</h4>
+              <div class="ledger-role">Role: Lead Bot Architect (TS / Node / Python)</div>
+              <p class="ledger-desc">Shipped 300+ custom commercial Discord bots &amp; Discord-approved Privileged Intents platform automating cups, scrim lobbies, fan economies &amp; moderation.</p>
+            </div>
+          </article>
+
+          <article class="ledger-card" data-cat="games">
+            <div class="ledger-card-top">
+              <span class="ledger-meta">2024–PRESENT · MGI</span>
+              <span class="ledger-prize tabular">7 GAMES SHIPPED</span>
+            </div>
+            <div>
+              <h4>Ashira Studio · REVENGE STUDIO · itch.io</h4>
+              <div class="ledger-role">Role: Co-Founder &amp; Lead Game / Full-Stack Dev</div>
+              <p class="ledger-desc">Shipped What's Popping? (GGJ '25), New Vision, Bubble Rush, VEGAS, RemboV, Rampapapage &amp; 3fat a m3alem in Unity C# &amp; Godot; DevFest '25 &amp; MGI speaker.</p>
+            </div>
+          </article>
+        </div>
       </div>
 
       <aside class="cta-strip">
@@ -2493,6 +2767,24 @@
           copyBtn.textContent = 'Copied ✓';
           copyStatus.textContent = 'Email address copied to your clipboard.';
           setTimeout(() => { copyBtn.textContent = 'Copy email'; copyStatus.textContent = ''; }, 2600);
+        });
+      });
+
+      // 11. Interactive 0 DH -> 1M+ MAD Ledger Filters
+      const ledgerBtns = Array.from(document.querySelectorAll('[data-ledger-filter]'));
+      const ledgerCards = Array.from(document.querySelectorAll('#ledgerGrid .ledger-card'));
+      const ledgerStatus = document.getElementById('ledgerStatus');
+      ledgerBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.ledgerFilter;
+          ledgerBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+          let visible = 0;
+          ledgerCards.forEach(card => {
+            const match = cat === 'all' || card.dataset.cat === cat;
+            card.classList.toggle('is-hidden', !match);
+            if (match) visible++;
+          });
+          if (ledgerStatus) ledgerStatus.textContent = `SHOWING ${visible} / ${ledgerCards.length} VERIFIED DELIVERABLES`;
         });
       });
 
